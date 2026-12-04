@@ -45,14 +45,6 @@ export const hospital = {
   },
 }
 
-export const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Specialities', path: '/specialities' },
-  { name: 'Find a Doctor', path: '/doctors' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
-].filter((l) => features.showDoctors || l.path !== '/doctors')
-
 export type Speciality = {
   slug: string
   name: string

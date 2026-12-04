@@ -1,3 +1,5 @@
+'use client'
+
 import { m } from 'motion/react'
 import { ArrowUpRight, BadgeCheck, CalendarDays, Languages } from 'lucide-react'
 import type { Doctor } from '@/data/site'

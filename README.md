@@ -1,44 +1,45 @@
-# Hospital Website Template — Lala Mahendra Aggarwal Hospital
+# Lala Mahendra Aggarwal Hospital — website
 
-A fast, modern, fully responsive hospital website built with React 19, Vite, Tailwind CSS v4 and Motion.
+Public website (and, soon, an admin panel) for Lala Mahendra Aggarwal Hospital, built with Next.js 16 (App
+Router), React 19, TypeScript, Tailwind CSS v4 and Motion. Contribution rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Getting started
 
+Requires Node 24 (`nvm use`).
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in /dist
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
+npm run check    # type-check + lint + format check
 ```
 
-## Re-using this template for another hospital
+`dev` and `build` first run `scripts/resize-images.mjs`, which writes WebP size variants of `public/img/` into
+`public/img/r/` (gitignored).
 
-1. **Content** — edit `src/data/site.ts`. Hospital name, phones, address, specialities, doctors, stats,
-   case stories, testimonials, health packages, FAQs and milestones all live there.
-2. **Brand colours** — edit the `--color-brand-*` / `--color-mint-*` tokens at the top of `src/index.css`.
-3. **Images** — replace the WebP files in `public/img/` (keep the same names, or update paths in `site.ts`).
-4. **Booking** — `src/components/booking/BookingForm.tsx` → `handleSubmit` is front-end only.
-   Connect it to your backend, EmailJS, WhatsApp API or CRM before launch.
+## Environment
 
-> All names, figures, prices, ratings and testimonials in `site.ts` are placeholders — replace them with
-> verified information from the client before going live.
+Copy values into `.env.local` (never committed). For now only one variable is read:
+
+| Variable               | Purpose                                                |
+| ---------------------- | ------------------------------------------------------ |
+| `NEXT_PUBLIC_SITE_URL` | Public origin used for canonical URLs, sitemap, robots |
+
+## Content
+
+Until the admin panel lands, content lives in `src/data/site.ts` (hospital details, specialities, stats,
+testimonials, FAQs …). Brand colours and fonts are tokens in `src/app/globals.css`; fonts load via `next/font` in
+`src/app/layout.tsx`.
 
 ## Feature switches
 
-`src/config/features.ts` holds site-wide switches:
+`src/config/features.ts`:
 
-| Flag          | Default | Effect                                                                                                                                                  |
-| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `showDoctors` | `false` | Doctors section, "Find a Doctor" link and `/doctors` page (will be fed by the HMIS integration). Also remove/add `/doctors` in `scripts/prerender.mjs`. |
-| `showBooking` | `false` | Booking forms/buttons and health-package prices. When off, CTAs become Call / WhatsApp.                                                                 |
-
-## Homepage design
-
-The homepage (`/`) uses the finalised **Template 3 · Assurance** design: banner slider hero, "How can we help"
-search, tabbed specialities; navy & coral-red, Montserrat. Its code is in `src/pages/home/` and it has its own
-header and footer. The inner pages (`/about`, `/specialities`, `/contact`) still use the shared site layout.
-
-The other design options (Templates 1, 2 and 4) are kept, unused, in `src/templates/`. See
-`src/templates/README.md` for how to preview or restore one.
+| Flag          | Default | Effect                                                                |
+| ------------- | ------- | --------------------------------------------------------------------- |
+| `showDoctors` | `false` | `/doctors` page (404 while off) and sitemap entry; fed by HMIS later  |
+| `showBooking` | `false` | Booking forms/buttons. When off, CTAs are Call / WhatsApp / Emergency |
 
 ## Pages
 
@@ -46,30 +47,20 @@ The other design options (Templates 1, 2 and 4) are kept, unused, in `src/templa
 | --------------- | ----------------------------------------------------------------------------------------------------------- |
 | `/`             | Home (Assurance) — banner slider, "How can we help", centres, stats, facilities, quality, testimonials, FAQ |
 | `/specialities` | All centres of excellence with deep links (`#cardiology`)                                                   |
-| `/doctors`      | Doctor directory with search + speciality filter (`?q=` / `?speciality=`)                                   |
 | `/about`        | Mission, values, timeline                                                                                   |
-| `/contact`      | Contact channels, booking form, map                                                                         |
+| `/contact`      | Contact channels and map                                                                                    |
+| `/doctors`      | Doctor directory (hidden until `showDoctors`)                                                               |
 
 ## Project structure
 
 ```
 src/
-├── data/site.ts             # ← all content lives here
-├── components/
-│   ├── booking/             # Booking modal, provider (useBooking) and form
-│   ├── cards/               # DoctorCard
-│   ├── layout/              # Header, Footer, MobileDock, ScrollManager
-│   └── ui/                  # Reveal, Counter, Accordion, SectionHeading, PageHero, Logo
-├── pages/                   # Route components (inner pages are lazy-loaded)
-│   └── home/                # Homepage — Assurance design, own header/footer
-├── templates/               # Reserved, unused design options (Templates 1, 2, 4)
-└── index.css                # Design tokens + component classes
+├── app/                 # Routes: layout, (site)/ pages, not-found, sitemap, robots, globals.css
+├── components/          # home/, layout/, pages/, site/, providers/, ui/ (shadcn), booking/, cards/
+├── constants/           # Values: site links, SEO, brand, hero slider …
+├── enums/               # String enums (routes, …)
+├── types/               # Shared types
+├── config/features.ts   # Feature switches
+├── data/site.ts         # Content (moves to the database)
+└── lib/                 # Helpers (cn, srcSet)
 ```
-
-## Performance & accessibility notes
-
-- Images are pre-compressed WebP (~1.4 MB total vs ~20 MB of original PNG/JPEG); below-the-fold images lazy-load.
-- Icons are tree-shaken SVGs (lucide-react) — no icon font download.
-- Inner pages are code-split; the hero image is preloaded.
-- Animations respect `prefers-reduced-motion`.
-- Mobile gets a thumb-reachable action dock (Emergency · Book · WhatsApp · Call).

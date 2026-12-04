@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useState, type FormEvent } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { ArrowRight, CalendarCheck, Check, Hospital, Video } from 'lucide-react'
@@ -153,7 +155,7 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
           {/* Date */}
           <div className="space-y-2">
             <span className="text-xs font-semibold text-ink-soft">Preferred date</span>
-            <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            <div className="-mx-1 flex scrollbar-none gap-2 overflow-x-auto px-1 pb-1">
               {days.map((d, i) => (
                 <button
                   key={d.toISOString()}

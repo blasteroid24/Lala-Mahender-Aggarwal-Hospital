@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { BookingDialog } from './BookingDialog'
 
@@ -28,7 +30,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useBooking() {
   const ctx = useContext(BookingContext)
   if (!ctx) throw new Error('useBooking must be used inside <BookingProvider>')
