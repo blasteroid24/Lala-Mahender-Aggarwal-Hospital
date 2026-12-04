@@ -5,15 +5,14 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { MobileDock } from '@/components/layout/MobileDock'
 import { ScrollManager } from '@/components/layout/ScrollManager'
-import { TemplateSwitcher } from '@/components/layout/TemplateSwitcher'
 import { BookingProvider } from '@/components/booking/BookingProvider'
 import { features } from '@/config/features'
-import { About, Contact, Doctors, NotFound, Specialities, Template2, Template3, Template4 } from '@/route-modules'
-import Home from '@/pages/Home'
+import { About, Contact, Doctors, NotFound, Specialities } from '@/route-modules'
+import Home from '@/pages/home'
 
 const motionFeatures = () => import('@/lib/motion-features').then((mod) => mod.default)
 
-/** Template 1 — the original site chrome around the main pages. */
+/** Site chrome (header, footer, mobile dock) around the inner pages. */
 function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -35,20 +34,17 @@ function App() {
       <MotionConfig reducedMotion="user">
         <BookingProvider>
           <ScrollManager />
-          <TemplateSwitcher />
           <Suspense fallback={<div className="min-h-screen" />}>
             <Routes>
+              {/* Homepage — the finalised "Assurance" design, with its own header and footer */}
+              <Route path="/" element={<Home />} />
               <Route element={<MainLayout />}>
-                <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 {features.showDoctors && <Route path="/doctors" element={<Doctors />} />}
                 <Route path="/specialities" element={<Specialities />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
-              <Route path="/template-2" element={<Template2 />} />
-              <Route path="/template-3" element={<Template3 />} />
-              <Route path="/template-4" element={<Template4 />} />
             </Routes>
           </Suspense>
         </BookingProvider>

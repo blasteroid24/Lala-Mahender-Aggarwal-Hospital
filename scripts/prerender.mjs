@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 
 // '/doctors' is omitted while features.showDoctors is false (src/config/features.ts)
-const ROUTES = ['/', '/about', '/specialities', '/contact', '/template-2', '/template-3', '/template-4']
+const ROUTES = ['/', '/about', '/specialities', '/contact']
 const DIST = path.resolve('dist')
 const SSR = path.resolve('dist-ssr')
 

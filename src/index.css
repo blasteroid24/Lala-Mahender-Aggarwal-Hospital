@@ -2,14 +2,17 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
-/* Fonts for the alternate landing templates (/template-2 … /template-4).
-   Browsers only download a font file when a page actually uses it. */
+/* Montserrat is the homepage (Assurance) font. Fraunces and DM Sans belong to the
+   reserved templates in src/templates/. Browsers only download a font file when a page actually uses it. */
 @import "@fontsource-variable/fraunces/wght.css";
 @import "@fontsource-variable/fraunces/wght-italic.css";
 @import "@fontsource-variable/montserrat";
 @import "@fontsource-variable/dm-sans";
 @import "tailwindcss";
 @import "tw-animate-css";
+
+/* Reserved, unused design templates — don't generate CSS for them (see src/templates/README.md) */
+@source not "./templates";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -22,7 +22,7 @@ npm run build    # production build in /dist
 > All names, figures, prices, ratings and testimonials in `site.ts` are placeholders — replace them with
 > verified information from the client before going live.
 
-## Feature switches & design templates
+## Feature switches
 
 `src/config/features.ts` holds site-wide switches:
 
@@ -30,24 +30,21 @@ npm run build    # production build in /dist
 | ---- | ------- | ------ |
 | `showDoctors` | `false` | Doctors section, "Find a Doctor" link and `/doctors` page (will be fed by the HMIS integration). Also remove/add `/doctors` in `scripts/prerender.mjs`. |
 | `showBooking` | `false` | Booking forms/buttons and health-package prices. When off, CTAs become Call / WhatsApp. |
-| `showTemplateSwitcher` | `true` | The "Template 1–4" design-preview bar. Set `VITE_SHOW_TEMPLATE_SWITCHER=false` at launch. |
 
-Alternate landing-page designs (each has its own header, footer and colour tokens in `src/index.css`):
+## Homepage design
 
-| Route | Template | Look |
-| ----- | -------- | ---- |
-| `/` | 1 · Classic Care | Teal & mint (the main site) |
-| `/template-2` | 2 · Visionary | Full-screen photo hero + quick-actions bar; white & sage with forest green, Fraunces headings |
-| `/template-3` | 3 · Assurance | Banner slider hero + "How can we help" search, tabbed specialities; navy & coral-red, Montserrat |
-| `/template-4` | 4 · Every Stage of Life | Split colour/photo hero, care by life stage; calm teal-green & soft peach, DM Sans |
+The homepage (`/`) uses the finalised **Template 3 · Assurance** design: banner slider hero, "How can we help"
+search, tabbed specialities; navy & coral-red, Montserrat. Its code is in `src/pages/home/` and it has its own
+header and footer. The inner pages (`/about`, `/specialities`, `/contact`) still use the shared site layout.
 
-Template code lives in `src/routes/template-N/`.
+The other design options (Templates 1, 2 and 4) are kept, unused, in `src/templates/`. See
+`src/templates/README.md` for how to preview or restore one.
 
 ## Pages
 
 | Route           | Page                                                       |
 | --------------- | ---------------------------------------------------------- |
-| `/`             | Home — hero search, stats, specialities, technology, doctors, case stories, testimonials, packages, FAQ, booking |
+| `/`             | Home (Assurance) — banner slider, "How can we help", centres, stats, facilities, quality, testimonials, FAQ |
 | `/specialities` | All centres of excellence with deep links (`#cardiology`) |
 | `/doctors`      | Doctor directory with search + speciality filter (`?q=` / `?speciality=`) |
 | `/about`        | Mission, values, timeline                                  |
@@ -61,10 +58,11 @@ src/
 ├── components/
 │   ├── booking/             # Booking modal, provider (useBooking) and form
 │   ├── cards/               # DoctorCard
-│   ├── home/                # Homepage sections
 │   ├── layout/              # Header, Footer, MobileDock, ScrollManager
 │   └── ui/                  # Reveal, Counter, Accordion, SectionHeading, PageHero, Logo
 ├── pages/                   # Route components (inner pages are lazy-loaded)
+│   └── home/                # Homepage — Assurance design, own header/footer
+├── templates/               # Reserved, unused design options (Templates 1, 2, 4)
 └── index.css                # Design tokens + component classes
 ```
 
