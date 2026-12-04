@@ -1,26 +1,23 @@
 import { Clock, Mail, MapPin, Navigation, Phone, Siren } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
-import { hospital } from '@/data/site'
 import { PageHero } from '@/components/site/PageHero'
 import { Reveal } from '@/components/site/Reveal'
 import { BookingForm } from '@/components/booking/BookingForm'
 import { features } from '@/config/features'
 import { cn } from '@/lib/utils'
+import type { ContactPageProps } from '@/types/pages'
+import type { ContactLinks, ContactSettings } from '@/types/settings'
 
-const channels = [
-  {
-    icon: Siren,
-    label: '24/7 Emergency',
-    value: hospital.emergencyPhone,
-    href: `tel:${hospital.emergencyPhone}`,
-    tone: 'alert',
-  },
-  { icon: Phone, label: 'Appointments', value: hospital.phone, href: `tel:${hospital.phone}` },
-  { icon: FaWhatsapp, label: 'WhatsApp', value: 'Chat with us', href: `https://wa.me/${hospital.whatsapp}` },
-  { icon: Mail, label: 'Email', value: hospital.email, href: `mailto:${hospital.email}` },
-] as const
+const contactChannels = (contact: ContactSettings, links: ContactLinks) =>
+  [
+    { icon: Siren, label: '24/7 Emergency', value: contact.emergencyPhone, href: links.emergency, tone: 'alert' },
+    { icon: Phone, label: 'Appointments', value: contact.phone, href: links.call },
+    { icon: FaWhatsapp, label: 'WhatsApp', value: 'Chat with us', href: links.whatsapp },
+    { icon: Mail, label: 'Email', value: contact.email, href: links.mail },
+  ] as const
 
-export function ContactPage() {
+export function ContactPage({ contact, hours, links }: ContactPageProps) {
+  const channels = contactChannels(contact, links)
   return (
     <>
       <PageHero
@@ -78,26 +75,21 @@ export function ContactPage() {
                   or any question at all.
                 </p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                  <a href={`tel:${hospital.phone}`} className="btn btn-primary py-4 text-base">
-                    <Phone className="size-5" /> Call {hospital.phone}
+                  <a href={links.call} className="btn btn-primary py-4 text-base">
+                    <Phone className="size-5" /> Call {contact.phone}
                   </a>
-                  <a
-                    href={`https://wa.me/${hospital.whatsapp}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-ghost py-4 text-base"
-                  >
+                  <a href={links.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost py-4 text-base">
                     <FaWhatsapp className="size-5" /> WhatsApp us
                   </a>
                 </div>
                 <dl className="mt-auto grid gap-4 border-t border-line pt-8 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs font-semibold tracking-wider text-brand-600 uppercase">OPD</dt>
-                    <dd className="mt-1 text-ink-soft">{hospital.hours.opd}</dd>
+                    <dd className="mt-1 text-ink-soft">{hours.opd}</dd>
                   </div>
                   <div>
                     <dt className="text-xs font-semibold tracking-wider text-alert uppercase">Emergency</dt>
-                    <dd className="mt-1 text-ink-soft">{hospital.hours.emergency}</dd>
+                    <dd className="mt-1 text-ink-soft">{hours.emergency}</dd>
                   </div>
                 </dl>
               </div>
@@ -107,7 +99,7 @@ export function ContactPage() {
             <div className="relative min-h-[320px] flex-1 overflow-hidden rounded-[32px] border border-line bg-canvas">
               <iframe
                 title="Hospital location"
-                src={`https://maps.google.com/maps?q=${encodeURIComponent(hospital.address)}&output=embed`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(contact.address)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0 size-full grayscale-[0.3]"
@@ -116,17 +108,17 @@ export function ContactPage() {
             <div className="rounded-[28px] bg-brand-950 p-7 text-brand-100/80">
               <p className="flex items-start gap-3">
                 <MapPin className="mt-1 size-5 shrink-0 text-mint-400" />
-                <span className="text-white">{hospital.address}</span>
+                <span className="text-white">{contact.address}</span>
               </p>
               <p className="mt-4 flex items-start gap-3 text-sm">
                 <Clock className="mt-0.5 size-5 shrink-0 text-mint-400" />
                 <span>
-                  OPD: {hospital.hours.opd}
+                  OPD: {hours.opd}
                   <br />
-                  Emergency: {hospital.hours.emergency}
+                  Emergency: {hours.emergency}
                 </span>
               </p>
-              <a href={hospital.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-light mt-6">
+              <a href={links.directions} target="_blank" rel="noreferrer" className="btn btn-light mt-6">
                 <Navigation className="size-4" /> Get directions
               </a>
             </div>

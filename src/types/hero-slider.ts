@@ -1,16 +1,25 @@
-import type { ReactNode } from 'react'
-import type { SlideTone } from '@/enums/hero-slider'
+import type { ComponentProps } from 'react'
+import type { HeroSlide } from '@/types/content'
+import type { ContactLinks } from '@/types/settings'
 
-export type HeroSlide = {
-  /** Short title, used for screen-reader labels. */
-  label: string
-  /** Background brightness, so the dots stay visible on top of it. */
-  tone: SlideTone
-  render: () => ReactNode
+/** Settings-derived values the slides need (eyebrow defaults, phone links). */
+export type HeroSlideContext = {
+  links: ContactLinks
+  emergencyPhone: string
+  /** Default eyebrow for the banner slide, e.g. "Multi-speciality Hospital · Since 1994". */
+  bannerEyebrow: string
+  /** Default eyebrow for the emergency slide (emergency hours). */
+  emergencyEyebrow: string
 }
+
+export type HeroSliderProps = { slides: HeroSlide[]; context: HeroSlideContext }
+
+export type HeroSlideProps = { slide: HeroSlide; context: HeroSlideContext; isFirst: boolean }
 
 export type SlideDotsProps = {
   slides: HeroSlide[]
   activeIndex: number
   onSelect: (index: number) => void
 }
+
+export type SlideHeadingProps = ComponentProps<'h2'> & { isFirst: boolean }

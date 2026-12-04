@@ -1,4 +1,3 @@
-import { hospital } from '@/data/site'
 import { BRAND_ASSETS } from '@/constants/brand'
 
 /** Public origin of the site. Set NEXT_PUBLIC_SITE_URL in each environment once the domain is ready. */
@@ -10,13 +9,12 @@ export const SITE_LANGUAGE = 'en'
 /** Browser UI colour on mobile (navy-950). */
 export const THEME_COLOR = '#0c1530'
 
-export const DEFAULT_TITLE = `${hospital.name} — Multi-speciality Care`
 /** Inner pages render as "About us · LMAH Hospital". */
-export const TITLE_TEMPLATE = `%s · ${hospital.shortName}`
+export const titleTemplate = (shortName: string) => `%s · ${shortName}`
 
-export const DEFAULT_DESCRIPTION = `${hospital.name}: 30+ years of compassionate, multi-speciality care with 24/7 emergency, expert doctors and advanced diagnostics.`
-
-export const OG_IMAGE = '/img/banner.webp'
+/** About page description, which names the hospital. */
+export const aboutDescription = (name: string) =>
+  `${name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`
 
 export const ICONS = {
   icon: BRAND_ASSETS.favicon,
@@ -26,7 +24,6 @@ export const ICONS = {
 export const PAGE_META = {
   about: {
     title: 'About us',
-    description: `${hospital.name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`,
   },
   specialities: {
     title: 'Specialities',

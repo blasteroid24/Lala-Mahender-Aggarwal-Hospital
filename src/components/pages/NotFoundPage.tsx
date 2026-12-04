@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Phone, Siren } from 'lucide-react'
-import { hospital } from '@/data/site'
 import { AppRoute } from '@/enums/routes'
-import { btnNavy, callHref, container, emergencyHref, headingCls, outlineBtn } from '@/constants/site'
+import { btnNavy, container, headingCls, outlineBtn } from '@/constants/site'
+import type { NotFoundPageProps } from '@/types/pages'
 import { NOT_FOUND_CODE, NOT_FOUND_COPY, NOT_FOUND_LINKS } from '@/constants/not-found'
 import { cn } from '@/lib/utils'
 
 /** 404 page in the homepage (Assurance) style: clear message, a way home, popular pages, emergency number. */
-export function NotFoundPage() {
+export function NotFoundPage({ links, emergencyPhone }: NotFoundPageProps) {
   return (
     <section aria-labelledby="not-found-title" className="relative overflow-hidden bg-navy-50 py-16 md:py-24">
       <p
@@ -34,7 +34,7 @@ export function NotFoundPage() {
               <ArrowLeft className="size-4" aria-hidden="true" />
               {NOT_FOUND_COPY.homeCta}
             </Link>
-            <a href={callHref} className={cn(outlineBtn, 'bg-white py-3')}>
+            <a href={links.call} className={cn(outlineBtn, 'bg-white py-3')}>
               <Phone className="size-4" aria-hidden="true" />
               {NOT_FOUND_COPY.callCta}
             </a>
@@ -70,8 +70,8 @@ export function NotFoundPage() {
             <Siren className="size-4" aria-hidden="true" />
           </span>
           {NOT_FOUND_COPY.emergencyLead}
-          <a href={emergencyHref} className="font-semibold text-coral-700 underline-offset-4 hover:underline">
-            {NOT_FOUND_COPY.emergencyCta} {hospital.emergencyPhone}
+          <a href={links.emergency} className="font-semibold text-coral-700 underline-offset-4 hover:underline">
+            {NOT_FOUND_COPY.emergencyCta} {emergencyPhone}
           </a>
         </p>
       </div>

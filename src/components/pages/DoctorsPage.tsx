@@ -4,11 +4,13 @@ import { useMemo } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { AnimatePresence, m } from 'motion/react'
 import { Search, SearchX } from 'lucide-react'
-import { doctors, specialities } from '@/data/site'
+import { doctors } from '@/data/doctors'
+import { useBooking } from '@/components/booking/BookingProvider'
 import { PageHero } from '@/components/site/PageHero'
 import { DoctorCard } from '@/components/cards/DoctorCard'
 
 export function DoctorsPage() {
+  const { specialities } = useBooking()
   const params = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -33,7 +35,7 @@ export function DoctorsPage() {
       const haystack = [d.name, d.role, d.qualifications, s?.name ?? ''].join(' ').toLowerCase()
       return (!spec || d.speciality === spec) && (!term || haystack.includes(term))
     })
-  }, [q, spec])
+  }, [q, spec, specialities])
 
   return (
     <>

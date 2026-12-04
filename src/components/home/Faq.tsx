@@ -2,16 +2,13 @@
 
 import { useId, useState } from 'react'
 import { Minus, Phone, Plus } from 'lucide-react'
-import { faqs, hospital } from '@/data/site'
 import { Reveal } from '@/components/site/Reveal'
 import { cn } from '@/lib/utils'
-import { callHref, container, headingCls } from '@/constants/site'
+import { container, headingCls } from '@/constants/site'
 import { HomeSection } from '@/enums/routes'
+import type { FaqProps } from '@/types/home'
 
-// Booking isn't offered on the site, so leave out questions about appointments
-const items = faqs.filter((f) => !/appointment|book/i.test(`${f.q} ${f.a}`))
-
-export function Faq() {
+export function Faq({ faqs, links, phone }: FaqProps) {
   const [open, setOpen] = useState<number | null>(0)
   const uid = useId()
 
@@ -30,7 +27,7 @@ export function Faq() {
             Can’t find what you’re looking for? Our front desk is happy to help.
           </p>
           <a
-            href={callHref}
+            href={links.call}
             className="mt-6 inline-flex items-center gap-3 rounded-xl border border-navy-100 bg-navy-50 px-5 py-4 transition-colors hover:border-navy-300"
           >
             <span className="inline-flex size-10 items-center justify-center rounded-full bg-navy-700 text-white">
@@ -38,19 +35,19 @@ export function Faq() {
             </span>
             <span className="leading-tight">
               <span className="block text-[13px] text-navy-900/70">Front desk</span>
-              <span className="block font-montserrat text-[17px] font-semibold text-navy-900">{hospital.phone}</span>
+              <span className="block font-montserrat text-[17px] font-semibold text-navy-900">{phone}</span>
             </span>
           </a>
         </Reveal>
 
         <Reveal delay={0.05}>
           <ul className="divide-y divide-navy-100 border-y border-navy-100">
-            {items.map((f, i) => {
+            {faqs.map((f, i) => {
               const isOpen = open === i
               const btnId = `${uid}-q${i}`
               const panelId = `${uid}-a${i}`
               return (
-                <li key={f.q}>
+                <li key={f.id}>
                   <h3>
                     <button
                       id={btnId}
@@ -60,7 +57,7 @@ export function Faq() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="flex w-full items-center justify-between gap-6 py-5 text-left font-montserrat text-[16.5px] font-semibold text-navy-900 transition-colors hover:text-navy-600 md:text-[17px]"
                     >
-                      {f.q}
+                      {f.question}
                       <span
                         className={cn(
                           'inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors',
@@ -89,7 +86,7 @@ export function Faq() {
                           !isOpen && 'invisible',
                         )}
                       >
-                        {f.a}
+                        {f.answer}
                       </p>
                     </div>
                   </div>

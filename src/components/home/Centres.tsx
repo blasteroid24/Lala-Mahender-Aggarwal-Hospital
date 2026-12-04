@@ -3,25 +3,25 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Phone } from 'lucide-react'
-import { hospital, specialities } from '@/data/site'
 import { Reveal } from '@/components/site/Reveal'
 import { cn } from '@/lib/utils'
 import { SectionHead } from './SectionHead'
-import { callHref, container, headingCls, outlineBtn, specialityHref } from '@/constants/site'
+import { CONTENT_ICONS } from '@/constants/icons'
+import { SPECIALITY_GROUP_LABELS } from '@/constants/content'
+import { container, headingCls, outlineBtn, specialityHref } from '@/constants/site'
+import { SpecialityGroup } from '@/enums/content'
 import { AppRoute, HomeSection } from '@/enums/routes'
+import type { Speciality } from '@/types/content'
+import type { CentresProps } from '@/types/home'
 
-const groups = [
-  { id: 'heart-brain', label: 'Heart & Brain', slugs: ['cardiology', 'neurosciences'] },
-  { id: 'surgery-cancer', label: 'Surgery & Cancer', slugs: ['oncology', 'orthopaedics', 'gastro'] },
-  { id: 'women-children', label: 'Women & Children', slugs: ['gynaecology', 'paediatrics'] },
-  {
-    id: 'diagnostics',
-    label: 'Diagnostics & Support',
-    slugs: ['radiology', 'laboratory', 'nephrology', 'ent-eye', 'emergency'],
-  },
-].map((g) => ({ ...g, items: specialities.filter((s) => g.slugs.includes(s.slug)) }))
+/** Tabs in enum order; empty groups are left out. */
+const groupSpecialities = (specialities: Speciality[]) =>
+  Object.values(SpecialityGroup)
+    .map((id) => ({ id, label: SPECIALITY_GROUP_LABELS[id], items: specialities.filter((s) => s.group === id) }))
+    .filter((group) => group.items.length > 0)
 
-export function Centres() {
+export function Centres({ specialities, links, phone }: CentresProps) {
+  const groups = groupSpecialities(specialities)
   const [active, setActive] = useState(0)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -105,37 +105,40 @@ export function Centres() {
               className="pt-8 focus-visible:rounded-lg"
             >
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {g.items.map((s) => (
-                  <li key={s.slug}>
-                    <article className="group flex h-full flex-col rounded-xl border border-navy-100 bg-white p-6 transition-shadow duration-300 hover:shadow-lift">
-                      <span className="inline-flex size-12 items-center justify-center rounded-lg bg-navy-50 text-navy-700 ring-1 ring-navy-100">
-                        <s.icon className="size-6" aria-hidden="true" />
-                      </span>
-                      <h3 className={cn(headingCls, 'mt-5 text-[19px] leading-snug')}>{s.name}</h3>
-                      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-900/75">{s.description}</p>
-                      <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${s.name} highlights`}>
-                        {s.highlights.map((h) => (
-                          <li
-                            key={h}
-                            className="rounded-full bg-navy-50 px-3 py-1 text-[12.5px] font-medium text-navy-700"
-                          >
-                            {h}
-                          </li>
-                        ))}
-                      </ul>
-                      <Link
-                        href={specialityHref(s.slug)}
-                        className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy-700 hover:text-navy-500"
-                      >
-                        Learn more<span className="sr-only"> about {s.name}</span>
-                        <ArrowRight
-                          className="size-4 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </article>
-                  </li>
-                ))}
+                {g.items.map((s) => {
+                  const Icon = CONTENT_ICONS[s.icon]
+                  return (
+                    <li key={s.id}>
+                      <article className="group flex h-full flex-col rounded-xl border border-navy-100 bg-white p-6 transition-shadow duration-300 hover:shadow-lift">
+                        <span className="inline-flex size-12 items-center justify-center rounded-lg bg-navy-50 text-navy-700 ring-1 ring-navy-100">
+                          <Icon className="size-6" aria-hidden />
+                        </span>
+                        <h3 className={cn(headingCls, 'mt-5 text-[19px] leading-snug')}>{s.name}</h3>
+                        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-900/75">{s.descriptionText}</p>
+                        <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${s.name} highlights`}>
+                          {s.highlights.map((h) => (
+                            <li
+                              key={h}
+                              className="rounded-full bg-navy-50 px-3 py-1 text-[12.5px] font-medium text-navy-700"
+                            >
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                        <Link
+                          href={specialityHref(s.slug)}
+                          className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy-700 hover:text-navy-500"
+                        >
+                          Learn more<span className="sr-only"> about {s.name}</span>
+                          <ArrowRight
+                            className="size-4 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </article>
+                    </li>
+                  )
+                })}
                 {g.items.length % 3 !== 0 && (
                   <li className={g.items.length % 2 === 0 ? 'sm:max-lg:hidden' : undefined}>
                     <div className="flex h-full flex-col justify-center rounded-xl bg-navy-700 p-6 text-white sm:p-8">
@@ -146,11 +149,11 @@ export function Centres() {
                         Tell our front desk what’s troubling you — we’ll guide you to the right specialist.
                       </p>
                       <a
-                        href={callHref}
+                        href={links.call}
                         className="mt-6 inline-flex items-center gap-2 self-start rounded-lg bg-white px-5 py-3 text-sm font-semibold text-navy-700 transition-colors hover:bg-navy-50"
                       >
                         <Phone className="size-4" aria-hidden="true" />
-                        Call {hospital.phone}
+                        Call {phone}
                       </a>
                     </div>
                   </li>

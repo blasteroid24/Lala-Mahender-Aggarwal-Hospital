@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { NotFoundPage } from '@/components/pages/NotFoundPage'
+import { NotFoundContent } from '@/components/pages/NotFoundContent'
 import { PAGE_META } from '@/constants/seo'
 import SiteLayout from './(site)/layout'
 
@@ -9,7 +9,7 @@ export const metadata: Metadata = PAGE_META.notFound
 export default function NotFound() {
   return (
     <SiteLayout>
-      <NotFoundPage />
+      <NotFoundContent />
     </SiteLayout>
   )
 }

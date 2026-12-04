@@ -6,8 +6,9 @@ These rules are **mandatory**. If a rule blocks you, stop and ask instead of wor
 ## Project at a glance
 
 Website for **Lala Mahendra Aggarwal Hospital**: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript,
-Tailwind CSS v4, Motion, shadcn/ui (admin). Public pages are statically rendered; an admin panel at `/admin` is
-being added (plan in the local, gitignored `docs/plan/`).
+Tailwind CSS v4, Motion, shadcn/ui (admin), Drizzle + Postgres, S3-compatible storage. Content lives in the database
+and public pages are prerendered from cached loaders; an admin panel at `/admin` is being added (plan in the local,
+gitignored `docs/plan/`). Local setup needs Docker — see the README.
 
 | Command            | What it does                                                    |
 | ------------------ | --------------------------------------------------------------- |
@@ -16,6 +17,8 @@ being added (plan in the local, gitignored `docs/plan/`).
 | `npm run check`    | Type-check + lint + format check — **must pass before handoff** |
 | `npm run format`   | Format everything with Prettier                                 |
 | `npm run lint:fix` | Auto-fix ESLint issues                                          |
+| `npm run infra:up` | Start Postgres, SeaweedFS and Mailpit (Docker)                  |
+| `npm run db:*`     | `generate`, `migrate`, `studio`, `seed` — see the README        |
 
 ## Folder structure
 
@@ -37,9 +40,27 @@ src/
 │   ├── providers/    # Client providers (MotionProvider …)
 │   ├── booking/      # Booking flow (hidden while features.showBooking is false)
 │   └── cards/        # Card components
+├── db/               # Drizzle schema (schema/), client (index.ts), seed data (seed/)
+├── schemas/          # Zod schemas — shared by admin forms, server actions and loaders
+├── server/           # Server-only code: content/ loaders, storage/, media/, mail/
+├── env.ts            # Environment variables, validated at startup
 ├── lib/              # Pure helpers (no JSX content, no side effects at import)
-└── data/             # Legacy content file (site.ts) — moves to the database in stage 2
+└── data/             # doctors.ts — placeholder until the HMIS integration
 ```
+
+## Data rules
+
+- **Content comes from the database, never from constants.** Pages (server components) call loaders in
+  `src/server/content/` and pass plain typed props down; components never query the database.
+- Every loader uses `'use cache'` + `cacheLife('max')` + `cacheTag(CacheTag.…)`. A loader that resolves images also
+  tags `CacheTag.Media`. Every mutation calls `revalidateContent(...tags)` for what it changed.
+- Cached functions must return plain serialisable data (no functions, no class instances).
+- Schema changes: edit `src/db/schema/`, then `npm run db:generate` and commit the new file in `drizzle/`.
+  Never edit an applied migration.
+- Settings rows are JSONB validated by `settingSchemas` in `src/schemas/settings.ts`, on write and on read.
+- Files under `src/server/` and `src/db/` import `'server-only'`. Scripts run with
+  `tsx --conditions=react-server` so they can import them.
+- Images: render `ImageAsset` (`src`, `srcSet`, `width`, `height`, `alt`) from a loader with a plain `<img>`.
 
 ## Rule 1 — No magic strings or magic numbers
 
@@ -161,7 +182,7 @@ export enum ButtonVariant {
 - Every interactive element is keyboard-reachable with a visible focus state; icon-only buttons have an
   `aria-label` (from constants).
 - Every `<img>` has meaningful `alt` (or `alt=""` if decorative), explicit `width`/`height`, and
-  `loading="lazy"` when below the fold. Use WebP from `public/img/` with `srcSet()` from `@/lib/utils`.
+  `loading="lazy"` when below the fold. Images come from loaders as `ImageAsset` (WebP variants in storage).
 - Text contrast must meet WCAG AA.
 - Respect `prefers-reduced-motion` (`MotionProvider` sets `MotionConfig reducedMotion="user"`).
 - Use `m.*` components (not `motion.*`) — `LazyMotion strict` loads animation features lazily.
@@ -181,8 +202,9 @@ export enum ButtonVariant {
 
 ## Brand / logo
 
-- **Hospital name.** Full name: **Lala Mahendra Aggarwal Hospital** (`hospital.name`). Short name: **LMAH Hospital**
-  (`hospital.shortName`). Never type either name in a component — always read it from `hospital`.
+- **Hospital name.** Full name: **Lala Mahendra Aggarwal Hospital** (`branding.name`). Short name: **LMAH Hospital**
+  (`branding.shortName`), from the Branding setting. Never type either name in a component — pass it in from
+  `getSetting(SettingKey.Branding)` / `getSiteSettings()`.
   - Use the **full name** where there is room and it matters: page `<title>`/meta, desktop header, footer,
     copyright line, About page intro.
   - Use the **short name** everywhere space is tight or the name repeats: mobile header, buttons, section labels,
@@ -201,7 +223,7 @@ export enum ButtonVariant {
 
 ## Existing code
 
-Some older code (notably `src/data/site.ts` and `src/components/home/`) predates these rules and still has inline
+Some older code (notably `src/components/home/` and `src/components/pages/`) predates these rules and still has inline
 strings and types. **When you touch a file, bring the parts you change up to these rules.** Do not start a
 repo-wide refactor unless asked.
 

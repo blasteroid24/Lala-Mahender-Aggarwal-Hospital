@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import { ShieldCheck, X } from 'lucide-react'
 import { BookingForm } from './BookingForm'
-import type { BookingPreset } from './BookingProvider'
+import type { BookingPreset } from '@/types/booking'
 
 type BookingDialogProps = {
   open: boolean

@@ -2,37 +2,37 @@
 
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { FaWhatsapp } from 'react-icons/fa6'
-import { ArrowRight, MapPin, Phone, Search } from 'lucide-react'
-import { hospital, specialities } from '@/data/site'
+import { ArrowRight, Search } from 'lucide-react'
+import { ActionLink } from '@/components/site/ActionLink'
+import { actionHref } from '@/lib/contact'
 import { cn } from '@/lib/utils'
-import { callHref, container, directionsHref, headingCls, specialityHref, whatsappHref } from '@/constants/site'
+import { LINK_ACTION_ICONS } from '@/constants/icons'
+import { container, headingCls, specialityHref } from '@/constants/site'
+import { LinkAction } from '@/enums/content'
 import { AppRoute } from '@/enums/routes'
+import type { Speciality } from '@/types/content'
+import type { HelpCardProps } from '@/types/home'
 
 /** Best speciality for a free-text query: exact name, then name, then any text. */
-function findSpeciality(q: string) {
+function findSpeciality(specialities: Speciality[], q: string) {
   const needle = q.trim().toLowerCase()
   if (!needle) return undefined
   return (
     specialities.find((s) => s.name.toLowerCase() === needle) ??
     specialities.find((s) => s.name.toLowerCase().includes(needle)) ??
-    specialities.find((s) => [s.short, s.description, ...s.highlights].some((t) => t.toLowerCase().includes(needle)))
+    specialities.find((s) =>
+      [s.summary, s.descriptionText, ...s.highlights].some((t) => t.toLowerCase().includes(needle)),
+    )
   )
 }
 
-const quick = [
-  { label: 'Call us', sub: hospital.phone, href: callHref, Icon: Phone, external: false },
-  { label: 'WhatsApp', sub: 'Chat with our desk', href: whatsappHref, Icon: FaWhatsapp, external: true },
-  { label: 'Directions', sub: 'Find the hospital', href: directionsHref, Icon: MapPin, external: true },
-]
-
-export function HelpCard() {
+export function HelpCard({ specialities, quickLinks, links, phone }: HelpCardProps) {
   const router = useRouter()
   const [query, setQuery] = useState('')
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
-    const match = findSpeciality(query)
+    const match = findSpeciality(specialities, query)
     router.push(match ? specialityHref(match.slug) : AppRoute.Specialities)
   }
 
@@ -84,23 +84,31 @@ export function HelpCard() {
             </div>
 
             <ul className="grid gap-3 sm:grid-cols-3 lg:border-l lg:border-navy-100 lg:pl-12">
-              {quick.map(({ label, sub, href, Icon, external }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="group flex h-full items-center gap-4 rounded-xl border border-navy-100 bg-navy-50 p-4 transition-colors hover:border-navy-300 hover:bg-white sm:flex-col sm:items-start sm:gap-3 lg:justify-center"
-                  >
-                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-navy-700 ring-1 ring-navy-100 transition-colors group-hover:bg-navy-700 group-hover:text-white">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="leading-tight">
-                      <span className="block font-montserrat text-[15px] font-semibold text-navy-900">{label}</span>
-                      <span className="mt-1 block text-[13px] text-navy-900/70">{sub}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
+              {quickLinks.map((link) => {
+                const Icon = LINK_ACTION_ICONS[link.action]
+                return (
+                  <li key={link.id}>
+                    <ActionLink
+                      action={link.action}
+                      href={actionHref(link.action, links, link.href)}
+                      withIcon={false}
+                      className="group flex h-full items-center gap-4 rounded-xl border border-navy-100 bg-navy-50 p-4 transition-colors hover:border-navy-300 hover:bg-white sm:flex-col sm:items-start sm:gap-3 lg:justify-center"
+                    >
+                      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-navy-700 ring-1 ring-navy-100 transition-colors group-hover:bg-navy-700 group-hover:text-white">
+                        {Icon && <Icon className="size-5" aria-hidden />}
+                      </span>
+                      <span className="leading-tight">
+                        <span className="block font-montserrat text-[15px] font-semibold text-navy-900">
+                          {link.label}
+                        </span>
+                        <span className="mt-1 block text-[13px] text-navy-900/70">
+                          {link.description ?? (link.action === LinkAction.Call ? phone : null)}
+                        </span>
+                      </span>
+                    </ActionLink>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         </div>

@@ -1,0 +1,88 @@
+/**
+ * PLACEHOLDER doctors for the hidden /doctors page and booking form (features.showDoctors / showBooking).
+ * Real doctor data will come from the HMIS integration (D-010) — do not move this into the CMS.
+ */
+import type { Doctor } from '@/types/doctors'
+
+export const doctors: Doctor[] = [
+  {
+    id: 'neha-kapoor',
+    name: 'Dr. Neha Kapoor',
+    role: 'Senior Consultant, Cardiology',
+    speciality: 'cardiology',
+    experience: 16,
+    qualifications: 'MBBS, MD, DM (Cardiology)',
+    languages: ['English', 'Hindi'],
+    available: 'Mon, Wed, Fri',
+  },
+  {
+    id: 'arjun-mehta',
+    name: 'Dr. Arjun Mehta',
+    role: 'Director, Orthopaedics',
+    speciality: 'orthopaedics',
+    experience: 21,
+    qualifications: 'MBBS, MS (Ortho), Fellowship Joint Replacement',
+    languages: ['English', 'Hindi'],
+    available: 'Tue, Thu, Sat',
+  },
+  {
+    id: 'grace-thomas',
+    name: 'Dr. Grace Thomas',
+    role: 'Consultant, Paediatrics',
+    speciality: 'paediatrics',
+    experience: 12,
+    qualifications: 'MBBS, MD (Paediatrics)',
+    languages: ['English', 'Hindi'],
+    available: 'Mon – Sat',
+  },
+  {
+    id: 'rajesh-kumar',
+    name: 'Dr. Rajesh Kumar',
+    role: 'Medical Director, Internal Medicine',
+    speciality: 'emergency',
+    experience: 30,
+    qualifications: 'MBBS, MD (Medicine), FICP',
+    languages: ['English', 'Hindi', 'Punjabi'],
+    available: 'Mon – Fri',
+  },
+  {
+    id: 'vikram-sethi',
+    name: 'Dr. Vikram Sethi',
+    role: 'Senior Consultant, Neurosurgery',
+    speciality: 'neurosciences',
+    experience: 18,
+    qualifications: 'MBBS, MS, MCh (Neurosurgery)',
+    languages: ['English', 'Hindi'],
+    available: 'Mon, Thu',
+  },
+  {
+    id: 'rachit-saxena',
+    name: 'Dr. Rachit Saxena',
+    role: 'Consultant, Surgical Oncology',
+    speciality: 'oncology',
+    experience: 14,
+    qualifications: 'MBBS, MS, MCh (Surgical Oncology)',
+    languages: ['English', 'Hindi'],
+    available: 'Tue, Fri',
+  },
+  {
+    id: 'anita-verma',
+    name: 'Dr. Anita Verma',
+    role: 'Consultant, Obstetrics & Gynaecology',
+    speciality: 'gynaecology',
+    experience: 15,
+    qualifications: 'MBBS, MS (OBG), DNB',
+    languages: ['English', 'Hindi'],
+    available: 'Mon – Sat',
+  },
+  {
+    id: 'priya-chawla',
+    name: 'Dr. Priya Chawla',
+    role: 'Consultant, Radiology',
+    speciality: 'radiology',
+    experience: 11,
+    qualifications: 'MBBS, MD (Radiodiagnosis)',
+    languages: ['English', 'Hindi'],
+    available: 'Mon – Sat',
+  },
+]

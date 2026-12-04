@@ -1,18 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Geist, Instrument_Serif, Montserrat, Plus_Jakarta_Sans } from 'next/font/google'
-import { hospital } from '@/data/site'
-import {
-  DEFAULT_DESCRIPTION,
-  DEFAULT_TITLE,
-  ICONS,
-  OG_IMAGE,
-  SITE_LANGUAGE,
-  SITE_LOCALE,
-  SITE_URL,
-  THEME_COLOR,
-  TITLE_TEMPLATE,
-} from '@/constants/seo'
+import { ICONS, SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
+import { SettingKey } from '@/enums/content'
+import { getImages, pickImage } from '@/server/content/media'
+import { getSetting } from '@/server/content/settings'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' })
@@ -26,20 +18,24 @@ const instrument = Instrument_Serif({
   variable: '--font-instrument',
 })
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: DEFAULT_TITLE, template: TITLE_TEMPLATE },
-  description: DEFAULT_DESCRIPTION,
-  applicationName: hospital.shortName,
-  icons: ICONS,
-  openGraph: {
-    type: 'website',
-    locale: SITE_LOCALE,
-    siteName: hospital.name,
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
-    images: [OG_IMAGE],
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const [branding, seo] = await Promise.all([getSetting(SettingKey.Branding), getSetting(SettingKey.Seo)])
+  const ogImage = pickImage(await getImages([seo.ogImageId]), seo.ogImageId)
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: seo.defaultTitle, template: titleTemplate(branding.shortName) },
+    description: seo.defaultDescription,
+    applicationName: branding.shortName,
+    icons: ICONS,
+    openGraph: {
+      type: 'website',
+      locale: SITE_LOCALE,
+      siteName: branding.name,
+      title: seo.defaultTitle,
+      description: seo.defaultDescription,
+      images: ogImage ? [{ url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }] : [],
+    },
+  }
 }
 
 export const viewport: Viewport = {

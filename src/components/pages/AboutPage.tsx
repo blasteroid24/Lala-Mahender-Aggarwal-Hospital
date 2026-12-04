@@ -1,66 +1,68 @@
-import { Award, HandHeart, Lightbulb, ShieldCheck } from 'lucide-react'
-import { hospital, milestones, stats, values } from '@/data/site'
 import { PageHero } from '@/components/site/PageHero'
 import { Reveal } from '@/components/site/Reveal'
 import { Counter } from '@/components/site/Counter'
 import { SectionHeading } from '@/components/site/SectionHeading'
-import { srcSet } from '@/lib/utils'
+import { CONTENT_ICONS } from '@/constants/icons'
+import type { AboutPageProps } from '@/types/pages'
 
-const valueIcons = [ShieldCheck, Lightbulb, HandHeart, Award]
-
-export function AboutPage() {
+export function AboutPage({ branding, intro, stats, values, milestones }: AboutPageProps) {
+  const { primaryImage, secondaryImage } = intro
   return (
     <>
       <PageHero
         crumb="About us"
         title={
           <>
-            Healing with <span className="serif-accent text-gradient pr-2">heart</span> since {hospital.established}
+            Healing with <span className="serif-accent text-gradient pr-2">heart</span> since {branding.established}
           </>
         }
-        description={`${hospital.name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`}
+        description={`${branding.name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`}
       />
 
       {/* Mission */}
       <section className="section bg-white">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
-            <div className="overflow-hidden rounded-[36px]">
-              <img
-                src="/img/tech1.webp"
-                srcSet={srcSet('/img/tech1.webp')}
-                sizes="(min-width: 1024px) 400px, 50vw"
-                alt="Our critical care unit"
-                loading="lazy"
-                className="aspect-[4/4.2] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -right-4 -bottom-6 hidden w-56 overflow-hidden rounded-3xl border-[6px] border-white shadow-lift sm:block md:-right-8">
-              <img
-                src="/img/case2.webp"
-                srcSet={srcSet('/img/case2.webp')}
-                sizes="(min-width: 1024px) 400px, 50vw"
-                alt="A cardiologist explaining a scan to a patient"
-                loading="lazy"
-                className="aspect-square w-full object-cover"
-              />
-            </div>
+            {primaryImage && (
+              <div className="overflow-hidden rounded-[36px]">
+                <img
+                  src={primaryImage.src}
+                  srcSet={primaryImage.srcSet}
+                  sizes="(min-width: 1024px) 400px, 50vw"
+                  width={primaryImage.width}
+                  height={primaryImage.height}
+                  alt={primaryImage.alt}
+                  loading="lazy"
+                  className="aspect-[4/4.2] w-full object-cover"
+                />
+              </div>
+            )}
+            {secondaryImage && (
+              <div className="absolute -right-4 -bottom-6 hidden w-56 overflow-hidden rounded-3xl border-[6px] border-white shadow-lift sm:block md:-right-8">
+                <img
+                  src={secondaryImage.src}
+                  srcSet={secondaryImage.srcSet}
+                  sizes="(min-width: 1024px) 400px, 50vw"
+                  width={secondaryImage.width}
+                  height={secondaryImage.height}
+                  alt={secondaryImage.alt}
+                  loading="lazy"
+                  className="aspect-square w-full object-cover"
+                />
+              </div>
+            )}
           </Reveal>
           <Reveal delay={0.1}>
             <span className="eyebrow">
               <span className="size-1.5 rounded-full bg-brand-500" /> Our mission
             </span>
             <h2 className="mt-5 text-4xl leading-[1.1] md:text-5xl">
-              Leading through clinical excellence <span className="serif-accent text-brand-600">and empathy.</span>
+              {intro.missionTitle} <span className="serif-accent text-brand-600">{intro.missionAccent}</span>
             </h2>
-            <p className="mt-6 text-lg text-ink-soft">
-              For over three decades we have been at the forefront of medical care in the region. But we’ve always
-              believed a hospital is more than buildings and machines — it’s the thousands of families we’ve served, and
-              the lives transformed through dedicated, honest care.
-            </p>
+            <p className="mt-6 text-lg text-ink-soft">{intro.missionBody}</p>
             <div className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">
               {stats.slice(0, 4).map((s) => (
-                <div key={s.label}>
+                <div key={s.id}>
                   <Counter
                     value={s.value}
                     suffix={s.suffix}
@@ -88,10 +90,10 @@ export function AboutPage() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => {
-              const Icon = valueIcons[i % valueIcons.length]
+              const Icon = CONTENT_ICONS[v.icon]
               return (
                 <Reveal
-                  key={v.title}
+                  key={v.id}
                   delay={i * 0.06}
                   className="group rounded-[28px] border border-line bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
                 >
@@ -99,7 +101,7 @@ export function AboutPage() {
                     <Icon className="size-6" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-6 text-xl">{v.title}</h3>
-                  <p className="mt-2 text-sm text-ink-soft">{v.desc}</p>
+                  <p className="mt-2 text-sm text-ink-soft">{v.description}</p>
                 </Reveal>
               )
             })}
@@ -128,7 +130,7 @@ export function AboutPage() {
               aria-hidden="true"
             />
             {milestones.map((m, i) => (
-              <Reveal key={m.year} delay={i * 0.05}>
+              <Reveal key={m.id} delay={i * 0.05}>
                 <li className="relative flex gap-6">
                   <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-4 border-white bg-brand-600 font-heading text-xs font-bold text-white shadow-glow">
                     {m.year === 'Today' ? 'Now' : `'${m.year.slice(2)}`}

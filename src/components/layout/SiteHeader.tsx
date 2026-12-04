@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Clock, Mail, Menu, Phone, Siren, X } from 'lucide-react'
-import { hospital } from '@/data/site'
 import { LogoMark } from '@/components/site/Logo'
 import { AppRoute } from '@/enums/routes'
 import { cn } from '@/lib/utils'
-import { btnCoral, callHref, container, emergencyHref, mailHref, navItems } from '@/constants/site'
+import { btnCoral, container, navItems } from '@/constants/site'
+import type { SiteHeaderProps } from '@/types/layout'
 
 const linkCls =
   'rounded-md px-2.5 py-2 text-[14.5px] whitespace-nowrap font-medium text-navy-900/80 transition-colors hover:bg-navy-50 hover:text-navy-700'
 
 /** Site-wide header: emergency/contact utility bar + sticky main bar with navigation. */
-export function SiteHeader() {
+export function SiteHeader({ settings, links }: SiteHeaderProps) {
+  const { branding, contact, hours } = settings
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
@@ -46,20 +47,20 @@ export function SiteHeader() {
       <div className="bg-navy-900 text-[13px] text-white/85">
         <div className={cn(container, 'flex h-10 items-center justify-between gap-4')}>
           <a
-            href={emergencyHref}
+            href={links.emergency}
             className="inline-flex items-center gap-2 font-semibold whitespace-nowrap text-coral-400 hover:text-coral-100"
           >
             <Siren className="size-4" aria-hidden="true" />
-            <span>24×7 Emergency: {hospital.emergencyPhone}</span>
+            <span>24×7 Emergency: {contact.emergencyPhone}</span>
           </a>
           <div className="hidden items-center gap-6 sm:flex">
-            <a href={mailHref} className="hidden items-center gap-2 hover:text-white md:inline-flex">
+            <a href={links.mail} className="hidden items-center gap-2 hover:text-white md:inline-flex">
               <Mail className="size-4 text-white/60" aria-hidden="true" />
-              {hospital.email}
+              {contact.email}
             </a>
             <span className="inline-flex items-center gap-2">
               <Clock className="size-4 text-white/60" aria-hidden="true" />
-              OPD: {hospital.hours.opd}
+              OPD: {hours.opd}
             </span>
           </div>
         </div>
@@ -68,16 +69,16 @@ export function SiteHeader() {
       {/* Main header */}
       <header className="sticky top-0 z-50 border-b border-navy-100 bg-white">
         <div className={cn(container, 'flex h-[72px] items-center justify-between gap-4')}>
-          <Link href={AppRoute.Home} className="flex min-w-0 items-center gap-3" aria-label={`${hospital.name} — home`}>
+          <Link href={AppRoute.Home} className="flex min-w-0 items-center gap-3" aria-label={`${branding.name} — home`}>
             <LogoMark className="size-12" />
             <span className="min-w-0 leading-tight">
               <span className="block font-montserrat text-[15px] font-semibold text-navy-900 sm:hidden">
-                {hospital.shortName}
+                {branding.shortName}
               </span>
               <span className="hidden font-montserrat text-[16px] font-semibold text-navy-900 sm:block">
-                {hospital.name}
+                {branding.name}
               </span>
-              <span className="block text-xs text-navy-900/65">{hospital.tagline}</span>
+              <span className="block text-xs text-navy-900/65">{branding.tagline}</span>
             </span>
           </Link>
 
@@ -90,12 +91,12 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a href={emergencyHref} className={cn(btnCoral, 'hidden px-4 py-2.5 sm:inline-flex')}>
+            <a href={links.emergency} className={cn(btnCoral, 'hidden px-4 py-2.5 sm:inline-flex')}>
               <Siren className="size-4" aria-hidden="true" />
               Emergency
             </a>
             <a
-              href={callHref}
+              href={links.call}
               className="hidden items-center gap-2 rounded-lg border border-navy-700 px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-navy-700 transition-colors hover:bg-navy-700 hover:text-white md:inline-flex"
             >
               <Phone className="size-4" aria-hidden="true" />
@@ -133,20 +134,20 @@ export function SiteHeader() {
               </Link>
             ))}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <a href={emergencyHref} className={cn(btnCoral, 'py-3.5')}>
+              <a href={links.emergency} className={cn(btnCoral, 'py-3.5')}>
                 <Siren className="size-4" aria-hidden="true" />
-                Emergency · {hospital.emergencyPhone}
+                Emergency · {contact.emergencyPhone}
               </a>
               <a
-                href={callHref}
+                href={links.call}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy-700 px-5 py-3.5 text-sm font-semibold text-navy-700"
               >
                 <Phone className="size-4" aria-hidden="true" />
-                Call us · {hospital.phone}
+                Call us · {contact.phone}
               </a>
             </div>
             <p className="mt-6 text-sm text-navy-900/70">
-              OPD {hospital.hours.opd} · Emergency {hospital.hours.emergency}
+              OPD {hours.opd} · Emergency {hours.emergency}
             </p>
           </nav>
         </div>

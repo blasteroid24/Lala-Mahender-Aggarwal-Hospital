@@ -1,24 +1,14 @@
 import { FaWhatsapp } from 'react-icons/fa6'
 import { Clock, MapPin, Phone, Siren } from 'lucide-react'
-import { hospital } from '@/data/site'
 import { Reveal } from '@/components/site/Reveal'
 import { cn } from '@/lib/utils'
-import {
-  btnCoral,
-  btnNavy,
-  callHref,
-  container,
-  directionsHref,
-  emergencyHref,
-  headingCls,
-  mailHref,
-  outlineBtn,
-  whatsappHref,
-} from '@/constants/site'
+import { btnCoral, btnNavy, container, headingCls, outlineBtn } from '@/constants/site'
 import { HomeSection } from '@/enums/routes'
+import type { ContactBandProps } from '@/types/home'
 
 /** "Visit or reach us" band at the bottom of the homepage. */
-export function ContactBand() {
+export function ContactBand({ settings, links }: ContactBandProps) {
+  const { contact, hours } = settings
   return (
     <section id={HomeSection.Contact} aria-labelledby="t3-contact" className="bg-navy-50 py-16 md:py-20">
       <div className={container}>
@@ -36,16 +26,16 @@ export function ContactBand() {
                   <dt className="flex items-center gap-2 text-[13px] font-semibold tracking-wider text-navy-600 uppercase">
                     <MapPin className="size-4" aria-hidden="true" /> Address
                   </dt>
-                  <dd className="mt-2 text-[15px] leading-relaxed text-navy-900">{hospital.address}</dd>
+                  <dd className="mt-2 text-[15px] leading-relaxed text-navy-900">{contact.address}</dd>
                 </div>
                 <div>
                   <dt className="flex items-center gap-2 text-[13px] font-semibold tracking-wider text-navy-600 uppercase">
                     <Clock className="size-4" aria-hidden="true" /> Hours
                   </dt>
                   <dd className="mt-2 text-[15px] leading-relaxed text-navy-900">
-                    OPD: {hospital.hours.opd}
+                    OPD: {hours.opd}
                     <br />
-                    Emergency: {hospital.hours.emergency}
+                    Emergency: {hours.emergency}
                   </dd>
                 </div>
                 <div>
@@ -53,22 +43,22 @@ export function ContactBand() {
                     <Phone className="size-4" aria-hidden="true" /> Phone
                   </dt>
                   <dd className="mt-2 text-[15px] leading-relaxed text-navy-900">
-                    <a href={callHref} className="hover:text-navy-600 hover:underline">
-                      {hospital.phone}
+                    <a href={links.call} className="hover:text-navy-600 hover:underline">
+                      {contact.phone}
                     </a>
                     <br />
-                    <a href={mailHref} className="break-all hover:text-navy-600 hover:underline">
-                      {hospital.email}
+                    <a href={links.mail} className="break-all hover:text-navy-600 hover:underline">
+                      {contact.email}
                     </a>
                   </dd>
                 </div>
               </dl>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={directionsHref} target="_blank" rel="noreferrer" className={btnNavy}>
+                <a href={links.directions} target="_blank" rel="noreferrer" className={btnNavy}>
                   <MapPin className="size-4" aria-hidden="true" />
                   Get directions
                 </a>
-                <a href={whatsappHref} target="_blank" rel="noreferrer" className={cn(outlineBtn, 'px-5 py-3')}>
+                <a href={links.whatsapp} target="_blank" rel="noreferrer" className={cn(outlineBtn, 'px-5 py-3')}>
                   <FaWhatsapp className="size-4" aria-hidden="true" />
                   WhatsApp us
                 </a>
@@ -76,12 +66,12 @@ export function ContactBand() {
             </div>
             <div className="flex flex-col justify-center bg-coral-50 p-7 sm:p-10 lg:border-l lg:border-coral-100">
               <p className="flex items-center gap-2 text-[13px] font-semibold tracking-wider text-coral-700 uppercase">
-                <Siren className="size-4" aria-hidden="true" /> Emergency · {hospital.hours.emergency}
+                <Siren className="size-4" aria-hidden="true" /> Emergency · {hours.emergency}
               </p>
               <p className={cn(headingCls, 'mt-3 text-[22px] leading-snug')}>In an emergency, call us straight away.</p>
-              <a href={emergencyHref} className={cn(btnCoral, 'mt-6 self-start px-6 py-3.5 text-base')}>
+              <a href={links.emergency} className={cn(btnCoral, 'mt-6 self-start px-6 py-3.5 text-base')}>
                 <Phone className="size-4" aria-hidden="true" />
-                {hospital.emergencyPhone}
+                {contact.emergencyPhone}
               </a>
             </div>
           </div>
