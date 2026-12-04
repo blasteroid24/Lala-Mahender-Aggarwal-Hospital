@@ -25,7 +25,9 @@ export function Footer() {
               <Siren className="relative size-6" />
             </span>
             <div>
-              <p className="font-heading text-xl font-bold text-white md:text-2xl">In an emergency, every second counts.</p>
+              <p className="font-heading text-xl font-bold text-white md:text-2xl">
+                In an emergency, every second counts.
+              </p>
               <p className="text-sm">Our emergency department and ambulances are ready 24 × 7.</p>
             </div>
           </div>
@@ -61,7 +63,9 @@ export function Footer() {
           <ul className="space-y-3 text-sm">
             {navLinks.map((l) => (
               <li key={l.path}>
-                <Link to={l.path} className="transition hover:text-white">{l.name}</Link>
+                <Link to={l.path} className="transition hover:text-white">
+                  {l.name}
+                </Link>
               </li>
             ))}
           </ul>
@@ -72,7 +76,9 @@ export function Footer() {
           <ul className="grid grid-cols-1 gap-3 text-sm">
             {specialities.slice(0, 6).map((s) => (
               <li key={s.slug}>
-                <Link to={`/specialities#${s.slug}`} className="transition hover:text-white">{s.name}</Link>
+                <Link to={`/specialities#${s.slug}`} className="transition hover:text-white">
+                  {s.name}
+                </Link>
               </li>
             ))}
           </ul>
@@ -80,7 +86,12 @@ export function Footer() {
 
         <div className="space-y-4 text-sm lg:col-span-3">
           <h3 className="mb-5 text-sm font-semibold text-white">Visit us</h3>
-          <a href={hospital.mapsUrl} target="_blank" rel="noreferrer" className="flex gap-3 transition hover:text-white">
+          <a
+            href={hospital.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex gap-3 transition hover:text-white"
+          >
             <MapPin className="mt-0.5 size-4 shrink-0 text-mint-400" /> {hospital.address}
           </a>
           <a href={`tel:${hospital.phone}`} className="flex gap-3 transition hover:text-white">
@@ -92,7 +103,10 @@ export function Footer() {
           <p className="flex gap-3">
             <Clock className="mt-0.5 size-4 shrink-0 text-mint-400" /> {hospital.hours.opd}
           </p>
-          <Link to="/contact" className="inline-flex items-center gap-2 pt-2 font-semibold text-mint-300 transition hover:gap-3">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 pt-2 font-semibold text-mint-300 transition hover:gap-3"
+          >
             Get directions <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -100,11 +114,19 @@ export function Footer() {
 
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs md:flex-row">
-          <p>© {new Date().getFullYear()} {hospital.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {hospital.name}. All rights reserved.
+          </p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white">Privacy Policy</a>
-            <a href="#" className="hover:text-white">Terms of Use</a>
-            <a href="#" className="hover:text-white">Patient Rights</a>
+            <a href="#" className="hover:text-white">
+              Privacy Policy
+            </a>
+            <a href="#" className="hover:text-white">
+              Terms of Use
+            </a>
+            <a href="#" className="hover:text-white">
+              Patient Rights
+            </a>
           </div>
         </div>
       </div>

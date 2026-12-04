@@ -26,7 +26,10 @@ export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      className={cn('group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition-shadow duration-500 hover:shadow-lift', className)}
+      className={cn(
+        'group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition-shadow duration-500 hover:shadow-lift',
+        className,
+      )}
     >
       <div className="relative aspect-[4/4.4] overflow-hidden bg-gradient-to-br from-brand-50 to-brand-100">
         {doctor.image ? (
@@ -57,8 +60,14 @@ export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: 
         <h3 className="mt-1 text-lg">{doctor.name}</h3>
         <p className="mt-1 text-sm text-muted">{doctor.qualifications}</p>
         <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-soft">
-          <span className="flex items-center gap-1.5"><CalendarDays className="size-3.5 text-muted" />{doctor.available}</span>
-          <span className="flex items-center gap-1.5"><Languages className="size-3.5 text-muted" />{doctor.languages.join(', ')}</span>
+          <span className="flex items-center gap-1.5">
+            <CalendarDays className="size-3.5 text-muted" />
+            {doctor.available}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Languages className="size-3.5 text-muted" />
+            {doctor.languages.join(', ')}
+          </span>
         </div>
         <button
           onClick={() => openBooking({ doctorId: doctor.id })}

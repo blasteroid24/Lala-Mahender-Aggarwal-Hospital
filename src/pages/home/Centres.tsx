@@ -11,7 +11,11 @@ const groups = [
   { id: 'heart-brain', label: 'Heart & Brain', slugs: ['cardiology', 'neurosciences'] },
   { id: 'surgery-cancer', label: 'Surgery & Cancer', slugs: ['oncology', 'orthopaedics', 'gastro'] },
   { id: 'women-children', label: 'Women & Children', slugs: ['gynaecology', 'paediatrics'] },
-  { id: 'diagnostics', label: 'Diagnostics & Support', slugs: ['radiology', 'laboratory', 'nephrology', 'ent-eye', 'emergency'] },
+  {
+    id: 'diagnostics',
+    label: 'Diagnostics & Support',
+    slugs: ['radiology', 'laboratory', 'nephrology', 'ent-eye', 'emergency'],
+  },
 ].map((g) => ({ ...g, items: specialities.filter((s) => g.slugs.includes(s.slug)) }))
 
 export function Centres() {
@@ -79,7 +83,9 @@ export function Centres() {
                   )}
                 >
                   {g.label}
-                  <span className={cn('ml-2 text-xs font-medium', selected ? 'opacity-80' : 'opacity-60')}>{g.items.length}</span>
+                  <span className={cn('ml-2 text-xs font-medium', selected ? 'opacity-80' : 'opacity-60')}>
+                    {g.items.length}
+                  </span>
                 </button>
               )
             })}
@@ -106,7 +112,10 @@ export function Centres() {
                       <p className="mt-2 flex-1 text-[15px] leading-relaxed text-navy-900/75">{s.description}</p>
                       <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${s.name} highlights`}>
                         {s.highlights.map((h) => (
-                          <li key={h} className="rounded-full bg-navy-50 px-3 py-1 text-[12.5px] font-medium text-navy-700">
+                          <li
+                            key={h}
+                            className="rounded-full bg-navy-50 px-3 py-1 text-[12.5px] font-medium text-navy-700"
+                          >
                             {h}
                           </li>
                         ))}
@@ -116,7 +125,10 @@ export function Centres() {
                         className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-navy-700 hover:text-navy-500"
                       >
                         Learn more<span className="sr-only"> about {s.name}</span>
-                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight
+                          className="size-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </article>
                   </li>
@@ -124,7 +136,9 @@ export function Centres() {
                 {g.items.length % 3 !== 0 && (
                   <li className={g.items.length % 2 === 0 ? 'sm:max-lg:hidden' : undefined}>
                     <div className="flex h-full flex-col justify-center rounded-xl bg-navy-700 p-6 text-white sm:p-8">
-                      <h3 className="font-montserrat text-[20px] leading-snug font-semibold text-white">Not sure which speciality you need?</h3>
+                      <h3 className="font-montserrat text-[20px] leading-snug font-semibold text-white">
+                        Not sure which speciality you need?
+                      </h3>
                       <p className="mt-2 text-[15px] leading-relaxed text-white/80">
                         Tell our front desk what’s troubling you — we’ll guide you to the right specialist.
                       </p>

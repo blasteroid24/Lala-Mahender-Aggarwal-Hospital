@@ -25,11 +25,21 @@ export function Logo({ light = false }: { light?: boolean }) {
     >
       <LogoMark className="size-10 shrink-0" />
       <span className="flex min-w-0 flex-col leading-none">
-        <span className={cn('font-fraunces text-[17px] font-semibold tracking-tight sm:text-lg', light ? 'text-white' : 'text-verdant-900')}>
+        <span
+          className={cn(
+            'font-fraunces text-[17px] font-semibold tracking-tight sm:text-lg',
+            light ? 'text-white' : 'text-verdant-900',
+          )}
+        >
           <span className="lg:hidden">{hospital.shortName}</span>
           <span className="hidden lg:inline">{hospital.name}</span>
         </span>
-        <span className={cn('mt-1.5 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase sm:tracking-[0.2em]', light ? 'text-sand' : 'text-verdant-600')}>
+        <span
+          className={cn(
+            'mt-1.5 text-[10px] font-semibold tracking-[0.12em] whitespace-nowrap uppercase sm:tracking-[0.2em]',
+            light ? 'text-sand' : 'text-verdant-600',
+          )}
+        >
           {hospital.tagline}
         </span>
       </span>
@@ -78,7 +88,10 @@ export function SectionHeader({
             {eyebrow}
           </p>
         )}
-        <h2 id={id} className="font-fraunces text-[30px] leading-[1.15] font-medium text-verdant-900 sm:text-[36px] lg:text-[40px]">
+        <h2
+          id={id}
+          className="font-fraunces text-[30px] leading-[1.15] font-medium text-verdant-900 sm:text-[36px] lg:text-[40px]"
+        >
           {title}
         </h2>
         <p className="mt-3 text-[15px] text-[#5b6b64] md:text-base">{description}</p>

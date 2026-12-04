@@ -25,7 +25,11 @@ const stages: Stage[] = [
     title: 'Women & Mothers',
     line: 'Pregnancy, birth and women’s health — in a warm, private setting.',
     slugs: ['gynaecology', 'radiology', 'laboratory'],
-    image: { src: '/img/faq-doctor.webp', alt: 'New parents holding their baby thank a doctor in the hospital corridor', position: '40% 50%' },
+    image: {
+      src: '/img/faq-doctor.webp',
+      alt: 'New parents holding their baby thank a doctor in the hospital corridor',
+      position: '40% 50%',
+    },
   },
   {
     title: 'Adults',
@@ -102,7 +106,10 @@ export function LifeStages() {
                   <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-dm text-[21px] font-semibold tracking-[-0.015em] text-lagoon-900">{s.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-lagoon-900/75">{s.line}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2 pt-1" aria-label={`Specialities for ${s.title.toLowerCase()}`}>
+                    <ul
+                      className="mt-5 flex flex-wrap gap-2 pt-1"
+                      aria-label={`Specialities for ${s.title.toLowerCase()}`}
+                    >
                       {s.slugs
                         .filter((slug) => specialities.some((sp) => sp.slug === slug))
                         .map((slug) => (

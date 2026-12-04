@@ -18,9 +18,9 @@ export function SpecialityCard({ spec }: { spec: Speciality }) {
       onMouseMove={onMove}
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white p-4 transition-all duration-500 ease-out-expo hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift sm:p-6 md:p-7"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 [background:radial-gradient(320px_circle_at_var(--x)_var(--y),rgb(22_135_159/0.10),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 [background:radial-gradient(320px_circle_at_var(--x)_var(--y),rgb(22_135_159/0.10),transparent_70%)] group-hover:opacity-100" />
       <div className="relative flex items-start justify-between">
-        <span className="grid size-11 place-items-center rounded-2xl sm:size-14 bg-brand-50 text-brand-600 transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-glow">
+        <span className="grid size-11 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-all duration-500 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white group-hover:shadow-glow sm:size-14">
           <spec.icon className="size-6" strokeWidth={1.75} />
         </span>
         <ArrowUpRight className="size-5 -translate-x-2 translate-y-2 text-brand-600 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
@@ -37,7 +37,11 @@ export function SpecialitiesSection() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Centres of Excellence"
-          title={<>Specialised care for <span className="serif-accent text-brand-600">every</span> stage of life</>}
+          title={
+            <>
+              Specialised care for <span className="serif-accent text-brand-600">every</span> stage of life
+            </>
+          }
           description="Multidisciplinary teams, shared protocols and modern infrastructure — so you get the right diagnosis and the right treatment, the first time."
           action={
             <Link to="/specialities" className="btn btn-ghost">

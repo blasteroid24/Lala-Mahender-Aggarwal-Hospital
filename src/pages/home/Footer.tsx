@@ -4,8 +4,18 @@ import { Clock, Mail, MapPin, Phone, Siren } from 'lucide-react'
 import { hospital, specialities } from '@/data/site'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
-import { LogoMark } from './Header'
-import { btnCoral, btnNavy, callHref, container, directionsHref, emergencyHref, headingCls, outlineBtn, whatsappHref } from './links'
+import { LogoMark } from '@/components/ui/Logo'
+import {
+  btnCoral,
+  btnNavy,
+  callHref,
+  container,
+  directionsHref,
+  emergencyHref,
+  headingCls,
+  outlineBtn,
+  whatsappHref,
+} from './links'
 
 export function ContactBand() {
   return (
@@ -17,7 +27,9 @@ export function ContactBand() {
               <h2 id="t3-contact" className={cn(headingCls, 'text-[28px] leading-tight md:text-[34px]')}>
                 Visit or reach us
               </h2>
-              <p className="mt-2 text-[15px] text-navy-900/75">Our front desk will guide you to the right specialist.</p>
+              <p className="mt-2 text-[15px] text-navy-900/75">
+                Our front desk will guide you to the right specialist.
+              </p>
               <dl className="mt-8 grid gap-6 sm:grid-cols-3">
                 <div>
                   <dt className="flex items-center gap-2 text-[13px] font-semibold tracking-wider text-navy-600 uppercase">
@@ -92,7 +104,9 @@ export function Footer() {
     <footer className="bg-navy-900 text-[15px] text-white/75">
       {/* Emergency strip */}
       <div className="border-b border-white/10">
-        <div className={cn(container, 'flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center')}>
+        <div
+          className={cn(container, 'flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center')}
+        >
           <p className="flex items-center gap-3 font-montserrat text-[17px] font-semibold text-white">
             <span className="inline-flex size-10 items-center justify-center rounded-full bg-coral-600">
               <Siren className="size-5" aria-hidden="true" />
@@ -109,7 +123,7 @@ export function Footer() {
       <div className={cn(container, 'grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]')}>
         <div>
           <div className="flex items-center gap-3">
-            <LogoMark className="rounded-[10px] ring-1 ring-white/30" />
+            <LogoMark className="size-12 rounded-xl bg-white p-1" />
             <span className="font-montserrat text-[16px] leading-tight font-semibold text-white">{hospital.name}</span>
           </div>
           <p className="mt-5 max-w-xs leading-relaxed">
@@ -133,12 +147,36 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="font-montserrat text-[15px] font-semibold text-white">Hospital</h2>
           <ul className="mt-4 space-y-2.5">
-            <li><a href="#centres" className={linkCls}>Centres of Excellence</a></li>
-            <li><a href="#facilities" className={linkCls}>Facilities</a></li>
-            <li><a href="#stories" className={linkCls}>Patient stories</a></li>
-            <li><a href="#faq" className={linkCls}>FAQ</a></li>
-            <li><Link to="/about" className={linkCls}>About us</Link></li>
-            <li><Link to="/contact" className={linkCls}>Contact</Link></li>
+            <li>
+              <a href="#centres" className={linkCls}>
+                Centres of Excellence
+              </a>
+            </li>
+            <li>
+              <a href="#facilities" className={linkCls}>
+                Facilities
+              </a>
+            </li>
+            <li>
+              <a href="#stories" className={linkCls}>
+                Patient stories
+              </a>
+            </li>
+            <li>
+              <a href="#faq" className={linkCls}>
+                FAQ
+              </a>
+            </li>
+            <li>
+              <Link to="/about" className={linkCls}>
+                About us
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className={linkCls}>
+                Contact
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -165,15 +203,21 @@ export function Footer() {
           <ul className="mt-4 space-y-3.5">
             <li className="flex gap-3">
               <MapPin className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />
-              <a href={directionsHref} target="_blank" rel="noreferrer" className={linkCls}>{hospital.address}</a>
+              <a href={directionsHref} target="_blank" rel="noreferrer" className={linkCls}>
+                {hospital.address}
+              </a>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />
-              <a href={callHref} className={linkCls}>{hospital.phone}</a>
+              <a href={callHref} className={linkCls}>
+                {hospital.phone}
+              </a>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />
-              <a href={`mailto:${hospital.email}`} className={cn(linkCls, 'break-all')}>{hospital.email}</a>
+              <a href={`mailto:${hospital.email}`} className={cn(linkCls, 'break-all')}>
+                {hospital.email}
+              </a>
             </li>
             <li className="flex gap-3">
               <Clock className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />
@@ -184,7 +228,12 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className={cn(container, 'flex flex-col gap-2 py-6 text-[13.5px] text-white/60 sm:flex-row sm:justify-between')}>
+        <div
+          className={cn(
+            container,
+            'flex flex-col gap-2 py-6 text-[13.5px] text-white/60 sm:flex-row sm:justify-between',
+          )}
+        >
           <p>© {hospital.name}. All rights reserved.</p>
           <p>Information on this site is for general guidance and is not medical advice.</p>
         </div>

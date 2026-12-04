@@ -24,7 +24,7 @@ export function Centres() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <ul className="mt-10 grid grid-cols-2 border-t border-l border-[#e0e9e3] lg:grid-cols-4 md:mt-12">
+          <ul className="mt-10 grid grid-cols-2 border-t border-l border-[#e0e9e3] md:mt-12 lg:grid-cols-4">
             {centres.map((s) => (
               <li key={s.slug} className="border-r border-b border-[#e0e9e3]">
                 <Link
@@ -35,7 +35,9 @@ export function Centres() {
                   )}
                 >
                   <s.icon className="size-7 text-verdant-700 sm:size-8" strokeWidth={1.5} aria-hidden="true" />
-                  <span className="mt-1 text-[15px] leading-snug font-semibold text-[#1d2b26] sm:text-base">{s.name}</span>
+                  <span className="mt-1 text-[15px] leading-snug font-semibold text-[#1d2b26] sm:text-base">
+                    {s.name}
+                  </span>
                   <span className="hidden text-sm leading-relaxed text-[#5b6b64] sm:block">{s.short}</span>
                   <ArrowUpRight
                     className="absolute top-5 right-5 size-4 text-verdant-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

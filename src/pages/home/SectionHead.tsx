@@ -31,4 +31,3 @@ export function SectionHead({ id, eyebrow, title, desc, action, className }: Pro
     </div>
   )
 }
-

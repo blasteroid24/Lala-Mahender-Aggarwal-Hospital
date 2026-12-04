@@ -3,11 +3,11 @@
 Design options that were presented to the client but are **not in use**. Template 3 ("Assurance")
 was chosen and now lives at `src/pages/home/` as the `/` homepage.
 
-| Folder | Template | Look |
-| ------ | -------- | ---- |
-| `template-1/` | 1 · Classic Care | Teal & mint; hero search, specialities, technology, stories, FAQ |
-| `template-2/` | 2 · Visionary | Full-screen photo hero + quick-actions bar; white & sage with forest green, Fraunces headings |
-| `template-4/` | 4 · Every Stage of Life | Split colour/photo hero, care by life stage; calm teal-green & soft peach, DM Sans |
+| Folder        | Template                | Look                                                                                          |
+| ------------- | ----------------------- | --------------------------------------------------------------------------------------------- |
+| `template-1/` | 1 · Classic Care        | Teal & mint; hero search, specialities, technology, stories, FAQ                              |
+| `template-2/` | 2 · Visionary           | Full-screen photo hero + quick-actions bar; white & sage with forest green, Fraunces headings |
+| `template-4/` | 4 · Every Stage of Life | Split colour/photo hero, care by life stage; calm teal-green & soft peach, DM Sans            |
 
 Nothing imports these folders, so they are not bundled. They still sit under `src/`, so
 `tsc` and ESLint keep checking them and they stay buildable. Tailwind skips them

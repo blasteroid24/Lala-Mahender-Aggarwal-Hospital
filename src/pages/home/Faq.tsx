@@ -80,7 +80,12 @@ export function Faq() {
                     )}
                   >
                     <div className="overflow-hidden">
-                      <p className={cn('max-w-2xl pr-12 pb-5 text-[15px] leading-relaxed text-navy-900/75 md:text-base', !isOpen && 'invisible')}>
+                      <p
+                        className={cn(
+                          'max-w-2xl pr-12 pb-5 text-[15px] leading-relaxed text-navy-900/75 md:text-base',
+                          !isOpen && 'invisible',
+                        )}
+                      >
                         {f.a}
                       </p>
                     </div>

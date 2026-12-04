@@ -38,10 +38,18 @@ export function Header() {
             <span className="flex items-center gap-2">
               <Clock className="size-3.5 text-mint-400" /> OPD {hospital.hours.opd}
             </span>
-            <a href={`mailto:${hospital.email}`} className="hidden items-center gap-2 transition hover:text-white lg:flex">
+            <a
+              href={`mailto:${hospital.email}`}
+              className="hidden items-center gap-2 transition hover:text-white lg:flex"
+            >
               <Mail className="size-3.5 text-mint-400" /> {hospital.email}
             </a>
-            <a href={hospital.mapsUrl} target="_blank" rel="noreferrer" className="hidden items-center gap-2 transition hover:text-white xl:flex">
+            <a
+              href={hospital.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 transition hover:text-white xl:flex"
+            >
               <MapPin className="size-3.5 text-mint-400" /> {hospital.address}
             </a>
           </div>
@@ -63,10 +71,18 @@ export function Header() {
           scrolled ? 'border-b border-line/80 bg-white/80 shadow-soft backdrop-blur-xl' : 'bg-white',
         )}
       >
-        <div className={cn('container-x flex items-center justify-between gap-6 transition-all duration-500', scrolled ? 'h-16' : 'h-20')}>
+        <div
+          className={cn(
+            'container-x flex items-center justify-between gap-6 transition-all duration-500',
+            scrolled ? 'h-16' : 'h-20',
+          )}
+        >
           <Logo />
 
-          <nav className="hidden items-center gap-1 rounded-full border border-line bg-canvas/70 p-1 lg:flex" aria-label="Main">
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-line bg-canvas/70 p-1 lg:flex"
+            aria-label="Main"
+          >
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -118,7 +134,12 @@ export function Header() {
                 Book Appointment
               </button>
             ) : (
-              <a href={`https://wa.me/${hospital.whatsapp}`} target="_blank" rel="noreferrer" className="btn btn-primary hidden sm:inline-flex">
+              <a
+                href={`https://wa.me/${hospital.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary hidden sm:inline-flex"
+              >
                 <FaWhatsapp className="size-4" />
                 WhatsApp us
               </a>
@@ -165,17 +186,28 @@ export function Header() {
                 ))}
               </nav>
               <div className="mt-auto space-y-3 pt-10 pb-8">
-                <a href={`tel:${hospital.emergencyPhone}`} className="flex items-center gap-4 rounded-2xl bg-alert-soft p-4">
+                <a
+                  href={`tel:${hospital.emergencyPhone}`}
+                  className="flex items-center gap-4 rounded-2xl bg-alert-soft p-4"
+                >
                   <span className="grid size-12 place-items-center rounded-full bg-alert text-white">
                     <Siren className="size-5" />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-alert">24/7 Emergency</span>
+                    <span className="block text-xs font-semibold tracking-wider text-alert uppercase">
+                      24/7 Emergency
+                    </span>
                     <span className="font-heading text-lg font-bold">{hospital.emergencyPhone}</span>
                   </span>
                 </a>
                 {features.showBooking ? (
-                  <button onClick={() => { setMenuOpen(false); openBooking() }} className="btn btn-primary w-full py-4 text-base">
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false)
+                      openBooking()
+                    }}
+                    className="btn btn-primary w-full py-4 text-base"
+                  >
                     <CalendarCheck className="size-5" /> Book Appointment
                   </button>
                 ) : (

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Droplet, FileCheck2, Pill, Quote, ShieldCheck, SprayCan } from 'lucide-react'
-import { facilities, stats, testimonials } from '@/data/site'
+import { facilities, hospital, stats, testimonials } from '@/data/site'
 import { Counter } from '@/components/ui/Counter'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn, srcSet } from '@/lib/utils'
@@ -9,13 +9,16 @@ import { container, headingCls, outlineBtn } from './links'
 
 export function Stats() {
   return (
-    <section aria-label="LMA Hospital in numbers" className="bg-navy-700 text-white">
+    <section aria-label={`${hospital.shortName} in numbers`} className="bg-navy-700 text-white">
       <div className={cn(container, 'py-14 md:py-16')}>
         <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className={cn('flex flex-col-reverse px-4 text-center lg:px-8', i % 2 === 1 && 'border-l border-white/15 lg:border-l-0')}
+              className={cn(
+                'flex flex-col-reverse px-4 text-center lg:px-8',
+                i % 2 === 1 && 'border-l border-white/15 lg:border-l-0',
+              )}
             >
               <dt className="mt-2 text-[14px] text-white/80 md:text-[15px]">{s.label}</dt>
               <dd className="font-montserrat text-[36px] leading-none font-semibold md:text-[46px]">
@@ -107,7 +110,11 @@ export function Facilities() {
 
 /* Placeholder trust items — wording to be confirmed by the hospital before launch. */
 const quality = [
-  { Icon: ShieldCheck, title: 'NABH-aligned protocols', desc: 'Clinical processes built around national quality standards.' },
+  {
+    Icon: ShieldCheck,
+    title: 'NABH-aligned protocols',
+    desc: 'Clinical processes built around national quality standards.',
+  },
   { Icon: SprayCan, title: 'Infection control', desc: 'Strict sterilisation and hygiene routines across every ward.' },
   { Icon: Pill, title: '24×7 pharmacy', desc: 'In-house pharmacy, open round the clock.' },
   { Icon: FileCheck2, title: 'Cashless insurance desk', desc: 'Help with insurers, TPAs and pre-authorisation.' },
@@ -127,7 +134,10 @@ export function Quality() {
           </div>
           <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-navy-100 bg-navy-100 sm:grid-cols-2 lg:grid-cols-5">
             {quality.map(({ Icon, title, desc }) => (
-              <li key={title} className="flex gap-4 bg-white p-5 last:sm:col-span-2 lg:flex-col lg:gap-3 lg:p-6 last:lg:col-span-1">
+              <li
+                key={title}
+                className="flex gap-4 bg-white p-5 last:sm:col-span-2 lg:flex-col lg:gap-3 lg:p-6 last:lg:col-span-1"
+              >
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-700">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
@@ -162,7 +172,9 @@ export function Testimonials() {
               <Reveal delay={(i % 3) * 0.06} className="h-full">
                 <figure className="flex h-full flex-col rounded-xl border border-navy-100 bg-white p-7">
                   <Quote className="size-7 text-coral-500" aria-hidden="true" />
-                  <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-navy-900/85">“{t.text}”</blockquote>
+                  <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-navy-900/85">
+                    “{t.text}”
+                  </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3 border-t border-navy-100 pt-5">
                     <span
                       aria-hidden="true"

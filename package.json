@@ -1,5 +1,5 @@
 {
-  "name": "Lala Mahender Aggarwal Hospital",
+  "name": "lmah-hospital-website",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,6 +9,11 @@
     "prebuild": "node scripts/resize-images.mjs",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -43,9 +48,12 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.5",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.2",

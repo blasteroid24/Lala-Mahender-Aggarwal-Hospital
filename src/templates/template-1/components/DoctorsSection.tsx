@@ -17,7 +17,11 @@ export function DoctorsSection() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Our Doctors"
-          title={<>Meet the experts who <span className="serif-accent text-brand-600">care</span> for you</>}
+          title={
+            <>
+              Meet the experts who <span className="serif-accent text-brand-600">care</span> for you
+            </>
+          }
           description="Senior consultants with decades of experience — and the time to listen."
           action={
             <Link to="/doctors" className="btn btn-ghost">
@@ -37,16 +41,25 @@ export function DoctorsSection() {
               )}
             >
               {filter === s.slug && (
-                <m.span layoutId="doc-filter" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', damping: 30, stiffness: 350 }} />
+                <m.span
+                  layoutId="doc-filter"
+                  className="absolute inset-0 rounded-full bg-ink"
+                  transition={{ type: 'spring', damping: 30, stiffness: 350 }}
+                />
               )}
               <span className="relative">{s.name.split(' &')[0]}</span>
             </button>
           ))}
         </div>
 
-        <m.div layout className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        <m.div
+          layout
+          className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+        >
           <AnimatePresence mode="popLayout">
-            {list.map((d) => <DoctorCard key={d.id} doctor={d} className="w-[78%] shrink-0 snap-start sm:w-auto" />)}
+            {list.map((d) => (
+              <DoctorCard key={d.id} doctor={d} className="w-[78%] shrink-0 snap-start sm:w-auto" />
+            ))}
           </AnimatePresence>
         </m.div>
       </div>

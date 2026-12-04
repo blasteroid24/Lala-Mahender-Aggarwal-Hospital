@@ -23,7 +23,7 @@ export function Values() {
             description="Four principles that shape every consultation, procedure and conversation."
           />
         </Reveal>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {values.map((v, i) => {
             const Icon = icons[v.title] ?? ShieldCheck
             return (

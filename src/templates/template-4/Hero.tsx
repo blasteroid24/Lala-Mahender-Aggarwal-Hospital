@@ -35,7 +35,7 @@ export function Hero() {
         <div className="relative flex items-center overflow-hidden px-5 py-12 sm:px-8 sm:py-16 lg:order-1 lg:py-20 lg:pr-14 lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))]">
           <div className="relative max-w-[560px] text-white">
             <p
-              className="animate-rise-in inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white/90"
+              className="inline-flex animate-rise-in items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white/90"
               style={stagger(0)}
             >
               <span className="size-2 rounded-full bg-peach-300" aria-hidden="true" />
@@ -43,7 +43,7 @@ export function Hero() {
             </p>
             <h1
               id="t4-hero-title"
-              className="animate-rise-in mt-6 font-dm text-[38px] leading-[1.08] font-semibold tracking-[-0.025em] text-white sm:text-[48px] lg:text-[56px]"
+              className="mt-6 animate-rise-in font-dm text-[38px] leading-[1.08] font-semibold tracking-[-0.025em] text-white sm:text-[48px] lg:text-[56px]"
               style={stagger(1)}
             >
               Healing, the{' '}
@@ -56,14 +56,17 @@ export function Hero() {
               </span>
             </h1>
             <p
-              className="animate-rise-in mt-6 max-w-[480px] text-[16px] leading-relaxed text-white/85 sm:text-[17px]"
+              className="mt-6 max-w-[480px] animate-rise-in text-[16px] leading-relaxed text-white/85 sm:text-[17px]"
               style={stagger(2)}
             >
               From a child’s first fever to a grandparent’s heart check-up, {hospital.shortName} has looked after
               families like yours for over three decades — with specialists who listen, and care that feels personal.
             </p>
-            <div className="animate-rise-in mt-8 flex flex-wrap gap-3" style={stagger(3)}>
-              <a href={CALL} className={cn(btn, 'bg-white text-lagoon-800 hover:bg-lagoon-50 focus-visible:outline-white')}>
+            <div className="mt-8 flex animate-rise-in flex-wrap gap-3" style={stagger(3)}>
+              <a
+                href={CALL}
+                className={cn(btn, 'bg-white text-lagoon-800 hover:bg-lagoon-50 focus-visible:outline-white')}
+              >
                 <Phone className="size-4" aria-hidden="true" />
                 Call us
               </a>
@@ -71,7 +74,10 @@ export function Hero() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(btn, 'border border-white/60 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white')}
+                className={cn(
+                  btn,
+                  'border border-white/60 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white',
+                )}
               >
                 <FaWhatsapp className="size-[18px]" aria-hidden="true" />
                 WhatsApp
@@ -79,14 +85,17 @@ export function Hero() {
             </div>
             <a
               href={EMERGENCY}
-              className="animate-rise-in mt-8 inline-flex items-center gap-3 rounded-2xl text-[15px] text-white/90 hover:text-white focus-visible:outline-white"
+              className="mt-8 inline-flex animate-rise-in items-center gap-3 rounded-2xl text-[15px] text-white/90 hover:text-white focus-visible:outline-white"
               style={stagger(4)}
             >
               <span className="grid size-9 place-items-center rounded-full bg-[#c8283f] text-white">
                 <Siren className="size-[18px]" aria-hidden="true" />
               </span>
               <span>
-                Emergency, 24×7: <span className="font-semibold text-white underline-offset-4 hover:underline">{hospital.emergencyPhone}</span>
+                Emergency, 24×7:{' '}
+                <span className="font-semibold text-white underline-offset-4 hover:underline">
+                  {hospital.emergencyPhone}
+                </span>
               </span>
             </a>
           </div>
@@ -113,7 +122,9 @@ export function Hero() {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] leading-snug font-semibold text-lagoon-900 sm:text-[16px]">{title}</span>
+                <span className="block text-[15px] leading-snug font-semibold text-lagoon-900 sm:text-[16px]">
+                  {title}
+                </span>
                 <span className="block text-[13px] leading-snug text-lagoon-900/65 sm:text-[14px]">{text}</span>
               </span>
             </li>

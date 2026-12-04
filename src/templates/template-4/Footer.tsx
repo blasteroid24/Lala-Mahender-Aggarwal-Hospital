@@ -27,7 +27,9 @@ export function Footer() {
             </span>
             <div>
               <p className="font-dm text-[19px] font-semibold">In an emergency, call us right away</p>
-              <p className="text-[15px] text-white/75">Our emergency team is ready day and night — {hospital.hours.emergency}.</p>
+              <p className="text-[15px] text-white/75">
+                Our emergency team is ready day and night — {hospital.hours.emergency}.
+              </p>
             </div>
           </div>
           <a href={EMERGENCY} className={cn(btn, ALERT_BG, 'shrink-0 text-white focus-visible:outline-white')}>
@@ -64,11 +66,31 @@ export function Footer() {
         <nav aria-label="Hospital" className="lg:col-span-2">
           <h2 className="font-dm text-[15px] font-semibold text-white">Hospital</h2>
           <ul className="mt-4 space-y-3">
-            <li><a href="#stages" className={linkCls}>Care for all ages</a></li>
-            <li><a href="#why-us" className={linkCls}>Why families choose us</a></li>
-            <li><Link to="/about" className={linkCls}>About us</Link></li>
-            <li><a href="#faq" className={linkCls}>FAQ</a></li>
-            <li><Link to="/contact" className={linkCls}>Contact</Link></li>
+            <li>
+              <a href="#stages" className={linkCls}>
+                Care for all ages
+              </a>
+            </li>
+            <li>
+              <a href="#why-us" className={linkCls}>
+                Why families choose us
+              </a>
+            </li>
+            <li>
+              <Link to="/about" className={linkCls}>
+                About us
+              </Link>
+            </li>
+            <li>
+              <a href="#faq" className={linkCls}>
+                FAQ
+              </a>
+            </li>
+            <li>
+              <Link to="/contact" className={linkCls}>
+                Contact
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -101,22 +123,30 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-[18px] shrink-0 text-lagoon-300" aria-hidden="true" />
-              <a href={CALL} className="hover:text-white">{hospital.phone}</a>
+              <a href={CALL} className="hover:text-white">
+                {hospital.phone}
+              </a>
             </li>
             <li className="flex gap-3">
               <FaWhatsapp className="mt-0.5 size-[18px] shrink-0 text-lagoon-300" aria-hidden="true" />
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp us</a>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                WhatsApp us
+              </a>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-[18px] shrink-0 text-lagoon-300" aria-hidden="true" />
-              <a href={`mailto:${hospital.email}`} className="break-all hover:text-white">{hospital.email}</a>
+              <a href={`mailto:${hospital.email}`} className="break-all hover:text-white">
+                {hospital.email}
+              </a>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-white/10">
-        <div className={cn(container, 'flex flex-col gap-2 py-6 text-[13px] text-white/60 sm:flex-row sm:justify-between')}>
+        <div
+          className={cn(container, 'flex flex-col gap-2 py-6 text-[13px] text-white/60 sm:flex-row sm:justify-between')}
+        >
           <p>© {hospital.name}. All rights reserved.</p>
           <p>OPD: {hospital.hours.opd}</p>
         </div>

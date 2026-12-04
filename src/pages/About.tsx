@@ -13,7 +13,11 @@ export default function About() {
     <>
       <PageHero
         crumb="About us"
-        title={<>Healing with <span className="serif-accent text-gradient pr-2">heart</span> since {hospital.established}</>}
+        title={
+          <>
+            Healing with <span className="serif-accent text-gradient pr-2">heart</span> since {hospital.established}
+          </>
+        }
         description={`${hospital.name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`}
       />
 
@@ -22,10 +26,24 @@ export default function About() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             <div className="overflow-hidden rounded-[36px]">
-              <img src="/img/tech1.webp" srcSet={srcSet('/img/tech1.webp')} sizes="(min-width: 1024px) 400px, 50vw" alt="Our critical care unit" loading="lazy" className="aspect-[4/4.2] w-full object-cover" />
+              <img
+                src="/img/tech1.webp"
+                srcSet={srcSet('/img/tech1.webp')}
+                sizes="(min-width: 1024px) 400px, 50vw"
+                alt="Our critical care unit"
+                loading="lazy"
+                className="aspect-[4/4.2] w-full object-cover"
+              />
             </div>
             <div className="absolute -right-4 -bottom-6 hidden w-56 overflow-hidden rounded-3xl border-[6px] border-white shadow-lift sm:block md:-right-8">
-              <img src="/img/case2.webp" srcSet={srcSet('/img/case2.webp')} sizes="(min-width: 1024px) 400px, 50vw" alt="A cardiologist explaining a scan to a patient" loading="lazy" className="aspect-square w-full object-cover" />
+              <img
+                src="/img/case2.webp"
+                srcSet={srcSet('/img/case2.webp')}
+                sizes="(min-width: 1024px) 400px, 50vw"
+                alt="A cardiologist explaining a scan to a patient"
+                loading="lazy"
+                className="aspect-square w-full object-cover"
+              />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -37,13 +55,17 @@ export default function About() {
             </h2>
             <p className="mt-6 text-lg text-ink-soft">
               For over three decades we have been at the forefront of medical care in the region. But we've always
-              believed a hospital is more than buildings and machines — it's the thousands of families we've served,
-              and the lives transformed through dedicated, honest care.
+              believed a hospital is more than buildings and machines — it's the thousands of families we've served, and
+              the lives transformed through dedicated, honest care.
             </p>
             <div className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8">
               {stats.slice(0, 4).map((s) => (
                 <div key={s.label}>
-                  <Counter value={s.value} suffix={s.suffix} className="block font-heading text-4xl font-extrabold text-brand-700" />
+                  <Counter
+                    value={s.value}
+                    suffix={s.suffix}
+                    className="block font-heading text-4xl font-extrabold text-brand-700"
+                  />
                   <p className="mt-1 text-sm text-muted">{s.label}</p>
                 </div>
               ))}
@@ -55,12 +77,24 @@ export default function About() {
       {/* Values */}
       <section className="section bg-canvas">
         <div className="container-x">
-          <SectionHeading align="center" eyebrow="What guides us" title={<>Our core <span className="serif-accent text-brand-600">values</span></>} />
+          <SectionHeading
+            align="center"
+            eyebrow="What guides us"
+            title={
+              <>
+                Our core <span className="serif-accent text-brand-600">values</span>
+              </>
+            }
+          />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => {
               const Icon = valueIcons[i % valueIcons.length]
               return (
-                <Reveal key={v.title} delay={i * 0.06} className="group rounded-[28px] border border-line bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+                <Reveal
+                  key={v.title}
+                  delay={i * 0.06}
+                  className="group rounded-[28px] border border-line bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
+                >
                   <span className="grid size-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition-colors duration-500 group-hover:bg-brand-600 group-hover:text-white">
                     <Icon className="size-6" strokeWidth={1.75} />
                   </span>
@@ -78,11 +112,21 @@ export default function About() {
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
-              <SectionHeading eyebrow="Our journey" title={<>Milestones that <span className="serif-accent text-brand-600">shaped</span> us</>} />
+              <SectionHeading
+                eyebrow="Our journey"
+                title={
+                  <>
+                    Milestones that <span className="serif-accent text-brand-600">shaped</span> us
+                  </>
+                }
+              />
             </div>
           </div>
           <ol className="relative space-y-4 lg:col-span-8">
-            <span className="absolute top-2 bottom-2 left-[27px] w-px bg-gradient-to-b from-brand-300 via-line to-transparent" aria-hidden="true" />
+            <span
+              className="absolute top-2 bottom-2 left-[27px] w-px bg-gradient-to-b from-brand-300 via-line to-transparent"
+              aria-hidden="true"
+            />
             {milestones.map((m, i) => (
               <Reveal key={m.year} delay={i * 0.05}>
                 <li className="relative flex gap-6">

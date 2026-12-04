@@ -16,7 +16,11 @@ export function StoriesSection() {
       <div className="container-x">
         <SectionHeading
           eyebrow="Clinical Breakthroughs"
-          title={<>Complex cases. <span className="serif-accent text-brand-600">Remarkable</span> recoveries.</>}
+          title={
+            <>
+              Complex cases. <span className="serif-accent text-brand-600">Remarkable</span> recoveries.
+            </>
+          }
           description="A glimpse into the high-risk procedures our multidisciplinary teams perform every week."
         />
 
@@ -36,7 +40,9 @@ export function StoriesSection() {
                   }}
                   className={cn(
                     'group relative overflow-hidden rounded-3xl border p-6 text-left transition-all duration-500',
-                    isActive ? 'border-brand-200 bg-brand-50/60 shadow-soft' : 'border-line hover:border-brand-200 hover:bg-canvas',
+                    isActive
+                      ? 'border-brand-200 bg-brand-50/60 shadow-soft'
+                      : 'border-line hover:border-brand-200 hover:bg-canvas',
                   )}
                 >
                   <div className="flex items-center gap-4">
@@ -49,12 +55,15 @@ export function StoriesSection() {
                       0{i + 1}
                     </span>
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-brand-600">{c.tag}</span>
+                      <span className="text-xs font-semibold tracking-wider text-brand-600 uppercase">{c.tag}</span>
                       <h3 className="mt-0.5 text-base leading-snug md:text-lg">{c.title}</h3>
                     </div>
                   </div>
                   {isActive && (
-                    <m.span layoutId="story-bar" className="absolute top-6 bottom-6 left-0 w-1 rounded-r-full bg-brand-600" />
+                    <m.span
+                      layoutId="story-bar"
+                      className="absolute top-6 bottom-6 left-0 w-1 rounded-r-full bg-brand-600"
+                    />
                   )}
                 </button>
               )
@@ -101,7 +110,9 @@ export function StoriesSection() {
                         className="overflow-hidden"
                       >
                         <div className="space-y-3 pt-4 text-sm text-ink-soft md:text-base">
-                          {story.content.map((p) => <p key={p}>{p}</p>)}
+                          {story.content.map((p) => (
+                            <p key={p}>{p}</p>
+                          ))}
                         </div>
                       </m.div>
                     )}
@@ -110,7 +121,9 @@ export function StoriesSection() {
                     {features.showDoctors ? (
                       <p className="flex items-start gap-2 text-sm text-muted">
                         <Users className="mt-0.5 size-4 shrink-0 text-brand-500" />
-                        <span><span className="font-medium text-ink">Care team:</span> {story.doctors}</span>
+                        <span>
+                          <span className="font-medium text-ink">Care team:</span> {story.doctors}
+                        </span>
                       </p>
                     ) : (
                       <span />

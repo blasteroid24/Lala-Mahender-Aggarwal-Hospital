@@ -74,7 +74,10 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
             .
           </p>
           <p className="mt-6 text-sm text-muted">
-            Need help now? Call <a className="font-semibold text-brand-700" href={`tel:${hospital.phone}`}>{hospital.phone}</a>
+            Need help now? Call{' '}
+            <a className="font-semibold text-brand-700" href={`tel:${hospital.phone}`}>
+              {hospital.phone}
+            </a>
           </p>
           {onDone && (
             <button type="button" onClick={onDone} className="btn btn-dark mt-8">
@@ -86,10 +89,12 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
         <m.form key="form" onSubmit={handleSubmit} className="space-y-6" exit={{ opacity: 0 }}>
           {/* Consultation type */}
           <div className="grid grid-cols-2 gap-2 rounded-2xl bg-canvas p-1.5">
-            {([
-              { id: 'visit', label: 'Hospital visit', icon: Hospital },
-              { id: 'video', label: 'Video consult', icon: Video },
-            ] as const).map((opt) => (
+            {(
+              [
+                { id: 'visit', label: 'Hospital visit', icon: Hospital },
+                { id: 'video', label: 'Video consult', icon: Video },
+              ] as const
+            ).map((opt) => (
               <button
                 key={opt.id}
                 type="button"
@@ -100,7 +105,10 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
                 )}
               >
                 {mode === opt.id && (
-                  <m.span layoutId={`mode-pill-${compact ? 'c' : 'd'}`} className="absolute inset-0 rounded-xl bg-white shadow-soft" />
+                  <m.span
+                    layoutId={`mode-pill-${compact ? 'c' : 'd'}`}
+                    className="absolute inset-0 rounded-xl bg-white shadow-soft"
+                  />
                 )}
                 <opt.icon className="relative size-4" />
                 <span className="relative">{opt.label}</span>
@@ -123,7 +131,9 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
               >
                 <option value="">Any speciality</option>
                 {specialities.map((s) => (
-                  <option key={s.slug} value={s.slug}>{s.name}</option>
+                  <option key={s.slug} value={s.slug}>
+                    {s.name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -132,7 +142,9 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
               <select name="doctor" className="field" value={doctorId} onChange={(e) => setDoctorId(e.target.value)}>
                 <option value="">First available doctor</option>
                 {doctorOptions.map((d) => (
-                  <option key={d.id} value={d.id}>{d.name}</option>
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
                 ))}
               </select>
             </label>
@@ -154,7 +166,9 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
                       : 'border-line bg-white text-ink hover:border-brand-300',
                   )}
                 >
-                  <span className={cn('text-[11px] font-medium uppercase', day === i ? 'text-brand-100' : 'text-muted')}>
+                  <span
+                    className={cn('text-[11px] font-medium uppercase', day === i ? 'text-brand-100' : 'text-muted')}
+                  >
                     {i === 0 ? 'Today' : d.toLocaleDateString('en-IN', { weekday: 'short' })}
                   </span>
                   <span className="font-heading text-lg font-bold">{d.getDate()}</span>
@@ -175,7 +189,9 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
                   onClick={() => setSlot(s)}
                   className={cn(
                     'rounded-xl border py-2 text-sm font-medium tabular-nums transition-all',
-                    slot === s ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-line text-ink-soft hover:border-brand-300',
+                    slot === s
+                      ? 'border-brand-600 bg-brand-50 text-brand-700'
+                      : 'border-line text-ink-soft hover:border-brand-300',
                   )}
                 >
                   {s}
@@ -217,7 +233,11 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
             )}
           </button>
           <p className="text-center text-xs text-muted">
-            For medical emergencies, call <a href={`tel:${hospital.emergencyPhone}`} className="font-semibold text-alert">{hospital.emergencyPhone}</a> immediately.
+            For medical emergencies, call{' '}
+            <a href={`tel:${hospital.emergencyPhone}`} className="font-semibold text-alert">
+              {hospital.emergencyPhone}
+            </a>{' '}
+            immediately.
           </p>
         </m.form>
       )}

@@ -21,12 +21,19 @@ export function PageHero({ crumb, title, description, children }: PageHeroProps)
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="container-x relative py-16 text-center md:py-24"
       >
-        <nav aria-label="Breadcrumb" className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs text-muted">
-          <Link to="/" className="hover:text-brand-700">Home</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs text-muted"
+        >
+          <Link to="/" className="hover:text-brand-700">
+            Home
+          </Link>
           <ChevronRight className="size-3" />
           <span className="font-medium text-ink">{crumb}</span>
         </nav>
-        <h1 className="mx-auto max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-5xl md:text-7xl">{title}</h1>
+        <h1 className="mx-auto max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-5xl md:text-7xl">
+          {title}
+        </h1>
         {description && <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-soft">{description}</p>}
         {children}
       </m.div>

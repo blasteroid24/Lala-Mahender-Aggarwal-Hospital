@@ -19,7 +19,7 @@ export function Technology() {
           />
         </Reveal>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
           {cards.map((f, i) => (
             <li key={f.title}>
               <Reveal delay={i * 0.06} className="h-full">

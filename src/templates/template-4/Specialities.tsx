@@ -29,7 +29,9 @@ export function Specialities() {
                     <Icon className="size-[22px]" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[16px] leading-snug font-semibold text-lagoon-900 sm:text-[17px]">{name}</span>
+                    <span className="block text-[16px] leading-snug font-semibold text-lagoon-900 sm:text-[17px]">
+                      {name}
+                    </span>
                     <span className="mt-1 block text-[14px] leading-relaxed text-lagoon-900/70">{short}</span>
                   </span>
                   <ArrowRight

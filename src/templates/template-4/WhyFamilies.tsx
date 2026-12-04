@@ -9,21 +9,36 @@ const rows = [
     eyebrow: 'Consultations',
     title: 'Expert, unhurried consultations',
     text: 'Our specialists take the time to listen, explain and answer every question — so you leave understanding your diagnosis and your options.',
-    bullets: ['Specialists across every major department', 'Time for your questions, and clear answers', 'Video follow-ups for non-emergency concerns'],
-    img: { src: '/img/hero-mobile.webp', alt: 'A nurse chats with a young boy and his parents in the bright hospital lobby' },
+    bullets: [
+      'Specialists across every major department',
+      'Time for your questions, and clear answers',
+      'Video follow-ups for non-emergency concerns',
+    ],
+    img: {
+      src: '/img/hero-mobile.webp',
+      alt: 'A nurse chats with a young boy and his parents in the bright hospital lobby',
+    },
   },
   {
     eyebrow: 'Diagnostics',
     title: 'Modern diagnostics under one roof',
     text: 'Scans, tests and reports happen right here — no running between labs and imaging centres while you are unwell.',
-    bullets: ['3T MRI, CT, ultrasound & digital X-ray', 'Round-the-clock laboratory & blood centre', 'Same-day reports wherever possible'],
+    bullets: [
+      '3T MRI, CT, ultrasound & digital X-ray',
+      'Round-the-clock laboratory & blood centre',
+      'Same-day reports wherever possible',
+    ],
     img: { src: '/img/tech2.webp', alt: 'A technician at the console beside the hospital’s MRI scanner' },
   },
   {
     eyebrow: 'Recovery',
     title: 'Recovery with rehabilitation & follow-up',
     text: 'Getting better continues after you go home. We plan your recovery with you, and stay in touch until you are back on your feet.',
-    bullets: ['ICU & HDU with round-the-clock monitoring', 'Physiotherapy and cardiac rehabilitation', 'In-house pharmacy, open 24×7'],
+    bullets: [
+      'ICU & HDU with round-the-clock monitoring',
+      'Physiotherapy and cardiac rehabilitation',
+      'In-house pharmacy, open 24×7',
+    ],
     img: { src: '/img/tech1.webp', alt: 'A nurse attends to a patient resting in a calm, well-lit hospital room' },
   },
 ]
@@ -69,7 +84,9 @@ export function WhyFamilies() {
                   <h3 className="mt-3 font-dm text-[26px] leading-tight font-semibold tracking-[-0.02em] text-lagoon-900 sm:text-[30px]">
                     {r.title}
                   </h3>
-                  <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-lagoon-900/75 sm:text-[17px]">{r.text}</p>
+                  <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-lagoon-900/75 sm:text-[17px]">
+                    {r.text}
+                  </p>
                   <ul className="mt-6 space-y-3">
                     {r.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-3 text-[15px] text-lagoon-900 sm:text-[16px]">

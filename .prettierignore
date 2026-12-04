@@ -1,0 +1,9 @@
+dist
+dist-ssr
+node_modules
+coverage
+public
+package-lock.json
+skills-lock.json
+.agents
+docs

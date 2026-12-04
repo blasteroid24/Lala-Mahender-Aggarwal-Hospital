@@ -27,7 +27,9 @@ export function Footer() {
               <Siren className="size-5 text-sand" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-sm text-verdant-200">Medical emergency? We’re open {hospital.hours.emergency.replace('Open ', '')}.</span>
+              <span className="block text-sm text-verdant-200">
+                Medical emergency? We’re open {hospital.hours.emergency.replace('Open ', '')}.
+              </span>
               <span className="block font-fraunces text-xl font-medium sm:text-2xl">{hospital.emergencyPhone}</span>
             </span>
           </p>
@@ -72,10 +74,14 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/about" className={linkCls}>Our story</Link>
+              <Link to="/about" className={linkCls}>
+                Our story
+              </Link>
             </li>
             <li>
-              <Link to="/contact" className={linkCls}>Contact</Link>
+              <Link to="/contact" className={linkCls}>
+                Contact
+              </Link>
             </li>
           </ul>
         </nav>
@@ -103,10 +109,14 @@ export function Footer() {
           <address className="mt-4 space-y-2.5 not-italic">
             <p className="text-verdant-100/85">{hospital.address}</p>
             <p>
-              <a href={links.call} className={linkCls}>{hospital.phone}</a>
+              <a href={links.call} className={linkCls}>
+                {hospital.phone}
+              </a>
             </p>
             <p>
-              <a href={`mailto:${hospital.email}`} className={cn(linkCls, 'break-all')}>{hospital.email}</a>
+              <a href={`mailto:${hospital.email}`} className={cn(linkCls, 'break-all')}>
+                {hospital.email}
+              </a>
             </p>
             <p className="text-verdant-100/85">OPD {hospital.hours.opd}</p>
           </address>
@@ -114,7 +124,12 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className={cn(container, 'flex flex-col gap-2 py-6 text-[13px] text-verdant-200 sm:flex-row sm:justify-between')}>
+        <div
+          className={cn(
+            container,
+            'flex flex-col gap-2 py-6 text-[13px] text-verdant-200 sm:flex-row sm:justify-between',
+          )}
+        >
           <p>© {hospital.name}. All rights reserved.</p>
           <p>{hospital.tagline}</p>
         </div>

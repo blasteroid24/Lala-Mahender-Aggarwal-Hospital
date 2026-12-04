@@ -42,13 +42,18 @@ export function HelpCard() {
               <h2 id="t3-help" className={cn(headingCls, 'text-[24px] leading-tight sm:text-[28px]')}>
                 How can we help you today?
               </h2>
-              <p className="mt-2 text-[15px] text-navy-900/75">Search our specialities, or reach our front desk directly.</p>
+              <p className="mt-2 text-[15px] text-navy-900/75">
+                Search our specialities, or reach our front desk directly.
+              </p>
               <form onSubmit={onSubmit} role="search" className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <label htmlFor="t3-spec-search" className="sr-only">
                   Search a speciality or condition
                 </label>
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-navy-400" aria-hidden="true" />
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-navy-400"
+                    aria-hidden="true"
+                  />
                   <input
                     id="t3-spec-search"
                     type="search"

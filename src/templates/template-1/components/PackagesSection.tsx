@@ -13,7 +13,11 @@ export function PackagesSection() {
         <SectionHeading
           align="center"
           eyebrow="Preventive Health"
-          title={<>Health check-ups that <span className="serif-accent text-brand-600">catch</span> it early</>}
+          title={
+            <>
+              Health check-ups that <span className="serif-accent text-brand-600">catch</span> it early
+            </>
+          }
           description="Thoughtfully designed packages with same-day reports and a doctor consultation included."
         />
         <div className="grid items-stretch gap-5 lg:grid-cols-3">
@@ -35,13 +39,32 @@ export function PackagesSection() {
                 <p className={cn('text-sm font-medium', p.featured ? 'text-mint-300' : 'text-brand-600')}>{p.for}</p>
                 <h3 className={cn('mt-1 text-xl', p.featured && 'text-white')}>{p.name}</h3>
                 <div className="mt-6 flex items-end gap-2">
-                  <span className={cn('font-heading text-5xl font-extrabold tracking-tight', p.featured ? 'text-white' : 'text-ink')}>{p.price}</span>
-                  <span className={cn('pb-2 text-sm', p.featured ? 'text-brand-200' : 'text-muted')}>· {p.tests} tests</span>
+                  <span
+                    className={cn(
+                      'font-heading text-5xl font-extrabold tracking-tight',
+                      p.featured ? 'text-white' : 'text-ink',
+                    )}
+                  >
+                    {p.price}
+                  </span>
+                  <span className={cn('pb-2 text-sm', p.featured ? 'text-brand-200' : 'text-muted')}>
+                    · {p.tests} tests
+                  </span>
                 </div>
-                <ul className={cn('mt-7 flex-1 space-y-3 border-t pt-7 text-sm', p.featured ? 'border-white/10' : 'border-line')}>
+                <ul
+                  className={cn(
+                    'mt-7 flex-1 space-y-3 border-t pt-7 text-sm',
+                    p.featured ? 'border-white/10' : 'border-line',
+                  )}
+                >
                   {p.items.map((it) => (
                     <li key={it} className="flex items-start gap-3">
-                      <span className={cn('mt-0.5 grid size-5 shrink-0 place-items-center rounded-full', p.featured ? 'bg-mint-400/20 text-mint-300' : 'bg-brand-50 text-brand-600')}>
+                      <span
+                        className={cn(
+                          'mt-0.5 grid size-5 shrink-0 place-items-center rounded-full',
+                          p.featured ? 'bg-mint-400/20 text-mint-300' : 'bg-brand-50 text-brand-600',
+                        )}
+                      >
                         <Check className="size-3" strokeWidth={3} />
                       </span>
                       <span className={p.featured ? 'text-brand-100' : 'text-ink-soft'}>{it}</span>

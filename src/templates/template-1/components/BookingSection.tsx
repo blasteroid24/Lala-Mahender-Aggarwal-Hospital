@@ -16,7 +16,8 @@ export function BookingSection() {
             Book a visit in <span className="serif-accent text-brand-600">under a minute.</span>
           </h2>
           <p className="mt-5 max-w-md text-lg text-ink-soft">
-            Choose a speciality, pick a time that suits you and we'll confirm by phone. Prefer to talk? We're a call away.
+            Choose a speciality, pick a time that suits you and we'll confirm by phone. Prefer to talk? We're a call
+            away.
           </p>
           <ul className="mt-10 space-y-5">
             {[
@@ -31,7 +32,9 @@ export function BookingSection() {
                 <span>
                   <span className="block text-xs font-medium text-muted">{row.label}</span>
                   {row.href ? (
-                    <a href={row.href} className="font-semibold transition hover:text-brand-700">{row.value}</a>
+                    <a href={row.href} className="font-semibold transition hover:text-brand-700">
+                      {row.value}
+                    </a>
                   ) : (
                     <span className="font-semibold">{row.value}</span>
                   )}

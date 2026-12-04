@@ -7,7 +7,11 @@ import { Reveal } from '@/components/ui/Reveal'
 import { srcSet } from '@/lib/utils'
 
 const points = [
-  { icon: ShieldCheck, title: 'Safety first', text: 'Infection-control and patient-safety protocols audited every quarter.' },
+  {
+    icon: ShieldCheck,
+    title: 'Safety first',
+    text: 'Infection-control and patient-safety protocols audited every quarter.',
+  },
   { icon: HandHeart, title: 'Transparent care', text: 'Clear treatment plans and upfront estimates — no surprises.' },
   { icon: Award, title: 'Proven outcomes', text: 'Experienced teams handling complex, high-risk cases every day.' },
 ]

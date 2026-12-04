@@ -8,7 +8,12 @@ import { btn, container, links } from '../shared'
 const rows = [
   { icon: MapPin, label: 'Address', value: hospital.address },
   { icon: Clock, label: 'OPD hours', value: hospital.hours.opd },
-  { icon: Siren, label: 'Emergency', value: `${hospital.hours.emergency} · ${hospital.emergencyPhone}`, href: links.emergency },
+  {
+    icon: Siren,
+    label: 'Emergency',
+    value: `${hospital.hours.emergency} · ${hospital.emergencyPhone}`,
+    href: links.emergency,
+  },
   { icon: Phone, label: 'Front desk', value: hospital.phone, href: links.call },
   { icon: Mail, label: 'Email', value: hospital.email, href: `mailto:${hospital.email}` },
 ]
@@ -22,7 +27,10 @@ export function Visit() {
             <span className="h-px w-8 bg-sand" aria-hidden="true" />
             Visit us
           </p>
-          <h2 id="t2-visit" className="font-fraunces text-[30px] leading-[1.15] font-medium text-verdant-900 sm:text-[36px] lg:text-[40px]">
+          <h2
+            id="t2-visit"
+            className="font-fraunces text-[30px] leading-[1.15] font-medium text-verdant-900 sm:text-[36px] lg:text-[40px]"
+          >
             We’re here when you need us.
           </h2>
           <dl className="mt-8 divide-y divide-[#e3ebe6] border-y border-[#e3ebe6]">
@@ -56,7 +64,10 @@ export function Visit() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} className="min-h-[340px] overflow-hidden rounded-2xl border border-[#e0e9e3] bg-sage lg:min-h-0">
+        <Reveal
+          delay={0.08}
+          className="min-h-[340px] overflow-hidden rounded-2xl border border-[#e0e9e3] bg-sage lg:min-h-0"
+        >
           <iframe
             title={`Map showing ${hospital.name}`}
             src={links.mapEmbed}

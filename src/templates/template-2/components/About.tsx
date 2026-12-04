@@ -62,11 +62,19 @@ export function About() {
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                className={cn('p-5 sm:p-6', i % 2 === 1 && 'border-l border-[#e0e9e3]', i < 2 && 'border-b border-[#e0e9e3]')}
+                className={cn(
+                  'p-5 sm:p-6',
+                  i % 2 === 1 && 'border-l border-[#e0e9e3]',
+                  i < 2 && 'border-b border-[#e0e9e3]',
+                )}
               >
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <Counter value={s.value} suffix={s.suffix} className="font-fraunces text-3xl font-medium text-verdant-700 sm:text-4xl" />
+                  <Counter
+                    value={s.value}
+                    suffix={s.suffix}
+                    className="font-fraunces text-3xl font-medium text-verdant-700 sm:text-4xl"
+                  />
                   <span className="mt-1 block text-sm text-[#5b6b64]">{s.label}</span>
                 </dd>
               </div>

@@ -38,7 +38,10 @@ coverage/
 *.sln
 *.sw?
 
+# AI agent skills are local only — commit skills-lock.json, never the skill folders
 .agents/
+.claude/skills/
+.claude/settings.local.json
 
 # Generated image variants (scripts/resize-images.mjs)
 public/img/r/

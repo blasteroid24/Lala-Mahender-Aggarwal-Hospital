@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="t2-hero-title"
-      className="relative isolate flex min-h-[max(560px,calc(100svh-108px))] items-end md:items-center overflow-hidden bg-verdant-900 md:min-h-[max(600px,calc(100svh-144px))] lg:min-h-[max(620px,calc(100svh-156px))]"
+      className="relative isolate flex min-h-[max(560px,calc(100svh-108px))] items-end overflow-hidden bg-verdant-900 md:min-h-[max(600px,calc(100svh-144px))] md:items-center lg:min-h-[max(620px,calc(100svh-156px))]"
     >
       <Img
         src="/img/hero-mobile.webp"
@@ -67,7 +67,13 @@ type Action = { icon: LucideIcon; label: string; caption: string; href: string; 
 const actions: Action[] = [
   { icon: Siren, label: '24×7 Emergency', caption: hospital.emergencyPhone, href: links.emergency, emphasis: true },
   { icon: Phone, label: 'Call Front Desk', caption: hospital.phone, href: links.call },
-  { icon: MessageCircle, label: 'WhatsApp Us', caption: 'Quick replies, all week', href: links.whatsapp, external: true },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp Us',
+    caption: 'Quick replies, all week',
+    href: links.whatsapp,
+    external: true,
+  },
   { icon: MapPin, label: 'Get Directions', caption: 'Nagla Baheri, U.P.', href: links.directions, external: true },
   { icon: Stethoscope, label: 'Health Check-ups', caption: 'Enquire on WhatsApp', href: links.checkup, external: true },
 ]
@@ -99,7 +105,7 @@ export function QuickActions() {
                   'group flex h-full gap-3 px-4 py-4 transition hover:bg-verdant-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-verdant-600 sm:items-center sm:gap-3.5 sm:px-5 lg:py-6',
                   a.emphasis ? 'items-center' : 'flex-col sm:flex-row',
                 )}
-                >
+              >
                 <span
                   className={cn(
                     'grid size-11 shrink-0 place-items-center rounded-full transition',
@@ -110,7 +116,7 @@ export function QuickActions() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[15px] leading-tight font-semibold text-[#1d2b26]">{a.label}</span>
-                  <span className="mt-1 block text-[13px] sm:truncate text-[#5b6b64]">{a.caption}</span>
+                  <span className="mt-1 block text-[13px] text-[#5b6b64] sm:truncate">{a.caption}</span>
                 </span>
               </a>
             </li>

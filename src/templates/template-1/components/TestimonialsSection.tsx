@@ -11,7 +11,9 @@ function TestimonialCard({ t }: { t: T }) {
       <div>
         <div className="flex items-center justify-between">
           <div className="flex gap-0.5 text-amber-400">
-            {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="size-4 fill-current" />)}
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star key={i} className="size-4 fill-current" />
+            ))}
           </div>
           <Quote className="size-7 text-brand-100" />
         </div>
@@ -19,7 +21,10 @@ function TestimonialCard({ t }: { t: T }) {
       </div>
       <figcaption className="mt-6 flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand-100 to-brand-200 font-heading text-sm font-bold text-brand-700">
-          {t.name.split(' ').map((p) => p[0]).join('')}
+          {t.name
+            .split(' ')
+            .map((p) => p[0])
+            .join('')}
         </span>
         <span>
           <span className="block text-sm font-semibold">{t.name}</span>
@@ -34,7 +39,10 @@ function Row({ items, reverse }: { items: T[]; reverse?: boolean }) {
   return (
     <div className="mask-fade-x group flex overflow-hidden">
       <div
-        className={cn('flex w-max animate-marquee gap-5 pr-5 group-hover:[animation-play-state:paused]', reverse && '[animation-direction:reverse]')}
+        className={cn(
+          'flex w-max animate-marquee gap-5 pr-5 group-hover:[animation-play-state:paused]',
+          reverse && '[animation-direction:reverse]',
+        )}
         style={{ ['--marquee-duration' as string]: '60s' }}
       >
         {[...items, ...items].map((t, i) => (
@@ -53,7 +61,11 @@ export function TestimonialsSection() {
         <SectionHeading
           align="center"
           eyebrow="Patient Stories"
-          title={<>Stories of <span className="serif-accent text-brand-600">hope</span> & healing</>}
+          title={
+            <>
+              Stories of <span className="serif-accent text-brand-600">hope</span> & healing
+            </>
+          }
           description="Voices of recovery and gratitude from the families who trusted us with their care."
         />
       </div>

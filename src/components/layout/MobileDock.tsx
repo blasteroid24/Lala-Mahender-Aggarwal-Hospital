@@ -35,13 +35,15 @@ export function MobileDock() {
         >
           <FaWhatsapp className="size-5" />
         </a>
-        {features.showBooking && <a
-          href={`tel:${hospital.phone}`}
-          aria-label="Call hospital"
-          className="hidden size-12 shrink-0 place-items-center rounded-full bg-canvas text-ink-soft min-[400px]:grid"
-        >
-          <Phone className="size-5" />
-        </a>}
+        {features.showBooking && (
+          <a
+            href={`tel:${hospital.phone}`}
+            aria-label="Call hospital"
+            className="hidden size-12 shrink-0 place-items-center rounded-full bg-canvas text-ink-soft min-[400px]:grid"
+          >
+            <Phone className="size-5" />
+          </a>
+        )}
       </div>
     </div>
   )

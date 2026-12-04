@@ -14,7 +14,11 @@ export default function Specialities() {
     <>
       <PageHero
         crumb="Specialities"
-        title={<>Centres of <span className="serif-accent text-gradient pr-2">excellence</span></>}
+        title={
+          <>
+            Centres of <span className="serif-accent text-gradient pr-2">excellence</span>
+          </>
+        }
         description="Integrated departments where specialists, nurses and technology work together around you."
       >
         <div className="scrollbar-none mx-auto mt-10 flex max-w-4xl gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center">
@@ -48,9 +52,21 @@ export default function Specialities() {
                       <div className="flex -space-x-2">
                         {team.map((d) =>
                           d.image ? (
-                            <img key={d.id} src={d.image} srcSet={srcSet(d.image)} sizes="36px" alt={d.name} title={d.name} className="size-9 rounded-full border-2 border-white object-cover object-top" />
+                            <img
+                              key={d.id}
+                              src={d.image}
+                              srcSet={srcSet(d.image)}
+                              sizes="36px"
+                              alt={d.name}
+                              title={d.name}
+                              className="size-9 rounded-full border-2 border-white object-cover object-top"
+                            />
                           ) : (
-                            <span key={d.id} title={d.name} className="grid size-9 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-700">
+                            <span
+                              key={d.id}
+                              title={d.name}
+                              className="grid size-9 place-items-center rounded-full border-2 border-white bg-brand-100 text-xs font-bold text-brand-700"
+                            >
                               {d.name.replace('Dr. ', '')[0]}
                             </span>
                           ),
@@ -62,7 +78,10 @@ export default function Specialities() {
                   <p className="mt-3 flex-1 text-ink-soft">{s.description}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {s.highlights.map((h) => (
-                      <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1.5 text-xs font-medium text-ink-soft">
+                      <li
+                        key={h}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1.5 text-xs font-medium text-ink-soft"
+                      >
                         <Check className="size-3.5 text-mint-500" strokeWidth={3} /> {h}
                       </li>
                     ))}

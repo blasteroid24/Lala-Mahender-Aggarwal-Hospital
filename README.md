@@ -1,4 +1,4 @@
-# Hospital Website Template — Lala Mahender Aggarwal Hospital
+# Hospital Website Template — Lala Mahendra Aggarwal Hospital
 
 A fast, modern, fully responsive hospital website built with React 19, Vite, Tailwind CSS v4 and Motion.
 
@@ -26,10 +26,10 @@ npm run build    # production build in /dist
 
 `src/config/features.ts` holds site-wide switches:
 
-| Flag | Default | Effect |
-| ---- | ------- | ------ |
+| Flag          | Default | Effect                                                                                                                                                  |
+| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `showDoctors` | `false` | Doctors section, "Find a Doctor" link and `/doctors` page (will be fed by the HMIS integration). Also remove/add `/doctors` in `scripts/prerender.mjs`. |
-| `showBooking` | `false` | Booking forms/buttons and health-package prices. When off, CTAs become Call / WhatsApp. |
+| `showBooking` | `false` | Booking forms/buttons and health-package prices. When off, CTAs become Call / WhatsApp.                                                                 |
 
 ## Homepage design
 
@@ -42,13 +42,13 @@ The other design options (Templates 1, 2 and 4) are kept, unused, in `src/templa
 
 ## Pages
 
-| Route           | Page                                                       |
-| --------------- | ---------------------------------------------------------- |
+| Route           | Page                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------- |
 | `/`             | Home (Assurance) — banner slider, "How can we help", centres, stats, facilities, quality, testimonials, FAQ |
-| `/specialities` | All centres of excellence with deep links (`#cardiology`) |
-| `/doctors`      | Doctor directory with search + speciality filter (`?q=` / `?speciality=`) |
-| `/about`        | Mission, values, timeline                                  |
-| `/contact`      | Contact channels, booking form, map                        |
+| `/specialities` | All centres of excellence with deep links (`#cardiology`)                                                   |
+| `/doctors`      | Doctor directory with search + speciality filter (`?q=` / `?speciality=`)                                   |
+| `/about`        | Mission, values, timeline                                                                                   |
+| `/contact`      | Contact channels, booking form, map                                                                         |
 
 ## Project structure
 

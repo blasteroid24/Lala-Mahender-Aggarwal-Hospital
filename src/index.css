@@ -1,18 +1,18 @@
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/plus-jakarta-sans";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 /* Montserrat is the homepage (Assurance) font. Fraunces and DM Sans belong to the
    reserved templates in src/templates/. Browsers only download a font file when a page actually uses it. */
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
-@import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/dm-sans";
-@import "tailwindcss";
-@import "tw-animate-css";
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/dm-sans';
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 /* Reserved, unused design templates — don't generate CSS for them (see src/templates/README.md) */
-@source not "./templates";
+@source not './templates';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -20,7 +20,7 @@
   --font-sans: 'Geist Variable', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Plus Jakarta Sans Variable', 'Jakarta Fallback', ui-sans-serif, sans-serif;
   --font-serif: 'Instrument Serif', 'Instrument Fallback', ui-serif, Georgia, serif;
-  --font-fraunces: 'Fraunces Variable', ui-serif, Georgia, serif;      /* Template 2 */
+  --font-fraunces: 'Fraunces Variable', ui-serif, Georgia, serif; /* Template 2 */
   --font-montserrat: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif; /* Template 3 */
   --font-dm: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif; /* Template 4 */
 
@@ -121,31 +121,59 @@
   --animate-slide-in-right: slide-in-right 0.8s var(--ease-out-expo) both;
 
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
   @keyframes pulse-ring {
-    0% { transform: scale(0.8); opacity: 0.7; }
-    100% { transform: scale(2.2); opacity: 0; }
+    0% {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
   }
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(28px); }
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
   }
   @keyframes rise-in {
-    from { transform: translateY(28px); }
+    from {
+      transform: translateY(28px);
+    }
   }
   @keyframes pop-in {
-    from { transform: translateY(30px) scale(0.94); }
+    from {
+      transform: translateY(30px) scale(0.94);
+    }
   }
   @keyframes slide-in-left {
-    from { opacity: 0; transform: translateX(-30px); }
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
   }
   @keyframes slide-in-right {
-    from { opacity: 0; transform: translateX(30px); }
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
   }
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
   }
 }
 
@@ -184,12 +212,17 @@
   }
 
   body {
-    @apply bg-white font-sans text-ink text-[15px] leading-relaxed md:text-base;
+    @apply bg-white font-sans text-[15px] leading-relaxed text-ink md:text-base;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-bold tracking-tight text-ink text-balance;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold tracking-tight text-balance text-ink;
   }
 
   ::selection {
@@ -215,17 +248,17 @@
   }
 
   .serif-accent {
-    @apply font-serif font-normal italic tracking-normal;
+    @apply font-serif font-normal tracking-normal italic;
   }
 
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-glow hover:bg-brand-700 hover:-translate-y-0.5;
+    @apply bg-brand-600 text-white shadow-glow hover:-translate-y-0.5 hover:bg-brand-700;
   }
   .btn-dark {
-    @apply bg-ink text-white hover:bg-brand-900 hover:-translate-y-0.5;
+    @apply bg-ink text-white hover:-translate-y-0.5 hover:bg-brand-900;
   }
   .btn-light {
     @apply bg-white text-ink shadow-soft hover:-translate-y-0.5 hover:shadow-lift;
@@ -238,7 +271,7 @@
   }
 
   .field {
-    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none;
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink transition placeholder:text-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none;
   }
 
   .card {
@@ -282,7 +315,9 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

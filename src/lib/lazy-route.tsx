@@ -19,5 +19,10 @@ export function lazyRoute(load: Loader): LazyRoute {
   function Route() {
     return Loaded ? <Loaded /> : <Lazy />
   }
-  return Object.assign(Route, { preload: () => load().then(remember).then(() => undefined) })
+  return Object.assign(Route, {
+    preload: () =>
+      load()
+        .then(remember)
+        .then(() => undefined),
+  })
 }

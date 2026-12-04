@@ -15,7 +15,17 @@ const nav = [
   { label: 'Contact', href: '/contact' },
 ]
 
-function NavItem({ href, label, className, onClick }: { href: string; label: string; className?: string; onClick?: () => void }) {
+function NavItem({
+  href,
+  label,
+  className,
+  onClick,
+}: {
+  href: string
+  label: string
+  className?: string
+  onClick?: () => void
+}) {
   return href.startsWith('#') ? (
     <a href={href} className={className} onClick={onClick}>
       {label}
@@ -76,7 +86,7 @@ export function Header() {
             <NavItem
               key={n.label}
               {...n}
-              className="rounded-full px-3 py-2 text-[15px] whitespace-nowrap font-medium text-lagoon-900/80 transition-colors hover:bg-lagoon-50 hover:text-lagoon-700"
+              className="rounded-full px-3 py-2 text-[15px] font-medium whitespace-nowrap text-lagoon-900/80 transition-colors hover:bg-lagoon-50 hover:text-lagoon-700"
             />
           ))}
         </nav>

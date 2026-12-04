@@ -31,7 +31,11 @@ export default function Doctors() {
     <>
       <PageHero
         crumb="Find a Doctor"
-        title={<>Find the <span className="serif-accent text-gradient pr-2">right</span> doctor</>}
+        title={
+          <>
+            Find the <span className="serif-accent text-gradient pr-2">right</span> doctor
+          </>
+        }
         description="Search by name, speciality or condition and book a consultation in seconds."
       >
         <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-2 rounded-[28px] border border-line bg-white p-2 shadow-lift sm:flex-row sm:rounded-full">
@@ -53,7 +57,9 @@ export default function Doctors() {
           >
             <option value="">All specialities</option>
             {specialities.map((s) => (
-              <option key={s.slug} value={s.slug}>{s.name}</option>
+              <option key={s.slug} value={s.slug}>
+                {s.name}
+              </option>
             ))}
           </select>
         </div>
@@ -66,7 +72,9 @@ export default function Doctors() {
           </p>
           <m.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
-              {results.map((d) => <DoctorCard key={d.id} doctor={d} />)}
+              {results.map((d) => (
+                <DoctorCard key={d.id} doctor={d} />
+              ))}
             </AnimatePresence>
           </m.div>
           {results.length === 0 && (

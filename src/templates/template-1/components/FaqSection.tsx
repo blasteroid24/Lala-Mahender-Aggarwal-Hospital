@@ -13,10 +13,21 @@ export function FaqSection() {
           <SectionHeading
             className="mb-8 md:mb-10"
             eyebrow="FAQs"
-            title={<>Answers, <span className="serif-accent text-brand-600">before</span> you ask.</>}
+            title={
+              <>
+                Answers, <span className="serif-accent text-brand-600">before</span> you ask.
+              </>
+            }
           />
           <Reveal className="relative overflow-hidden rounded-[32px]">
-            <img src="/img/faq-doctor.webp" srcSet={srcSet('/img/faq-doctor.webp')} sizes="(min-width: 1024px) 500px, 100vw" alt="A doctor greeting new parents" loading="lazy" className="aspect-[4/3.4] w-full object-cover" />
+            <img
+              src="/img/faq-doctor.webp"
+              srcSet={srcSet('/img/faq-doctor.webp')}
+              sizes="(min-width: 1024px) 500px, 100vw"
+              alt="A doctor greeting new parents"
+              loading="lazy"
+              className="aspect-[4/3.4] w-full object-cover"
+            />
             <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 p-5 backdrop-blur-xl">
               <p className="font-heading font-semibold">Still have questions?</p>
               <p className="mt-1 text-sm text-muted">Our patient-care team is happy to help.</p>
@@ -24,7 +35,12 @@ export function FaqSection() {
                 <a href={`tel:${hospital.phone}`} className="btn btn-dark py-2.5">
                   <Phone className="size-4" /> Call us
                 </a>
-                <a href={`https://wa.me/${hospital.whatsapp}`} target="_blank" rel="noreferrer" className="btn btn-ghost py-2.5">
+                <a
+                  href={`https://wa.me/${hospital.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost py-2.5"
+                >
                   <MessageCircle className="size-4" /> WhatsApp
                 </a>
               </div>

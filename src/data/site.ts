@@ -26,13 +26,13 @@ import {
 import { features } from '@/config/features'
 
 export const hospital = {
-  name: 'Lala Mahender Aggarwal Hospital',
-  shortName: 'LMA Hospital',
+  name: 'Lala Mahendra Aggarwal Hospital',
+  shortName: 'LMAH Hospital',
   tagline: 'Multi-speciality Hospital',
   established: 1994,
-  phone: '+91 99999 99999',
-  emergencyPhone: '+91 12345 67890',
-  whatsapp: '919999999999',
+  phone: '+91 93552 65757',
+  emergencyPhone: '+91 97182 65757',
+  whatsapp: '919355265757',
   email: 'care@lmahospital.in',
   address: 'Gla Badi, Nagla Baheri, Uttar Pradesh 250101',
   mapsUrl: 'https://maps.google.com/?q=Nagla+Baheri+Uttar+Pradesh+250101',
@@ -158,8 +158,7 @@ export const specialities: Speciality[] = [
     name: 'ENT & Ophthalmology',
     icon: Eye,
     short: 'Ear, nose, throat and eye care.',
-    description:
-      'Modern ENT and eye care including cataract surgery, sinus endoscopy and hearing assessments.',
+    description: 'Modern ENT and eye care including cataract surgery, sinus endoscopy and hearing assessments.',
     highlights: ['Phaco cataract surgery', 'Sinus endoscopy', 'Audiology'],
   },
   {
@@ -359,16 +358,56 @@ export const caseStories = [
 ]
 
 export const testimonials = [
-  { name: 'Ramesh Gupta', role: 'Cardiac patient', text: 'The cardiac team explained every step and treated me like family. I was back home sooner than I expected.' },
-  { name: 'Pooja Sharma', role: 'New mother', text: 'From the first scan to delivery, the maternity team was calm, kind and always available. Truly grateful.' },
-  { name: 'Arthur Vance', role: 'Knee replacement', text: 'My knee surgery went smoother than I imagined. Two months later I am walking every morning again.' },
-  { name: 'Sunita Rawat', role: 'Daughter of patient', text: 'The ICU doctors updated us twice a day. That honesty and care meant everything to our family.' },
-  { name: 'David Chen', role: 'Neurology', text: 'The precision of the neurosurgical team is remarkable. I owe my recovery to them.' },
-  { name: 'Lisa Ray', role: 'Oncology', text: 'Compassionate care that goes beyond medicine. They supported me at every single step.' },
-  { name: 'Mohit Aggarwal', role: 'Emergency', text: 'Incredible response time at 2 AM. The emergency team was ready the moment we arrived.' },
-  { name: 'Sophia Gupta', role: 'Paediatrics', text: 'The children’s ward is so welcoming. My kids actually look forward to their check-ups now.' },
-  { name: 'Anita Desai', role: 'Gastroenterology', text: 'Clear communication and an accurate diagnosis after months of uncertainty elsewhere.' },
-  { name: 'Harish Bansal', role: 'Dialysis', text: 'Clean, punctual and caring. The dialysis staff know me by name and it makes a difference.' },
+  {
+    name: 'Ramesh Gupta',
+    role: 'Cardiac patient',
+    text: 'The cardiac team explained every step and treated me like family. I was back home sooner than I expected.',
+  },
+  {
+    name: 'Pooja Sharma',
+    role: 'New mother',
+    text: 'From the first scan to delivery, the maternity team was calm, kind and always available. Truly grateful.',
+  },
+  {
+    name: 'Arthur Vance',
+    role: 'Knee replacement',
+    text: 'My knee surgery went smoother than I imagined. Two months later I am walking every morning again.',
+  },
+  {
+    name: 'Sunita Rawat',
+    role: 'Daughter of patient',
+    text: 'The ICU doctors updated us twice a day. That honesty and care meant everything to our family.',
+  },
+  {
+    name: 'David Chen',
+    role: 'Neurology',
+    text: 'The precision of the neurosurgical team is remarkable. I owe my recovery to them.',
+  },
+  {
+    name: 'Lisa Ray',
+    role: 'Oncology',
+    text: 'Compassionate care that goes beyond medicine. They supported me at every single step.',
+  },
+  {
+    name: 'Mohit Aggarwal',
+    role: 'Emergency',
+    text: 'Incredible response time at 2 AM. The emergency team was ready the moment we arrived.',
+  },
+  {
+    name: 'Sophia Gupta',
+    role: 'Paediatrics',
+    text: 'The children’s ward is so welcoming. My kids actually look forward to their check-ups now.',
+  },
+  {
+    name: 'Anita Desai',
+    role: 'Gastroenterology',
+    text: 'Clear communication and an accurate diagnosis after months of uncertainty elsewhere.',
+  },
+  {
+    name: 'Harish Bansal',
+    role: 'Dialysis',
+    text: 'Clean, punctual and caring. The dialysis staff know me by name and it makes a difference.',
+  },
 ]
 
 export const packages = [
@@ -377,7 +416,13 @@ export const packages = [
     price: '₹1,999',
     tests: 38,
     for: 'Adults under 35',
-    items: ['Complete blood count', 'Blood sugar (fasting)', 'Lipid profile', 'Liver & kidney function', 'Physician consultation'],
+    items: [
+      'Complete blood count',
+      'Blood sugar (fasting)',
+      'Lipid profile',
+      'Liver & kidney function',
+      'Physician consultation',
+    ],
   },
   {
     name: 'Comprehensive Check',
@@ -385,24 +430,54 @@ export const packages = [
     tests: 72,
     for: 'Adults 35+',
     featured: true,
-    items: ['Everything in Essential', 'HbA1c & thyroid profile', 'ECG & chest X-ray', 'Ultrasound abdomen', 'Diet consultation'],
+    items: [
+      'Everything in Essential',
+      'HbA1c & thyroid profile',
+      'ECG & chest X-ray',
+      'Ultrasound abdomen',
+      'Diet consultation',
+    ],
   },
   {
     name: 'Executive Heart Check',
     price: '₹7,999',
     tests: 85,
     for: 'High cardiac risk',
-    items: ['Everything in Comprehensive', '2D Echo & TMT', 'Cardiac risk markers', 'Cardiologist consultation', 'Personalised care plan'],
+    items: [
+      'Everything in Comprehensive',
+      '2D Echo & TMT',
+      'Cardiac risk markers',
+      'Cardiologist consultation',
+      'Personalised care plan',
+    ],
   },
 ]
 
 export const faqs = [
-  { q: 'How do I get an appointment?', a: 'Call our front desk or message us on WhatsApp — our team will find a suitable time with the right specialist and confirm your visit.' },
-  { q: 'Which specialities are available at LMA Hospital?', a: 'We offer care across cardiology, neurosciences, oncology, orthopaedics, paediatrics, women’s health, nephrology, gastroenterology, ENT, ophthalmology and more — supported by 24/7 emergency and critical care.' },
-  { q: 'Can I consult a doctor from home?', a: 'Yes. Secure video consultations are available for follow-ups and non-emergency concerns. Ask our front desk to arrange one.' },
-  { q: 'Are lab and imaging services available 24/7?', a: 'Our laboratory, CT and emergency imaging operate round the clock. MRI and other planned scans are scheduled with same-day reporting wherever possible.' },
-  { q: 'Do you accept health insurance and cashless claims?', a: 'We work with most major insurers and TPAs for cashless treatment. Our insurance desk will help you with pre-authorisation and paperwork.' },
-  { q: 'Is the pharmacy open all day?', a: 'Yes, our in-house pharmacy is fully stocked and open 24/7 so prescribed medicines are always available.' },
+  {
+    q: 'How do I get an appointment?',
+    a: 'Call our front desk or message us on WhatsApp — our team will find a suitable time with the right specialist and confirm your visit.',
+  },
+  {
+    q: `Which specialities are available at ${hospital.shortName}?`,
+    a: 'We offer care across cardiology, neurosciences, oncology, orthopaedics, paediatrics, women’s health, nephrology, gastroenterology, ENT, ophthalmology and more — supported by 24/7 emergency and critical care.',
+  },
+  {
+    q: 'Can I consult a doctor from home?',
+    a: 'Yes. Secure video consultations are available for follow-ups and non-emergency concerns. Ask our front desk to arrange one.',
+  },
+  {
+    q: 'Are lab and imaging services available 24/7?',
+    a: 'Our laboratory, CT and emergency imaging operate round the clock. MRI and other planned scans are scheduled with same-day reporting wherever possible.',
+  },
+  {
+    q: 'Do you accept health insurance and cashless claims?',
+    a: 'We work with most major insurers and TPAs for cashless treatment. Our insurance desk will help you with pre-authorisation and paperwork.',
+  },
+  {
+    q: 'Is the pharmacy open all day?',
+    a: 'Yes, our in-house pharmacy is fully stocked and open 24/7 so prescribed medicines are always available.',
+  },
 ]
 
 export const quickServices = [
@@ -412,7 +487,10 @@ export const quickServices = [
 ]
 
 export const values = [
-  { title: 'Integrity', desc: 'Transparent advice, honest pricing and the highest ethical standards in every decision.' },
+  {
+    title: 'Integrity',
+    desc: 'Transparent advice, honest pricing and the highest ethical standards in every decision.',
+  },
   { title: 'Innovation', desc: 'Continually adopting proven technology that leads to safer, better outcomes.' },
   { title: 'Empathy', desc: 'Treating every patient as family — with patience, dignity and warmth.' },
   { title: 'Excellence', desc: 'Evidence-based protocols, audited outcomes and a culture of continuous learning.' },

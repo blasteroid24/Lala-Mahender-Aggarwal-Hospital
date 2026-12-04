@@ -75,7 +75,10 @@ export function Faq() {
             <p className="font-dm text-[19px] font-semibold text-lagoon-900">Talk to a real person</p>
             <p className="mt-1.5 text-[15px] text-lagoon-900/75">OPD: {hospital.hours.opd}</p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href={CALL} className={cn(btn, 'bg-lagoon-600 text-white hover:bg-lagoon-700 focus-visible:outline-lagoon-600')}>
+              <a
+                href={CALL}
+                className={cn(btn, 'bg-lagoon-600 text-white hover:bg-lagoon-700 focus-visible:outline-lagoon-600')}
+              >
                 <Phone className="size-4" aria-hidden="true" />
                 {hospital.phone}
               </a>
@@ -83,7 +86,10 @@ export function Faq() {
                 href={WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(btn, 'border border-lagoon-200 bg-white text-lagoon-800 hover:border-lagoon-600 focus-visible:outline-lagoon-600')}
+                className={cn(
+                  btn,
+                  'border border-lagoon-200 bg-white text-lagoon-800 hover:border-lagoon-600 focus-visible:outline-lagoon-600',
+                )}
               >
                 <FaWhatsapp className="size-[18px] text-[#1b8d4a]" aria-hidden="true" />
                 WhatsApp us

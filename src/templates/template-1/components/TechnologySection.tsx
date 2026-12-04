@@ -22,13 +22,21 @@ export function TechnologySection() {
         <SectionHeading
           tone="dark"
           eyebrow="Technology & Infrastructure"
-          title={<>World-class technology, <span className="serif-accent text-mint-300">human</span> touch.</>}
+          title={
+            <>
+              World-class technology, <span className="serif-accent text-mint-300">human</span> touch.
+            </>
+          }
           description="Precision equipment and globally benchmarked protocols, operated by teams who never forget there is a person behind every scan."
         />
 
         <div className="grid auto-rows-auto grid-cols-1 gap-4 md:grid-cols-4">
           {facilities.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.06} className={cn('group relative overflow-hidden rounded-3xl', layout[i])}>
+            <Reveal
+              key={f.title}
+              delay={i * 0.06}
+              className={cn('group relative overflow-hidden rounded-3xl', layout[i])}
+            >
               <img
                 src={f.img}
                 srcSet={srcSet(f.img)}
@@ -48,7 +56,9 @@ export function TechnologySection() {
                   <p
                     className={cn(
                       'mt-2 text-sm text-brand-100/80 transition-all duration-500 ease-out-expo',
-                      i === 0 ? 'max-w-md md:text-base' : 'md:max-h-0 md:translate-y-2 md:opacity-0 md:group-hover:max-h-24 md:group-hover:translate-y-0 md:group-hover:opacity-100',
+                      i === 0
+                        ? 'max-w-md md:text-base'
+                        : 'md:max-h-0 md:translate-y-2 md:opacity-0 md:group-hover:max-h-24 md:group-hover:translate-y-0 md:group-hover:opacity-100',
                     )}
                   >
                     {f.desc}

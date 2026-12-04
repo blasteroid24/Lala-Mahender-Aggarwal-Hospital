@@ -42,7 +42,11 @@ export function SectionHeading({
           <p className={cn('text-base md:text-lg', dark ? 'text-brand-100/80' : 'text-ink-soft')}>{description}</p>
         )}
       </Reveal>
-      {action && <Reveal delay={0.1} className="shrink-0">{action}</Reveal>}
+      {action && (
+        <Reveal delay={0.1} className="shrink-0">
+          {action}
+        </Reveal>
+      )}
     </div>
   )
 }
