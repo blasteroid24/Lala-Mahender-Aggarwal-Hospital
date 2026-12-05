@@ -1,17 +1,18 @@
 import { expect, test } from '@playwright/test'
 import { AUTH_COPY, AUTH_SCREENS } from '@/constants/admin/auth'
-import { CONTENT_RESULTS } from '@/constants/admin/content'
 import { AUTH_API_BASE_PATH } from '@/constants/auth'
-import { SECTION_HEADING_FIELDS } from '@/constants/admin/editors'
+import { HOME_EDITOR, SECTION_HEADING_FIELDS } from '@/constants/admin/editors'
+import { DRAFT_RESULTS } from '@/constants/admin/drafts'
+import { editorHref } from '@/constants/admin/editor-routes'
 import { ADMIN_FORBIDDEN } from '@/constants/admin/shell'
 import { DATA_TABLE_LABELS } from '@/constants/admin/data-table'
 import { EDITOR_COPY } from '@/constants/admin/editor'
 import { ROLE_LABELS, USERS_COPY } from '@/constants/admin/users'
-import { WEBSITE_COPY, websiteSectionHref } from '@/constants/admin/website'
 import { AdminRoute, RolePreset } from '@/enums/admin'
 import { AppRoute } from '@/enums/routes'
-import { PageSection, WebsitePage } from '@/enums/website'
-import { ADMIN_STATE_FILE, hasAdmin, linkFromEmail, testEmail } from './helpers'
+import { EditTarget } from '@/enums/edit-target'
+import { WebsitePage } from '@/enums/website'
+import { ADMIN_STATE_FILE, hasAdmin, linkFromEmail, publishAll, testEmail } from './helpers'
 
 test.skip(!hasAdmin, 'Set E2E_ADMIN_EMAIL and E2E_ADMIN_PASSWORD to run the admin journey')
 test.use({ storageState: ADMIN_STATE_FILE })
@@ -53,15 +54,16 @@ test('invite → accept → edit → public site → password reset → deactiva
   await editor.getByRole('button', { name: AUTH_SCREENS[AdminRoute.AcceptInvite].submit }).click()
   await expect(editor).toHaveURL((url) => url.pathname === AdminRoute.Overview, { timeout: 60_000 })
 
-  // Edits the FAQ heading; the public homepage shows it within seconds
-  await editor.goto(websiteSectionHref(WebsitePage.Home, PageSection.Faqs))
-  const card = editor.getByRole('region', { name: WEBSITE_COPY.homeHeading })
+  // Edits the FAQ heading in the visual editor and publishes; the public homepage shows it within seconds
+  await editor.goto(editorHref(WebsitePage.Home, EditTarget.HomeFaq))
+  const card = editor.getByRole('region', { name: HOME_EDITOR.heading.title })
   const title = card.getByRole('textbox', { name: SECTION_HEADING_FIELDS.title, exact: true })
   const original = await title.inputValue()
   const changed = `${original} ${Date.now()}`
   await title.fill(changed)
-  await card.getByRole('button', { name: EDITOR_COPY.save }).click()
-  await expect(editor.getByText(CONTENT_RESULTS.saved).first()).toBeVisible()
+  await card.getByRole('button', { name: EDITOR_COPY.saveDraft }).click()
+  await expect(editor.getByText(DRAFT_RESULTS.saved).first()).toBeVisible()
+  await publishAll(editor)
   const visitor = await browser.newPage()
   await expect
     .poll(async () => {
@@ -70,8 +72,9 @@ test('invite → accept → edit → public site → password reset → deactiva
     })
     .toBeGreaterThan(0)
   await title.fill(original)
-  await card.getByRole('button', { name: EDITOR_COPY.save }).click()
-  await expect(editor.getByText(CONTENT_RESULTS.saved).first()).toBeVisible()
+  await card.getByRole('button', { name: EDITOR_COPY.saveDraft }).click()
+  await expect(editor.getByText(DRAFT_RESULTS.saved).first()).toBeVisible()
+  await publishAll(editor)
 
   // Only super admins manage users
   await editor.goto(AdminRoute.Users)

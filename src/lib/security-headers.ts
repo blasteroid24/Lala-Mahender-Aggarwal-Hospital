@@ -8,6 +8,7 @@
  */
 import {
   ADMIN_ROUTES_SOURCE,
+  PREVIEW_ROUTES_SOURCE,
   ALL_ROUTES_SOURCE,
   DISABLED_BROWSER_FEATURES,
   HSTS_MAX_AGE_SECONDS,
@@ -50,6 +51,8 @@ function contentSecurityPolicy({ mediaBaseUrl, storageEndpoint, isDev }: Securit
   return policy.join('; ')
 }
 
+const NO_INDEX = { key: 'X-Robots-Tag', value: 'noindex, nofollow' }
+
 export function securityHeaders(options: SecurityHeaderOptions) {
   const headers = [
     { key: 'Content-Security-Policy', value: contentSecurityPolicy(options) },
@@ -64,6 +67,7 @@ export function securityHeaders(options: SecurityHeaderOptions) {
   ]
   return [
     { source: ALL_ROUTES_SOURCE, headers },
-    { source: ADMIN_ROUTES_SOURCE, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    { source: ADMIN_ROUTES_SOURCE, headers: [NO_INDEX] },
+    { source: PREVIEW_ROUTES_SOURCE, headers: [NO_INDEX] },
   ]
 }

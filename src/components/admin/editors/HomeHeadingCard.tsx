@@ -1,7 +1,7 @@
 'use client'
 
 import { SettingCard } from '@/components/admin/content/SettingCard'
-import { WEBSITE_COPY } from '@/constants/admin/website'
+import { HOME_EDITOR } from '@/constants/admin/editors'
 import { SettingKey } from '@/enums/content'
 import { HomeHeadingPart } from '@/enums/editor'
 import { homeHeadingsSettingsSchema } from '@/schemas/settings'
@@ -13,8 +13,8 @@ export function HomeHeadingCard({ headings, part, canEdit }: HomeHeadingCardProp
   return (
     <SettingCard
       settingKey={SettingKey.HomeHeadings}
-      title={WEBSITE_COPY.homeHeading}
-      description={WEBSITE_COPY.homeHeadingHint}
+      title={HOME_EDITOR.heading.title}
+      description={HOME_EDITOR.heading.description}
       value={headings}
       schema={homeHeadingsSettingsSchema}
       canEdit={canEdit}

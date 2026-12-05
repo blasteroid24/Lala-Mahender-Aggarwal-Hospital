@@ -26,6 +26,8 @@ export const DISABLED_BROWSER_FEATURES = [
 /** Every route, and the admin panel (kept out of search engines on top of its robots metadata). */
 export const ALL_ROUTES_SOURCE = '/:path*'
 export const ADMIN_ROUTES_SOURCE = '/admin/:path*'
+/** The visual editor's preview of the site with drafts (stage 8) — admin-only, never indexed. */
+export const PREVIEW_ROUTES_SOURCE = '/preview/:path*'
 
 /** How long a visited admin screen is reused from the browser's router cache (next.config `staleTimes.dynamic`). */
 export const ADMIN_TAB_CACHE_SECONDS = 30

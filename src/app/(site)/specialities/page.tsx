@@ -3,7 +3,7 @@ import { SpecialitiesPage } from '@/components/pages/SpecialitiesPage'
 import { PAGE_META } from '@/constants/seo'
 import { SettingKey } from '@/enums/content'
 import { getSetting } from '@/server/content/settings'
-import { getSpecialities } from '@/server/content/specialities'
+import { liveSource, loadSpecialitiesPage } from '@/server/content/source'
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getSetting(SettingKey.SpecialitiesHero)
@@ -11,10 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [specialities, contact, hero] = await Promise.all([
-    getSpecialities(),
-    getSetting(SettingKey.Contact),
-    getSetting(SettingKey.SpecialitiesHero),
-  ])
-  return <SpecialitiesPage specialities={specialities} whatsapp={contact.whatsapp} hero={hero} />
+  return <SpecialitiesPage {...await loadSpecialitiesPage(liveSource)} />
 }

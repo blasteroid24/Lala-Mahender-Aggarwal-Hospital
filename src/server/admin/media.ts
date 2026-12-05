@@ -2,6 +2,7 @@ import 'server-only'
 import { createHash, randomUUID } from 'node:crypto'
 import { and, desc, eq, inArray, isNotNull, isNull, lt } from 'drizzle-orm'
 import sharp from 'sharp'
+import { LIST_LABELS, SETTING_LABELS } from '@/constants/admin/content'
 import { MEDIA_USAGE_LABELS } from '@/constants/admin/media'
 import { MS_PER_DAY } from '@/constants/admin/format'
 import {
@@ -14,11 +15,13 @@ import {
   MEDIA_UPLOAD_PREFIX,
 } from '@/constants/media'
 import { db } from '@/db'
-import { facilities, heroSlides, media, specialities } from '@/db/schema'
-import { websiteSectionHref } from '@/constants/admin/website'
+import { contentDrafts, facilities, heroSlides, media, specialities } from '@/db/schema'
+import { editorHref, targetForContent } from '@/constants/admin/visual-editor'
 import { AdminRoute } from '@/enums/admin'
-import { PageSection, WebsitePage } from '@/enums/website'
-import { SettingKey } from '@/enums/content'
+import { EditTarget } from '@/enums/edit-target'
+import { WebsitePage } from '@/enums/website'
+import { ContentEntity, DraftOp, SettingKey } from '@/enums/content'
+import { draftImageIds } from '@/lib/drafts'
 import { readSetting } from '@/server/content/settings'
 import { deleteObject, getObjectBytes, presignPut, publicUrl, putObject } from '@/server/storage'
 import type { MediaPreview, MediaPreviewMap } from '@/types/admin/content'
@@ -43,29 +46,43 @@ export function toPreview(row: Pick<MediaRow, 'id' | 'alt' | 'width' | 'height' 
 
 /** Every place each image is used: list rows with an image column, plus image ids inside settings. */
 export async function mediaUsage(): Promise<Map<string, MediaUsage[]>> {
-  const [slides, facilityRows, specialityRows, branding, seo, about] = await Promise.all([
+  const [slides, facilityRows, specialityRows, branding, seo, about, drafts] = await Promise.all([
     db.select({ imageId: heroSlides.imageId, label: heroSlides.label }).from(heroSlides),
     db.select({ imageId: facilities.imageId, title: facilities.title }).from(facilities),
     db.select({ imageId: specialities.imageId, name: specialities.name }).from(specialities),
     readSetting(SettingKey.Branding),
     readSetting(SettingKey.Seo),
     readSetting(SettingKey.AboutIntro),
+    db
+      .select({ entity: contentDrafts.entity, entityId: contentDrafts.entityId, payload: contentDrafts.payload })
+      .from(contentDrafts)
+      .where(eq(contentDrafts.op, DraftOp.Save)),
   ])
   const usage = new Map<string, MediaUsage[]>()
   const add = (id: string | null, label: string, href: string) => {
     if (id) usage.set(id, [...(usage.get(id) ?? []), { label, href }])
   }
-  const slidesHref = websiteSectionHref(WebsitePage.Home, PageSection.Banner)
-  const facilitiesHref = websiteSectionHref(WebsitePage.Home, PageSection.Facilities)
-  const specialitiesHref = websiteSectionHref(WebsitePage.Specialities, PageSection.List)
-  const aboutHref = websiteSectionHref(WebsitePage.About, PageSection.Intro)
+  const slidesHref = editorHref(WebsitePage.Home, EditTarget.HomeBanner)
+  const facilitiesHref = editorHref(WebsitePage.Home, EditTarget.HomeFacilities)
+  const specialitiesHref = editorHref(WebsitePage.Specialities, EditTarget.SpecialitiesList)
+  const aboutHref = editorHref(WebsitePage.About, EditTarget.AboutIntro)
   for (const slide of slides) add(slide.imageId, MEDIA_USAGE_LABELS.heroSlide(slide.label), slidesHref)
   for (const row of facilityRows) add(row.imageId, MEDIA_USAGE_LABELS.facility(row.title), facilitiesHref)
   for (const row of specialityRows) add(row.imageId, MEDIA_USAGE_LABELS.speciality(row.name), specialitiesHref)
-  add(branding.logoImageId, MEDIA_USAGE_LABELS.logo, AdminRoute.HospitalDetails)
-  add(seo.ogImageId, MEDIA_USAGE_LABELS.ogImage, AdminRoute.HospitalDetails)
+  add(branding.logoImageId, MEDIA_USAGE_LABELS.logo, editorHref(WebsitePage.Home, EditTarget.Header))
+  add(seo.ogImageId, MEDIA_USAGE_LABELS.ogImage, editorHref(WebsitePage.Home, EditTarget.PageSettings))
   add(about.primaryImageId, MEDIA_USAGE_LABELS.aboutPrimary, aboutHref)
   add(about.secondaryImageId, MEDIA_USAGE_LABELS.aboutSecondary, aboutHref)
+  // Unpublished changes count too, so an image can't be deleted from under a draft (D-050)
+  for (const draft of drafts) {
+    const label =
+      draft.entity === ContentEntity.Setting
+        ? SETTING_LABELS[draft.entityId as SettingKey]
+        : LIST_LABELS[draft.entity].one
+    const part = targetForContent(draft.entity, draft.entityId, WebsitePage.Home)
+    const href = part ? editorHref(part.page ?? WebsitePage.Home, part.key) : AdminRoute.Editor
+    for (const id of draftImageIds(draft.payload)) add(id, MEDIA_USAGE_LABELS.draft(label), href)
+  }
   return usage
 }
 

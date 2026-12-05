@@ -28,6 +28,7 @@ export const MEDIA_USAGE_LABELS = {
   ogImage: 'Social sharing image',
   aboutPrimary: 'About page — main photo',
   aboutSecondary: 'About page — small photo',
+  draft: (label: string) => `Unpublished change: ${label}`,
 } as const
 
 export const MEDIA_FILTER_LABELS: Record<MediaFilter, string> = {

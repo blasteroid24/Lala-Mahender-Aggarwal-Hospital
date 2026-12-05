@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { FieldValues } from 'react-hook-form'
 import type { z } from 'zod'
-import type { SettingKey } from '@/enums/content'
+import type { DraftOp, SettingKey } from '@/enums/content'
 import type { ListEntity, ListItem, ListValues, MediaPreview } from '@/types/admin/content'
 
 /** Any form schema: parses what the form holds into what the server action receives. */
@@ -57,6 +57,8 @@ export type SettingCardProps<K extends SettingKey> = {
 export type ListRowProps = {
   summary: ListRowSummary
   isActive: boolean
+  /** Set when the item has an unpublished change (visual editor only). */
+  draft?: DraftOp | null
   canEdit: boolean
   isPending: boolean
   onToggle: (isActive: boolean) => void

@@ -1,19 +1,26 @@
 import { CircleHelp, GalleryHorizontalEnd, Images, MessageSquareQuote, Phone, Stethoscope } from 'lucide-react'
-import { websiteSectionHref } from '@/constants/admin/website'
+import { editorHref } from '@/constants/admin/visual-editor'
 import { AdminModule, AdminRoute } from '@/enums/admin'
-import { PageSection, WebsitePage } from '@/enums/website'
+import { EditTarget } from '@/enums/edit-target'
+import { WebsitePage } from '@/enums/website'
 import type { HomeTask } from '@/types/admin/overview'
 
 export const OVERVIEW_COPY = {
   greeting: (firstName: string) => `Hello, ${firstName}`,
-  intro: 'What would you like to update today? Changes go live on the website as soon as you save.',
+  intro: 'Click any part of the website to change it — your changes go live when you publish.',
+  dockLabel: 'Shortcuts',
+  editWebsite: 'Edit website',
+  editHint: 'Click any part to change it',
+  pendingHint: (count: number) => `${count} waiting to publish`,
   viewSite: 'View website',
+  viewSiteHint: 'Opens in a new tab',
   tasksHeading: 'Quick tasks',
-  allPages: 'Or open a page under Website in the menu to see everything on it.',
+  tasksHint: (count: number) => `${count} shortcuts`,
   noTasks: 'You can look around but not change anything yet. Ask a super admin for edit access.',
-  lastChange: (summary: string, name: string, when: string) =>
-    `Last change: ${name} ${summary.charAt(0).toLowerCase()}${summary.slice(1)} · ${when}`,
-  recentChanges: (count: number) => `Recent changes (${count})`,
+  recentTitle: 'Recent changes',
+  recentHint: (when: string) => `Last: ${when}`,
+  recentEmpty: 'Nothing yet',
+  recentChanges: (count: number) => `Latest ${count} ${count === 1 ? 'change' : 'changes'}`,
   viewAll: 'See all changes',
   noActivity: 'No changes yet — edits made in the panel will show here.',
 } as const
@@ -24,35 +31,35 @@ export const HOME_TASKS: HomeTask[] = [
     label: 'Change the banner slides',
     hint: 'The big photos at the top of the homepage',
     icon: GalleryHorizontalEnd,
-    href: websiteSectionHref(WebsitePage.Home, PageSection.Banner),
+    href: editorHref(WebsitePage.Home, EditTarget.HomeBanner),
     module: AdminModule.HeroSlider,
   },
   {
     label: 'Update phone numbers & hours',
     hint: 'Phones, address, OPD and emergency hours',
     icon: Phone,
-    href: AdminRoute.HospitalDetails,
+    href: editorHref(WebsitePage.Contact, EditTarget.ContactDetails),
     module: AdminModule.Contact,
   },
   {
     label: 'Add a patient story',
     hint: 'What patients say, on the homepage',
     icon: MessageSquareQuote,
-    href: websiteSectionHref(WebsitePage.Home, PageSection.PatientStories),
+    href: editorHref(WebsitePage.Home, EditTarget.HomeStories),
     module: AdminModule.Testimonials,
   },
   {
     label: 'Edit questions & answers',
     hint: 'The FAQ near the bottom of the homepage',
     icon: CircleHelp,
-    href: websiteSectionHref(WebsitePage.Home, PageSection.Faqs),
+    href: editorHref(WebsitePage.Home, EditTarget.HomeFaq),
     module: AdminModule.Faqs,
   },
   {
     label: 'Edit a speciality',
     hint: 'Departments, their descriptions and order',
     icon: Stethoscope,
-    href: websiteSectionHref(WebsitePage.Specialities, PageSection.List),
+    href: editorHref(WebsitePage.Specialities, EditTarget.SpecialitiesList),
     module: AdminModule.Specialities,
   },
   {

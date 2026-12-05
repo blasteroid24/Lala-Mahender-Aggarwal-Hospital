@@ -36,6 +36,13 @@
       "when": 1796441370398,
       "tag": "0004_activity_restored",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796455676378,
+      "tag": "0005_stage8_content_drafts",
+      "breakpoints": true
     }
   ]
 }

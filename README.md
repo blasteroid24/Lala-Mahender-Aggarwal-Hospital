@@ -92,17 +92,18 @@ drawer on mobile.
 
 | Route                                                                   | Screen                                                   |
 | ----------------------------------------------------------------------- | -------------------------------------------------------- |
-| `/admin`                                                                | Home — quick tasks, last change, recent changes (folded) |
-| `/admin/pages/home` · `about` · `specialities` · `contact`              | A website page as a list of its parts, with Preview/Edit |
-| `/admin/pages/<page>/<section>`                                         | Edit one part beside a live preview of the real page     |
+| `/admin`                                                                | Home — Edit website, quick tasks, unpublished count      |
+| `/admin/editor?page=…&target=…`                                         | Edit website — click a part, save drafts, Publish        |
 | `/admin/media`                                                          | Photos — the image library                               |
-| `/admin/hospital-details`                                               | Name, logo, phones, address, hours, social links, Google |
 | `/admin/users`                                                          | Users — invite, change access, deactivate (super admins) |
 | `/admin/activity`                                                       | Activity log — filter by person, section and date        |
 | `/admin/profile`                                                        | Your account — password, two-step sign-in                |
 | `/admin/login`, `/accept-invite`, `/forgot-password`, `/reset-password` | Sign-in screens                                          |
 | `/admin/two-factor`, `/admin/two-factor/setup`                          | Authenticator code at sign-in; enrolment                 |
-| `/admin/ui-kit`                                                         | Every admin component, for design checks (dev only)      |
+
+Every content change is a draft until someone publishes it from the editor. Old `/admin/pages/…` and
+`/admin/hospital-details` links redirect to the matching part of the editor.
+| `/admin/ui-kit` | Every admin component, for design checks (dev only) |
 
 The overview counts what the website shows right now (straight from the content tables) and shows the site switches
 from `src/config/features.ts`.
@@ -142,8 +143,9 @@ E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… pnpm e2e   # end-to-end + accessibili
 `pnpm e2e` covers the invite → set password → edit → website journey (emails are read from Mailpit), password-reset
 and deactivation sign-out, permission denial, image upload, the security headers, that no admin code loads on the
 public site, and an axe WCAG 2.1 AA audit of the public pages and the admin in both themes. It clears the local
-rate-limit counters first and refuses to run unless `APP_ENV=development`. Each run leaves one deactivated
-`e2e-admin-…@lmah.local` user and one image in the media bin.
+rate-limit counters first and refuses to run unless `APP_ENV=development`. Afterwards (pass or fail) it removes
+everything the run created — the `e2e-…@lmah.local` users, test images and their files, and the activity, versions
+and drafts written during the run (`pnpm e2e:cleanup` does the same by hand).
 
 ## Security and recovery
 

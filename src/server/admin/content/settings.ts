@@ -30,6 +30,10 @@ export const SETTING_CONFIG: Record<SettingKey, SettingConfig> = {
   [SettingKey.SpecialitiesHero]: { module: AdminModule.Specialities, viewHref: AppRoute.Specialities },
 }
 
+/** Image ids among a list item's values (`imageId`). */
+export const listImageIds = (values: object) =>
+  'imageId' in values && (typeof values.imageId === 'string' || values.imageId === null) ? [values.imageId] : []
+
 /** Image ids inside a setting value: every `…ImageId` field. */
 export function settingImageIds(value: object): (string | null)[] {
   return Object.entries(value).flatMap(([field, id]) =>

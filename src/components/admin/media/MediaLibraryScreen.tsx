@@ -91,7 +91,7 @@ export function MediaLibraryScreen({ items, canEdit }: MediaLibraryScreenProps) 
           description={items.length ? MEDIA_COPY.noMatches.description : MEDIA_COPY.empty.description}
         />
       ) : (
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <ul className="admin-stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {shown.map((item) => (
             <MediaTile key={item.id} item={item} onOpen={setOpenId} />
           ))}

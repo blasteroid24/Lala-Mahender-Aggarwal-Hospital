@@ -7,7 +7,8 @@ export const EDITOR_COPY = {
   edit: 'Edit',
   view: 'View',
   delete: 'Delete',
-  save: 'Save changes',
+  saveDraft: 'Save draft',
+  draftPill: 'Unpublished',
   saving: 'Saving…',
   cancel: 'Cancel',
   history: 'History',
@@ -19,11 +20,11 @@ export const EDITOR_COPY = {
   rowActions: (name: string) => `Actions for “${name}”`,
   addTitle: (kind: string) => `Add ${kind}`,
   editTitle: (kind: string) => `Edit ${kind}`,
-  dialogDescription: 'Saving publishes the change to the website straight away.',
+  draftDialogDescription: 'Saved as a draft — the website changes when you publish.',
   readOnly: 'You can view this section but not change it.',
   deleteConfirm: {
     title: (name: string) => `Delete “${name}”?`,
-    description: 'It disappears from the website straight away.',
+    description: 'It disappears from the website when you publish.',
     confirm: 'Delete',
   },
   discard: {
@@ -34,7 +35,7 @@ export const EDITOR_COPY = {
   dragHint: 'To change the order on the website, drag an item by its ⠿ handle (keyboard: Space, then the arrow keys).',
   empty: (kinds: string) => ({
     title: `No ${kinds} yet`,
-    description: `Add the first one — it appears on the website when saved.`,
+    description: `Add the first one — it appears on the website when you publish.`,
   }),
   unsaved: 'Unsaved changes',
   count: (visible: number, total: number) => `${visible} of ${total} showing on the website`,

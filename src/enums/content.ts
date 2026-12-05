@@ -79,3 +79,12 @@ export enum ContentEntity {
   Milestone = 'milestone',
   QualityPoint = 'quality_point',
 }
+
+/** What an unpublished change does (stage 8, D-050). Showing / hiding an item is part of `Save`. */
+export enum DraftOp {
+  /** New values and/or visibility for an item or setting — or a new item. */
+  Save = 'save',
+  Delete = 'delete',
+  /** A new order for a whole list. */
+  Reorder = 'reorder',
+}

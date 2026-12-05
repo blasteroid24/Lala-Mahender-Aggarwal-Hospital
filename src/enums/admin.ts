@@ -1,13 +1,10 @@
-/** Admin panel routes. Website-page section editors live under `/admin/pages/<page>/<section>` (see
- *  `websiteSectionHref` in constants/admin/website.ts). */
+/** Admin panel routes. Website content is edited in the visual editor (`editorHref` in
+ *  constants/admin/visual-editor.ts); old page / section URLs redirect there. */
 export enum AdminRoute {
   Overview = '/admin',
-  HomePage = '/admin/pages/home',
-  AboutPage = '/admin/pages/about',
-  SpecialitiesPage = '/admin/pages/specialities',
-  ContactPage = '/admin/pages/contact',
+  /** The visual "click to edit" website editor (stage 8). */
+  Editor = '/admin/editor',
   Media = '/admin/media',
-  HospitalDetails = '/admin/hospital-details',
   Users = '/admin/users',
   ActivityLog = '/admin/activity',
   Profile = '/admin/profile',
@@ -40,12 +37,6 @@ export enum AdminModule {
 export enum AdminNavGroup {
   Main = 'main',
   Developer = 'developer',
-}
-
-/** Sidebar items that open to show their children. */
-export enum AdminNavParent {
-  Website = 'website',
-  People = 'people',
 }
 
 export enum RolePreset {

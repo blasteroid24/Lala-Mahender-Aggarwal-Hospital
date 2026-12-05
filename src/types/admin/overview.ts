@@ -8,6 +8,8 @@ export type HomeTask = { label: string; hint: string; icon: IconComponent; href:
 export type HomeScreenProps = {
   firstName: string
   tasks: HomeTask[]
+  /** Unpublished changes waiting in the editor; null when the user can't edit any website content. */
+  pendingChanges: number | null
   /** null when the user can't see the activity log — the section is then hidden. */
   recentChanges: ActivityEntry[] | null
 }

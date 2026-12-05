@@ -2,7 +2,6 @@ import type { ContentEntity, SettingKey } from '@/enums/content'
 import type { AboutIntroPart, HomeHeadingPart } from '@/enums/editor'
 import type { ListEntity, ListItem, MediaPreviewMap } from '@/types/admin/content'
 import type { MediaLibraryItem } from '@/types/admin/media'
-import type { ModuleAccess } from '@/types/admin/permissions'
 import type { SettingValue } from '@/types/settings'
 
 type EditorBase = { canEdit: boolean }
@@ -31,15 +30,12 @@ export type AboutIntroCardProps = EditorBase & {
   previews: MediaPreviewMap
 }
 
-export type HospitalDetailsScreenProps = {
-  branding: SettingValue<SettingKey.Branding>
-  seo: SettingValue<SettingKey.Seo>
-  contact: SettingValue<SettingKey.Contact>
-  hours: SettingValue<SettingKey.Hours>
-  socials: SettingValue<SettingKey.Socials>
-  previews: MediaPreviewMap
-  brandingAccess: ModuleAccess
-  contactAccess: ModuleAccess
+/** One hospital-details setting card. */
+export type SettingEditorCardProps<K extends SettingKey> = {
+  value: SettingValue<K>
+  previews?: MediaPreviewMap
+  canEdit: boolean
+  isMain?: boolean
 }
 
 export type MediaLibraryScreenProps = EditorBase & { items: MediaLibraryItem[] }

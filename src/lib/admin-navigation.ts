@@ -1,4 +1,4 @@
-import { ADMIN_NAV, isNavParent } from '@/constants/admin/navigation'
+import { ADMIN_NAV } from '@/constants/admin/navigation'
 import { AccessLevel, AdminNavGroup, type AdminRoute } from '@/enums/admin'
 import { hasAccess, isSuperAdmin } from '@/lib/permissions'
 import type { AdminNavLink } from '@/types/admin/navigation'
@@ -14,7 +14,6 @@ export function canOpenNavLink(subject: PermissionSubject, link: Pick<AdminNavLi
 export function visibleAdminRoutes(subject: PermissionSubject, showDeveloperTools: boolean): AdminRoute[] {
   return ADMIN_NAV.flatMap((section) =>
     section.entries
-      .flatMap((entry) => (isNavParent(entry) ? entry.children : [entry]))
       .filter((link) =>
         section.group === AdminNavGroup.Developer ? showDeveloperTools : canOpenNavLink(subject, link),
       )

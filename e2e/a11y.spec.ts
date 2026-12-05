@@ -1,10 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { ADMIN_THEME_STORAGE_KEY } from '@/constants/admin/shell'
-import { websiteSectionHref } from '@/constants/admin/website'
+import { editorHref } from '@/constants/admin/editor-routes'
 import { AdminRoute, ThemeMode } from '@/enums/admin'
 import { AppRoute } from '@/enums/routes'
-import { PageSection, WebsitePage } from '@/enums/website'
+import { EditTarget } from '@/enums/edit-target'
+import { WebsitePage } from '@/enums/website'
 import { ADMIN_STATE_FILE, hasAdmin } from './helpers'
 
 /** WCAG 2.1 A + AA, the bar the site and panel are held to. */
@@ -43,10 +44,11 @@ for (const path of PUBLIC_PAGES) {
 
 const ADMIN_PAGES = [
   AdminRoute.Overview,
-  AdminRoute.HomePage,
-  websiteSectionHref(WebsitePage.Home, PageSection.Faqs),
-  websiteSectionHref(WebsitePage.Home, PageSection.Banner),
-  AdminRoute.HospitalDetails,
+  AdminRoute.Editor,
+  editorHref(WebsitePage.Home, EditTarget.HomeFaq),
+  editorHref(WebsitePage.Home, EditTarget.HomeBanner),
+  editorHref(WebsitePage.Home, EditTarget.Footer),
+  editorHref(WebsitePage.About, EditTarget.AboutIntro),
   AdminRoute.Media,
   AdminRoute.Users,
   AdminRoute.ActivityLog,

@@ -80,7 +80,7 @@ export function ImagePickerDialog({ open, onOpenChange, module, onPick }: ImageP
                 className="pl-9"
               />
             </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-busy={items === null}>
+            <ul className="admin-stagger grid grid-cols-2 gap-3 sm:grid-cols-4" aria-busy={items === null}>
               {items === null
                 ? Array.from({ length: SKELETON_COUNT }, (_, index) => (
                     <li key={index}>

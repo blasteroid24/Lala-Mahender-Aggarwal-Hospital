@@ -11,7 +11,8 @@ import { StatusTone } from '@/enums/admin'
 import { useAdminAction } from '@/hooks/use-admin-action'
 import { formatDateTime } from '@/lib/admin-format'
 import { diffSnapshots } from '@/lib/content-diff'
-import { getVersions, restoreVersion } from '@/server/actions/content'
+import { getVersions } from '@/server/actions/content'
+import { useContentActions } from './ContentActions'
 import type { VersionEntry } from '@/types/admin/content'
 import type { FieldChange, HistoryButtonProps } from '@/types/admin/history'
 
@@ -42,6 +43,7 @@ export function HistoryButton({ entity, entityId, name, isWide = false, canResto
   const [toRestore, setToRestore] = useState<string | null>(null)
   const [isLoading, startLoading] = useTransition()
   const { run, isPending } = useAdminAction()
+  const { restoreVersion } = useContentActions()
 
   function onOpenChange(open: boolean) {
     setIsOpen(open)

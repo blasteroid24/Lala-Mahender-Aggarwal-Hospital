@@ -42,13 +42,6 @@ export const SETTING_LABELS: Record<SettingKey, string> = {
 
 /** Messages returned by the content actions. */
 export const CONTENT_RESULTS = {
-  saved: 'Saved — the website is updated.',
-  added: (kind: string) => `Added the ${kind} — it’s live on the website.`,
-  deleted: (kind: string) => `Deleted the ${kind}.`,
-  shown: (kind: string) => `The ${kind} is visible on the website.`,
-  hidden: (kind: string) => `The ${kind} is hidden from the website.`,
-  reordered: 'New order saved.',
-  restored: 'Earlier version restored — the website is updated.',
   notFound: 'That item no longer exists. Reload the page.',
   listChanged: 'The list changed while you were reordering. Reload the page and try again.',
   slugTaken: 'Another speciality already uses this web address.',

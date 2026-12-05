@@ -6,4 +6,8 @@ export enum RateLimitScope {
   ClaimSuperAdmin = 'claim-super-admin',
   /** Presigned upload URLs and finalising uploads — per signed-in user. */
   Upload = 'upload',
+  /** Saving or discarding website drafts — per signed-in user. */
+  ContentDraft = 'content-draft',
+  /** Publishing drafts — per signed-in user. */
+  Publish = 'publish',
 }

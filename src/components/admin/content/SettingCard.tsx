@@ -14,8 +14,8 @@ import { useAdminAction } from '@/hooks/use-admin-action'
 import { useContentForm } from '@/hooks/use-content-form'
 import { useUnsavedChangesWarning } from '@/hooks/use-unsaved-changes'
 import { cn } from '@/lib/utils'
-import { saveSetting } from '@/server/actions/content'
 import type { SettingCardProps } from '@/types/admin/editor'
+import { useContentActions } from './ContentActions'
 import { HistoryButton } from './HistoryButton'
 
 /** A card that edits one setting: its fields, Save (live straight away), Undo edits and History. */
@@ -32,6 +32,7 @@ export function SettingCard<K extends SettingKey>({
   const form = useContentForm(schema, value)
   const { isDirty } = form.formState
   const { run, isPending } = useAdminAction()
+  const { saveSetting } = useContentActions()
   const formId = `setting-${settingKey}-form`
   useUnsavedChangesWarning(isDirty)
 
@@ -91,7 +92,7 @@ export function SettingCard<K extends SettingKey>({
             aria-busy={isPending}
           >
             {isPending && <Loader2 className="animate-spin" aria-hidden />}
-            {isPending ? EDITOR_COPY.saving : EDITOR_COPY.save}
+            {isPending ? EDITOR_COPY.saving : EDITOR_COPY.saveDraft}
           </Button>
         </footer>
       )}

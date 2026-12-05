@@ -85,6 +85,10 @@ export const SECTION_HEADING_FIELDS = {
 } as const
 
 export const HOME_EDITOR = {
+  heading: {
+    title: 'Section heading',
+    description: 'The small heading, title and intro above this part of the homepage.',
+  },
   quickLinks: {
     title: 'Help card links',
     description: 'The contact shortcuts in the “How can we help” card under the slider.',

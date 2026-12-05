@@ -26,8 +26,8 @@ export const doctors: Doctor[] = [
     available: 'Tue, Thu, Sat',
   },
   {
-    id: 'grace-thomas',
-    name: 'Dr. Grace Thomas',
+    id: 'meera-nair',
+    name: 'Dr. Meera Nair',
     role: 'Consultant, Paediatrics',
     speciality: 'paediatrics',
     experience: 12,

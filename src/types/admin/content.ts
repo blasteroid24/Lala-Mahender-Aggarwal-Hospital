@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { ContentEntity, SettingKey } from '@/enums/content'
+import type { ContentEntity, DraftOp, SettingKey } from '@/enums/content'
 import type {
   facilityInputSchema,
   faqInputSchema,
@@ -31,7 +31,13 @@ export type ListValues = {
 }
 
 /** One row of a list as the admin edits it. */
-export type ListItem<E extends ListEntity> = { id: string; isActive: boolean; values: ListValues[E] }
+export type ListItem<E extends ListEntity> = {
+  id: string
+  isActive: boolean
+  values: ListValues[E]
+  /** Unpublished change on this item, when loaded with drafts (visual editor). */
+  draft?: DraftOp | null
+}
 
 /** What `content_versions.snapshot` holds for a list item. */
 export type ListSnapshot<E extends ListEntity> = { isActive: boolean; values: ListValues[E] }
@@ -62,10 +68,8 @@ export type VersionEntry = {
   snapshot: unknown
 }
 
-/** Arguments of the generic list actions. */
-export type SaveListItemInput = { entity: ListEntity; id: string | null; values: unknown }
+/** Arguments of the list draft actions. */
 export type ListItemRef = { entity: ListEntity; id: string }
 export type ToggleListItemInput = ListItemRef & { isActive: boolean }
 export type ReorderListInput = { entity: ListEntity; ids: string[] }
-export type SaveSettingInput = { key: SettingKey; value: unknown }
 export type VersionsQuery = { entity: ContentEntity; entityId: string }

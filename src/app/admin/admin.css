@@ -366,3 +366,95 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Motion (D-050): springy, short, and off for people who ask for reduced motion (the block above). */
+@keyframes admin-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+}
+@keyframes admin-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+@keyframes admin-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+
+/* Every admin screen settles in when opened (app/admin/(panel)/template.tsx). `backwards`: no transform is left
+   behind, so fixed / sticky children keep working. */
+.admin-page-enter {
+  animation: admin-page-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Home: the greeting rises, the dock springs up from the bottom edge */
+.home-rise {
+  animation: admin-pop-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards;
+}
+.home-dock {
+  animation: admin-dock-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.15s backwards;
+}
+.home-dock > ul > li:nth-child(2) > * {
+  animation: admin-pop-in 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) 0.3s backwards;
+}
+.home-dock > ul > li:nth-child(3) > * {
+  animation: admin-pop-in 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) 0.38s backwards;
+}
+.home-dock > ul > li:nth-child(4) > * {
+  animation: admin-pop-in 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) 0.46s backwards;
+}
+
+/* Dock menus spring up out of their tile and fold back into it */
+.dock-menu {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.38s cubic-bezier(0.34, 1.45, 0.64, 1),
+    filter 0.3s ease-out;
+}
+.dock-menu[data-starting-style] {
+  opacity: 0;
+  transform: translateY(16px) scale(0.85);
+  filter: blur(4px);
+}
+.dock-menu[data-ending-style] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  transition-duration: 0.16s;
+  transition-timing-function: ease-in;
+}
+.dock-menu-item {
+  animation: admin-pop-in 0.42s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation-delay: calc(70ms + var(--i, 0) * 45ms);
+}
+
+/* A list of choices or rows that appears: each one pops in a beat after the last */
+.admin-stagger > * {
+  animation: admin-pop-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+.admin-stagger > :nth-child(2) {
+  --i: 1;
+}
+.admin-stagger > :nth-child(3) {
+  --i: 2;
+}
+.admin-stagger > :nth-child(4) {
+  --i: 3;
+}
+.admin-stagger > :nth-child(5) {
+  --i: 4;
+}
+.admin-stagger > :nth-child(6) {
+  --i: 5;
+}
+.admin-stagger > :nth-child(n + 7) {
+  --i: 6;
+}

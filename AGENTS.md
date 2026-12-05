@@ -80,12 +80,19 @@ src/
 - The glass look (D-020) is **admin only**. Use the admin tokens (`bg-card`, `text-muted-foreground`, `glass`,
   `bg-glass-1/2/3`, `shadow-glass`, `text-success/warning/destructive` …), not the raw `navy-*`/`coral-*` palette,
   which doesn't switch with the theme. Every text/surface pair must stay ≥ 4.5:1 in both themes.
-- Build screens from `SectionCard`, `StatTile`, `StatusPill`, `DataTable`, `FormField`, `ConfirmDialog`,
+- Build screens from `SectionCard`, `StatusPill`, `DataTable`, `FormField`, `ConfirmDialog`,
   `EmptyState` … — check new pieces on `/admin/ui-kit` in light and dark (that page 404s unless `APP_ENV=development`).
-- The admin is organised by the website's pages (D-048): sidebar Home · Website ▸ (pages, Photos, Hospital details) ·
-  People ▸. New editable content goes into a section of `WEBSITE_PAGES` (`src/constants/admin/website.ts`) with a
-  plain-language title/description and an anchor on the public page, and its cards into `SectionEditors` — not into a
-  new sidebar item. Write copy for a non-technical owner ("showing on the website", not "active"/"live").
+- Website content is edited only in the visual editor (D-050): sidebar Home · Edit website · Photos · People ▸. New
+  editable content becomes a part of a page (an `EditTarget`, see the visual-editor bullet below) — not a new screen
+  or sidebar item. Every change is a draft until Publish; there are no live-save actions. Old `/admin/pages/…` and
+  `/admin/hospital-details` URLs redirect via `LEGACY_ADMIN_REDIRECTS` (`src/constants/admin/editor-routes.ts`,
+  relative imports only — next.config loads it). Write copy for a non-technical owner ("showing on the website",
+  not "active"/"live").
+- Admin motion: screens settle in via `app/admin/(panel)/template.tsx`; lists that appear use `admin-stagger`; the
+  sidebar's hover / current-page pills glide (`NavHighlight`, motion `layoutId`); tabs have a sliding indicator; Home
+  is a greeting + a dock whose tiles spring menus up (`DockMenu`). Keep it springy and short, use the `m` components
+  (LazyMotion strict) or CSS in `admin.css`, and never leave a transform on a wrapper (`backwards` fill), or fixed /
+  sticky children break. Reduced-motion turns it all off.
 - Add a screen (rare): add its `AdminRoute` and an `ADMIN_NAV` link (title + description shown in the top bar, the
   modules that open it); put the page in `app/admin/(panel)/<path>/page.tsx` with `title: adminPageTitle(route)`.
 - **Every admin page and server action checks access itself** with the helpers in `src/server/auth/session.ts`:
@@ -112,6 +119,17 @@ src/
   cache tags, schema, row ↔ form mapping); settings use `SettingCard` + `SETTING_CONFIG`. Writes go through the
   actions in `src/server/actions/content.ts`, which check permission, record a version and revalidate — don't write
   content tables from anywhere else. Image fields use `ImageField` (picker + upload), never a URL input.
+- Drafts + Publish (D-050): `src/server/actions/drafts.ts` saves changes to `content_drafts` (shared by all admins,
+  one row per item / setting / list order); `publishDrafts` re-validates and writes them through the same
+  `apply*` functions as a direct save (`src/server/admin/content/apply.ts`) in one transaction. Any new kind of
+  content write goes in `apply.ts` so both paths stay identical. Overlay / conflict / publish-order logic is pure
+  (`src/lib/drafts.ts`, unit-tested); `loadListWithDrafts` / `loadSettingWithDraft` give the preview's data.
+- Visual editor (D-050): public pages are composed from a `ContentSource` (`src/server/content/source.ts`):
+  the website passes `liveSource` (cached getters), the signed-in preview route `src/app/(preview)` passes
+  `draftSource` (drafts applied, uncached) — never branch public routes on drafts. New page parts get an
+  `EditRegion` (only renders when `marks` is passed), an `EditTarget` + entry in `EDIT_TARGETS`
+  (`src/constants/admin/visual-editor.ts`) and a case in `TargetEditors`. Content editors must call actions via
+  `useContentActions()` (the draft actions).
 - Base UI primitives take `render={<Link … />}` instead of `asChild`.
 - shadcn's CLI writes `import { cn } from "cn"` with this config — change it to `@/lib/utils` and don't install `cn`.
 - Prettier sorts admin classes against `admin.css` (override in `.prettierrc.json`).
@@ -142,7 +160,8 @@ src/
   are logged as one JSON line by `src/instrumentation.ts` (tag `server-error`, the digest matches the "Reference" on
   the error page).
 - **Tests**: `pnpm test` (Vitest, pure logic and schemas) and `pnpm e2e` (Playwright + axe against `pnpm dev` and the
-  local Docker services; set `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`). New screens and public pages go into the
+  local Docker services; set `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`). `pnpm e2e` removes its own data afterwards:
+  new test users must use `testEmail()`, test images an `e2e-` name. New screens and public pages go into the
   axe lists in `e2e/a11y.spec.ts` (both admin themes). Selectors use the copy constants, not literal text.
 
 ## Rule 1 — No magic strings or magic numbers

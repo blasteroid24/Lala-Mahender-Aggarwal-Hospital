@@ -15,6 +15,7 @@ import type { ListRowProps } from '@/types/admin/editor'
 export const ListRow = memo(function ListRow({
   summary,
   isActive,
+  draft,
   canEdit,
   isPending,
   onToggle,
@@ -35,13 +36,18 @@ export const ListRow = memo(function ListRow({
         onClick={onEdit}
         className={cn(
           'min-w-0 flex-1 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-          !isActive && 'opacity-60',
         )}
       >
-        <span className="block truncate text-sm font-medium">{title}</span>
+        <span className={cn('block truncate text-sm font-medium', !isActive && 'opacity-60')}>{title}</span>
         {subtitle && <span className="block truncate text-xs text-muted-foreground">{subtitle}</span>}
+        {/* Under the name, so a narrow panel never squeezes the name out */}
+        {(draft || !isActive) && (
+          <span className="mt-1 flex flex-wrap gap-1">
+            {draft && <StatusPill tone={StatusTone.Warning}>{EDITOR_COPY.draftPill}</StatusPill>}
+            {!isActive && <StatusPill tone={StatusTone.Neutral}>{EDITOR_COPY.hiddenPill}</StatusPill>}
+          </span>
+        )}
       </button>
-      {!isActive && <StatusPill tone={StatusTone.Neutral}>{EDITOR_COPY.hiddenPill}</StatusPill>}
       <div className="flex shrink-0 items-center gap-1">
         {canEdit && (
           <Switch

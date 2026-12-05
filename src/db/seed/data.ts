@@ -65,7 +65,7 @@ export const seedSettings = {
     phone: '+91 93552 65757',
     emergencyPhone: '+91 97182 65757',
     whatsapp: '919355265757',
-    email: 'care@lmahospital.in',
+    email: 'care@lmahospital.com',
     address: 'Gla Badi, Nagla Baheri, Uttar Pradesh 250101',
     mapsUrl: 'https://maps.google.com/?q=Nagla+Baheri+Uttar+Pradesh+250101',
   },
@@ -346,7 +346,7 @@ export const seedTestimonials = [
     quote: 'From the first scan to delivery, the maternity team was calm, kind and always available. Truly grateful.',
   },
   {
-    name: 'Arthur Vance',
+    name: 'Suresh Yadav',
     role: 'Knee replacement',
     quote: 'My knee surgery went smoother than I imagined. Two months later I am walking every morning again.',
   },
@@ -356,12 +356,12 @@ export const seedTestimonials = [
     quote: 'The ICU doctors updated us twice a day. That honesty and care meant everything to our family.',
   },
   {
-    name: 'David Chen',
+    name: 'Deepak Malhotra',
     role: 'Neurology',
     quote: 'The precision of the neurosurgical team is remarkable. I owe my recovery to them.',
   },
   {
-    name: 'Lisa Ray',
+    name: 'Kavita Joshi',
     role: 'Oncology',
     quote: 'Compassionate care that goes beyond medicine. They supported me at every single step.',
   },
@@ -371,7 +371,7 @@ export const seedTestimonials = [
     quote: 'Incredible response time at 2 AM. The emergency team was ready the moment we arrived.',
   },
   {
-    name: 'Sophia Gupta',
+    name: 'Sneha Tyagi',
     role: 'Paediatrics',
     quote: 'The children’s ward is so welcoming. My kids actually look forward to their check-ups now.',
   },

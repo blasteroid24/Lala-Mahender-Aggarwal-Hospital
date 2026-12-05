@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { ListPlus, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog'
+import { useContentActions } from '@/components/admin/content/ContentActions'
 import { EmptyState } from '@/components/admin/EmptyState'
 import { SortableList } from '@/components/admin/SortableList'
 import { StatusPill } from '@/components/admin/StatusPill'
@@ -11,7 +12,6 @@ import { LIST_LABELS } from '@/constants/admin/content'
 import { EDITOR_COPY } from '@/constants/admin/editor'
 import { StatusTone } from '@/enums/admin'
 import { useAdminAction } from '@/hooks/use-admin-action'
-import { deleteListItem, reorderList, setListItemActive } from '@/server/actions/content'
 import type { ListEntity, ListItem } from '@/types/admin/content'
 import type { ListEditorProps } from '@/types/admin/editor'
 import { HistoryButton } from './HistoryButton'
@@ -43,6 +43,7 @@ export function ListEditor<E extends ListEntity>({
   // The order shown while a reorder is being saved; cleared when the server's list arrives
   const [pendingOrder, setPendingOrder] = useState<string[] | null>(null)
   const { run, isPending } = useAdminAction()
+  const { deleteListItem, reorderList, setListItemActive } = useContentActions()
   const labels = LIST_LABELS[entity]
 
   const visibleCount = items.filter((item) => item.isActive).length
@@ -58,13 +59,14 @@ export function ListEditor<E extends ListEntity>({
         ...item,
         label: summary.title,
         summary,
+        draft: item.draft ?? null,
         onToggle: (isActive: boolean) => run(setListItemActive, { entity, id: item.id, isActive }),
         onEdit: () => setEditing(item.id),
         onDelete: () => setToDelete(item),
         history: <HistoryButton entity={entity} entityId={item.id} name={summary.title} canRestore={canEdit} />,
       }
     })
-  }, [pendingOrder, items, summarize, run, entity, canEdit])
+  }, [pendingOrder, items, summarize, run, entity, canEdit, setListItemActive])
 
   const reorder = useCallback(
     (next: typeof rows) => {
@@ -77,7 +79,7 @@ export function ListEditor<E extends ListEntity>({
         () => setPendingOrder(null),
       )
     },
-    [run, entity],
+    [run, entity, reorderList],
   )
 
   const renderRow = useCallback(
@@ -85,6 +87,7 @@ export function ListEditor<E extends ListEntity>({
       <ListRow
         summary={row.summary}
         isActive={row.isActive}
+        draft={row.draft}
         canEdit={canEdit}
         isPending={isPending}
         onToggle={row.onToggle}

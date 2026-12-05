@@ -4,7 +4,7 @@ import { useCallback, useTransition } from 'react'
 import { toast } from 'sonner'
 import { ACTION_MESSAGES } from '@/constants/admin/auth'
 import { EDITOR_COPY } from '@/constants/admin/editor'
-import { CONTENT_SAVED_EVENT } from '@/constants/admin/website'
+import { CONTENT_SAVED_EVENT } from '@/constants/admin/visual-editor'
 import { ActionStatus } from '@/enums/admin'
 import type { ActionResult } from '@/types/admin/actions'
 

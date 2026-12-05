@@ -3,6 +3,7 @@ import type { NextConfig } from 'next'
 import { env } from './src/env'
 import { securityHeaders } from './src/lib/security-headers'
 import { ADMIN_TAB_CACHE_SECONDS } from './src/constants/security'
+import { LEGACY_ADMIN_REDIRECTS } from './src/constants/admin/editor-routes'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -13,6 +14,11 @@ const nextConfig: NextConfig = {
       storageEndpoint: env.S3_ENDPOINT,
       isDev: process.env.NODE_ENV === 'development',
     })
+  },
+  // The page / section screens were replaced by the visual editor (stage 8): old links open the same part there.
+  // Temporary, so browsers don't cache them for good
+  async redirects() {
+    return LEGACY_ADMIN_REDIRECTS.map((redirect) => ({ ...redirect, permanent: false }))
   },
   // `'use cache'` + cacheTag: public pages are prerendered and refreshed per content tag (D-001)
   cacheComponents: true,

@@ -8,15 +8,6 @@ export type StatusPillProps = { tone: StatusTone; children: ReactNode }
 
 export type PageHeaderProps = { title: string; description: string }
 
-export type StatTileProps = {
-  label: string
-  value: number
-  hint: string
-  icon: IconComponent
-  /** Makes the tile a link when the target screen exists. */
-  href?: string
-}
-
 export type EmptyStateProps = { icon: IconComponent; title: string; description: string; action?: ReactNode }
 
 export type ConfirmDialogProps = {
@@ -53,6 +44,3 @@ export type SortableRowProps = { item: SortableItem; isDisabled: boolean; childr
 export type SectionCardProps = { title: string; description?: string; action?: ReactNode; children: ReactNode }
 
 export type FormMessageProps = { tone: StatusTone; children: ReactNode }
-
-/** `percent` is 0–100; the unfilled part shows as a striped track. */
-export type ProgressMeterProps = { label: string; valueLabel: string; percent: number; tone?: 'primary' | 'light' }

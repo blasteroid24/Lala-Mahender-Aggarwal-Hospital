@@ -8,10 +8,8 @@ import { settings } from '@/db/schema'
 import { CacheTag } from '@/enums/cache'
 import { SettingKey } from '@/enums/content'
 import { settingSchemas } from '@/schemas/settings'
-import { getImages, pickImage } from '@/server/content/media'
 import { publicUrl } from '@/server/storage'
-import type { AboutIntro } from '@/types/content'
-import type { SettingValue, SiteSettings } from '@/types/settings'
+import type { SettingValue } from '@/types/settings'
 
 /** One settings value straight from the database, validated. For scripts, which run outside Next's cache. */
 export async function readSetting<K extends SettingKey>(key: K): Promise<SettingValue<K>> {
@@ -28,30 +26,8 @@ export async function getSetting<K extends SettingKey>(key: K): Promise<SettingV
   return readSetting(key)
 }
 
-/** Branding, contact, hours and socials — what the header, footer and contact blocks need. */
-export async function getSiteSettings(): Promise<SiteSettings> {
-  const [branding, contact, hours, socials] = await Promise.all([
-    getSetting(SettingKey.Branding),
-    getSetting(SettingKey.Contact),
-    getSetting(SettingKey.Hours),
-    getSetting(SettingKey.Socials),
-  ])
-  const logo = pickImage(await getImages([branding.logoImageId]), branding.logoImageId)
-  return { branding, contact, hours, socials, logoSrc: logo?.src ?? null }
-}
-
 /** Browser-tab and home-screen icons: the ones made from the uploaded logo, or the built-in ones. */
 export async function getSiteIcons(): Promise<Metadata['icons']> {
   const { icons } = await getSetting(SettingKey.Branding)
   return icons ? { icon: publicUrl(icons.favicon), apple: publicUrl(icons.apple) } : ICONS
-}
-
-export async function getAboutIntro(): Promise<AboutIntro> {
-  const { primaryImageId, secondaryImageId, ...copy } = await getSetting(SettingKey.AboutIntro)
-  const images = await getImages([primaryImageId, secondaryImageId])
-  return {
-    ...copy,
-    primaryImage: pickImage(images, primaryImageId),
-    secondaryImage: pickImage(images, secondaryImageId),
-  }
 }

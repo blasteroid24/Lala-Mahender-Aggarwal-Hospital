@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import { AboutPage } from '@/components/pages/AboutPage'
 import { PAGE_META } from '@/constants/seo'
 import { SettingKey } from '@/enums/content'
-import { getAboutValues, getMilestones } from '@/server/content/about'
-import { getStats } from '@/server/content/home'
-import { getAboutIntro, getSetting } from '@/server/content/settings'
+import { getSetting } from '@/server/content/settings'
+import { liveSource, loadAboutPage } from '@/server/content/source'
 
 export async function generateMetadata(): Promise<Metadata> {
   const intro = await getSetting(SettingKey.AboutIntro)
@@ -12,11 +11,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [intro, stats, values, milestones] = await Promise.all([
-    getAboutIntro(),
-    getStats(),
-    getAboutValues(),
-    getMilestones(),
-  ])
-  return <AboutPage intro={intro} stats={stats} values={values} milestones={milestones} />
+  return <AboutPage {...await loadAboutPage(liveSource)} />
 }

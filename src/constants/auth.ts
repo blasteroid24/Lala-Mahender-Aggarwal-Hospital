@@ -44,6 +44,8 @@ export const ACTION_RATE_LIMITS: Record<RateLimitScope, { window: number; max: n
   [RateLimitScope.AcceptInvite]: { window: 10 * SECONDS_PER_MINUTE, max: 10 },
   [RateLimitScope.ClaimSuperAdmin]: { window: SECONDS_PER_HOUR, max: 5 },
   [RateLimitScope.Upload]: { window: 10 * SECONDS_PER_MINUTE, max: 120 },
+  [RateLimitScope.ContentDraft]: { window: 10 * SECONDS_PER_MINUTE, max: 300 },
+  [RateLimitScope.Publish]: { window: 10 * SECONDS_PER_MINUTE, max: 30 },
 }
 
 /** Rate-limit rows written by the app (not Better Auth) start with this, so the two never share a key. */

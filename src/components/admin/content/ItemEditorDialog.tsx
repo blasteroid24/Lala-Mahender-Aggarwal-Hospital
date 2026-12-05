@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog'
+import { useContentActions } from './ContentActions'
 import { FormIdsProvider } from '@/components/admin/fields/FormIds'
 import { LIST_LABELS } from '@/constants/admin/content'
 import { EDITOR_COPY } from '@/constants/admin/editor'
@@ -20,7 +21,6 @@ import { useAdminAction } from '@/hooks/use-admin-action'
 import { useContentForm } from '@/hooks/use-content-form'
 import { useUnsavedChangesWarning } from '@/hooks/use-unsaved-changes'
 import { cn } from '@/lib/utils'
-import { saveListItem } from '@/server/actions/content'
 import type { ItemEditorDialogProps } from '@/types/admin/editor'
 import { HistoryButton } from './HistoryButton'
 
@@ -41,6 +41,7 @@ export function ItemEditorDialog({
   const { isDirty } = form.formState
   const [isDiscardOpen, setIsDiscardOpen] = useState(false)
   const { run, isPending } = useAdminAction()
+  const { saveListItem } = useContentActions()
   const formId = `${entity}-${item?.id ?? 'new'}-form`
   const kind = LIST_LABELS[entity].one
   useUnsavedChangesWarning(open && isDirty)
@@ -62,7 +63,7 @@ export function ItemEditorDialog({
       <DialogContent className={cn('max-h-[90svh] overflow-y-auto', isWide ? 'sm:max-w-2xl' : 'sm:max-w-lg')}>
         <DialogHeader>
           <DialogTitle>{item ? EDITOR_COPY.editTitle(kind) : EDITOR_COPY.addTitle(kind)}</DialogTitle>
-          <DialogDescription>{canEdit ? EDITOR_COPY.dialogDescription : EDITOR_COPY.readOnly}</DialogDescription>
+          <DialogDescription>{canEdit ? EDITOR_COPY.draftDialogDescription : EDITOR_COPY.readOnly}</DialogDescription>
         </DialogHeader>
         <FormProvider {...form}>
           <FormIdsProvider prefix={formId}>
@@ -93,7 +94,7 @@ export function ItemEditorDialog({
             {canEdit && (
               <Button type="submit" form={formId} disabled={isPending} aria-busy={isPending}>
                 {isPending && <Loader2 className="animate-spin" aria-hidden />}
-                {isPending ? EDITOR_COPY.saving : EDITOR_COPY.save}
+                {isPending ? EDITOR_COPY.saving : EDITOR_COPY.saveDraft}
               </Button>
             )}
           </div>

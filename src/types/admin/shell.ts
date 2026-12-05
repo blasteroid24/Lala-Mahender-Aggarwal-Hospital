@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import type { AdminRoute } from '@/enums/admin'
-import type { AdminNavParentItem } from '@/types/admin/navigation'
 
 /** The signed-in admin as the shell shows it. */
 export type AdminSessionUser = { name: string; email: string; roleLabel: string }
@@ -15,5 +14,3 @@ export type AdminTopBarProps = { user: AdminSessionUser; brandName: string }
 export type UserMenuProps = { user: AdminSessionUser }
 
 export type AdminLayoutProps = { children: ReactNode }
-
-export type NavParentProps = { item: AdminNavParentItem; pathname: string; onNavigate: () => void }

@@ -2,22 +2,18 @@ import { MessageSquareQuote, Plus } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EmptyState } from '@/components/admin/EmptyState'
 import { SectionCard } from '@/components/admin/SectionCard'
-import { StatTile } from '@/components/admin/StatTile'
 import { StatusPill } from '@/components/admin/StatusPill'
-import { UI_KIT_COPY, UI_KIT_METER, UI_KIT_PILLS, UI_KIT_STATS } from '@/constants/admin/ui-kit'
-import { ProgressMeter } from '@/components/admin/ProgressMeter'
+import { UI_KIT_COPY, UI_KIT_PILLS } from '@/constants/admin/ui-kit'
 import { ROLE_LABELS } from '@/constants/admin/users'
 import { RolePreset } from '@/enums/admin'
-import { UiKitControls } from './UiKitControls'
-import { UiKitOverlays } from './UiKitOverlays'
-import { UiKitSortable } from './UiKitSortable'
 
-/** Every admin building block on one page, for checking both themes at every width. */
+/**
+ * The shared building blocks that don't appear together anywhere else, for checking both themes at every width.
+ * Forms, dialogs, sheets, tabs, lists and toasts are checked in Edit website, where they're all in use.
+ */
 export function UiKitScreen() {
-  const [firstTab] = UI_KIT_COPY.tabItems
   return (
     <div className="grid gap-6 xl:grid-cols-2">
       <SectionCard title={UI_KIT_COPY.buttons}>
@@ -42,26 +38,6 @@ export function UiKitScreen() {
           <Badge variant="outline">{ROLE_LABELS[RolePreset.Viewer]}</Badge>
         </div>
       </SectionCard>
-      <div className="xl:col-span-2">
-        <UiKitControls />
-      </div>
-      <UiKitOverlays />
-      <SectionCard title={UI_KIT_COPY.tabs}>
-        <Tabs defaultValue={firstTab.value}>
-          <TabsList>
-            {UI_KIT_COPY.tabItems.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value}>
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {UI_KIT_COPY.tabItems.map((tab) => (
-            <TabsContent key={tab.value} value={tab.value} className="pt-3 text-muted-foreground">
-              {tab.body}
-            </TabsContent>
-          ))}
-        </Tabs>
-      </SectionCard>
       <SectionCard title={UI_KIT_COPY.feedback}>
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
@@ -83,21 +59,6 @@ export function UiKitScreen() {
           />
         </div>
       </SectionCard>
-      <SectionCard title={UI_KIT_COPY.media}>
-        <UiKitSortable />
-      </SectionCard>
-      <section className="flex flex-col gap-3 xl:col-span-2" aria-label={UI_KIT_COPY.stats}>
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {UI_KIT_STATS.map((stat) => (
-            <li key={stat.label}>
-              <StatTile {...stat} />
-            </li>
-          ))}
-        </ul>
-        <div className="glass rounded-2xl p-5">
-          <ProgressMeter {...UI_KIT_METER} />
-        </div>
-      </section>
     </div>
   )
 }

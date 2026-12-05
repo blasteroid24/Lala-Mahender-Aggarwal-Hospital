@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { adminFontVariables } from '@/app/fonts'
 import { AdminBackdrop } from '@/components/admin/shell/AdminBackdrop'
+import { MotionProvider } from '@/components/providers/MotionProvider'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -33,7 +34,8 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <AdminBackdrop />
         <ThemeProvider>
           <TooltipProvider>
-            {children}
+            {/* Sliding sidebar highlight, folding menus (motion, lazy-loaded; honours reduced motion) */}
+            <MotionProvider>{children}</MotionProvider>
             <Toaster position="bottom-right" />
           </TooltipProvider>
         </ThemeProvider>

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 import { AUTH_COPY, AUTH_SCREENS } from '@/constants/admin/auth'
+import { VISUAL_EDITOR_COPY } from '@/constants/admin/visual-editor'
 import { AdminRoute } from '@/enums/admin'
 
 /** The super admin the suite signs in as — never committed: set E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD. */
@@ -22,6 +23,7 @@ export async function signIn(page: Page, email: string, password: string) {
 
 /** A unique, recognisable address for a user created by a test run. */
 export function testEmail(label: string) {
+  // Matches E2E_EMAIL_PATTERN, so e2e-cleanup removes the user afterwards
   return `e2e-${label}-${Date.now()}@lmah.local`
 }
 
@@ -47,4 +49,14 @@ export async function linkFromEmail(to: string, path: string): Promise<string> {
     )
     .toBeTruthy()
   return link ?? ''
+}
+
+/** In the visual editor: publishes every pending change the signed-in user can edit. */
+export async function publishAll(page: Page) {
+  await page.getByRole('button', { name: VISUAL_EDITOR_COPY.publish, exact: true }).click()
+  await page
+    .getByRole('dialog', { name: VISUAL_EDITOR_COPY.publishTitle })
+    .getByRole('button', { name: VISUAL_EDITOR_COPY.publish, exact: true })
+    .click()
+  await expect(page.getByRole('button', { name: VISUAL_EDITOR_COPY.changes(0) })).toBeVisible()
 }
