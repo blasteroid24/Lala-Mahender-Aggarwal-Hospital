@@ -11,24 +11,25 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar'
-import { LogoMark } from '@/components/site/Logo'
 import { ADMIN_NAV, isNavParent } from '@/constants/admin/navigation'
-import { ADMIN_PANEL_LABEL, ADMIN_SHELL_LABELS } from '@/constants/admin/shell'
-import { AdminRoute } from '@/enums/admin'
+import { ADMIN_SHELL_LABELS } from '@/constants/admin/shell'
 import { useSignOut } from '@/hooks/use-sign-out'
 import type { AdminSidebarProps } from '@/types/admin/shell'
 import { NAV_ITEM_CLASS } from './nav-styles'
 import { NavParent } from './NavParent'
 
-/** Glass sidebar: brand, the sections this user may open, sign out. Collapses to an icon rail; a drawer on mobile. */
-export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
+/** Below the top row and only as tall as its menu, so the backdrop shows above and below it (D-050). */
+const FLOATING_CARD_CLASS = 'top-18 bottom-auto h-auto max-h-[calc(100svh-5.5rem)] pl-3'
+
+/** Floating glass sidebar: the sections this user may open, sign out. Collapses to an icon rail; a drawer on mobile.
+ *  The brand lives in the top bar. */
+export function AdminSidebar({ allowedRoutes }: AdminSidebarProps) {
   const pathname = usePathname()
   const { setOpenMobile } = useSidebar()
   const signOut = useSignOut()
@@ -51,27 +52,7 @@ export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
   )
 
   return (
-    <Sidebar collapsible="icon" variant="floating">
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              render={<Link href={AdminRoute.Overview} onClick={closeDrawer} />}
-              tooltip={brandName}
-            >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white p-0.5 shadow-sm ring-1 ring-black/5">
-                <LogoMark className="size-7" />
-              </span>
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate font-heading text-sm font-bold">{brandName}</span>
-                <span className="truncate text-xs text-muted-foreground">{ADMIN_PANEL_LABEL}</span>
-              </span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-
+    <Sidebar collapsible="icon" variant="floating" className={FLOATING_CARD_CLASS}>
       <SidebarContent>
         {sections.map((section) => (
           <SidebarGroup key={section.group}>

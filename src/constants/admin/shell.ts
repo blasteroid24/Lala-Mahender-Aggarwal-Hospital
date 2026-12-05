@@ -2,6 +2,10 @@
 export const SIDEBAR_COOKIE_NAME = 'sidebar_state'
 export const SIDEBAR_COLLAPSED_VALUE = 'false'
 
+/** The floating sidebar card (D-050): labels fit in 15rem; the icon rail is 3rem wide. */
+export const SIDEBAR_WIDTH = '15rem'
+export const SIDEBAR_WIDTH_ICON = '3rem'
+
 /** localStorage key next-themes keeps the admin's light/dark choice under (renamed when "System" was dropped). */
 export const ADMIN_THEME_STORAGE_KEY = 'lmah-admin-color-mode'
 
@@ -50,4 +54,20 @@ export const ADMIN_FORBIDDEN = {
   title: 'No access',
   description: 'Your account can’t open this page. Ask a super admin if you need it.',
   back: 'Back to Home',
+} as const
+
+/** The intro after signing in: the backdrop and the shell come forward "from infinity" (D-050). Login screens set the
+ *  flag in sessionStorage; the panel plays the intro once and clears it. Removed from <html> once it has finished. */
+export const ADMIN_INTRO = {
+  storageKey: 'lmah-admin-intro',
+  attribute: 'data-intro',
+  clearAfterMs: 4000,
+} as const
+
+/** The full-screen backdrop behind the glass (rendered in Blender — D-050). Served from /brand, outside /admin, so
+ *  the auth proxy never sees the requests. `parallaxPx`: how far it drifts with the pointer. */
+export const ADMIN_BACKDROP = {
+  dark: '/brand/backdrop/backdrop-dark.webp',
+  light: '/brand/backdrop/backdrop-light.webp',
+  parallaxPx: 10,
 } as const

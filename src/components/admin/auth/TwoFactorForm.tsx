@@ -11,6 +11,7 @@ import { AUTH_COPY, AUTH_ERROR_MESSAGES, AUTH_SCREENS, TWO_FACTOR_COPY } from '@
 import { AUTH_FORM_IDS } from '@/constants/admin/forms'
 import { HTTP_STATUS, TWO_FACTOR_EXPIRED_ERROR_CODE } from '@/constants/auth'
 import { AdminRoute, StatusTone, TwoFactorCodeKind } from '@/enums/admin'
+import { queueAdminIntro } from '@/lib/admin-intro'
 import { authClient } from '@/lib/auth-client'
 import { twoFactorCodeSchema } from '@/schemas/admin-users'
 import type { TwoFactorCodeValues } from '@/types/admin/auth'
@@ -41,6 +42,7 @@ export function TwoFactorForm() {
       ? await authClient.twoFactor.verifyBackupCode({ code })
       : await authClient.twoFactor.verifyTotp({ code })
     if (!verifyError) {
+      queueAdminIntro()
       router.replace(AdminRoute.Overview)
       router.refresh()
       return

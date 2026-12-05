@@ -101,6 +101,13 @@ src/
 - Screen composition: one main card per screen (`glass glass-hero`), at most one filled `accent-card`, everything
   else plain glass. Progress uses `ProgressMeter` (solid fill + striped remainder). Menus, selects and dialogs are
   frosted automatically (see the `[data-slot=…]` rule in `admin.css`) — don't give them solid backgrounds.
+- Admin look (D-050): icy slate. Everything sits over `AdminBackdrop` (a Blender render of the emblem in
+  `public/brand/backdrop/`, one per theme, served outside `/admin` so the auth proxy never sees it). Keep panel
+  backgrounds translucent token colours — never an opaque fill that hides the render — and check contrast with the
+  a11y e2e in both themes. The sign-in intro is CSS only: `queueAdminIntro()` after a successful sign-in,
+  `AdminIntro` marks `<html data-intro>`, and anything with `data-intro-item` (or a direct child of
+  `data-intro-content`) comes forward from depth. Intro animations use `backwards` fill, never `both` — a held end
+  state stops the glass blurring.
 - Content editors: lists use `ListEditor` + an entry in `LIST_CONFIG` (`src/server/admin/content/lists.ts`: module,
   cache tags, schema, row ↔ form mapping); settings use `SettingCard` + `SETTING_CONFIG`. Writes go through the
   actions in `src/server/actions/content.ts`, which check permission, record a version and revalidate — don't write

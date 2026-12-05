@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { adminFontVariables } from '@/app/fonts'
+import { AdminBackdrop } from '@/components/admin/shell/AdminBackdrop'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -29,6 +30,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     // next-themes sets the theme class on <html> before hydration
     <html lang={SITE_LANGUAGE} className={adminFontVariables} suppressHydrationWarning>
       <body>
+        <AdminBackdrop />
         <ThemeProvider>
           <TooltipProvider>
             {children}

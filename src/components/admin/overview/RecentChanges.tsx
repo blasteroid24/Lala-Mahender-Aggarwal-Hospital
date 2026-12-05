@@ -24,20 +24,21 @@ export function RecentChanges({ entries }: RecentChangesProps) {
             return (
               <li
                 key={entry.id}
-                className="flex items-center gap-3 border-t border-glass-border py-3 first:border-t-0 first:pt-0 last:pb-0"
+                className="flex items-start gap-3 border-t border-glass-border py-3 first:border-t-0 first:pt-0 last:pb-0"
               >
                 <UserAvatar name={entry.userName} size="sm" />
-                <p className="min-w-0 flex-1 truncate text-sm">
-                  <span className="font-semibold">{entry.userName}</span>{' '}
-                  <span className="text-muted-foreground">{entry.summary}</span>
-                </p>
-                <StatusPill tone={tone}>{label}</StatusPill>
-                <time
-                  dateTime={entry.at}
-                  className="hidden w-36 shrink-0 text-right text-xs text-muted-foreground sm:block"
-                >
-                  {formatDateTime(entry.at)}
-                </time>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <p className="truncate text-sm">
+                    <span className="font-semibold">{entry.userName}</span>{' '}
+                    <span className="text-muted-foreground">{entry.summary}</span>
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <StatusPill tone={tone}>{label}</StatusPill>
+                    <time dateTime={entry.at} className="truncate text-xs text-muted-foreground">
+                      {formatDateTime(entry.at)}
+                    </time>
+                  </div>
+                </div>
               </li>
             )
           })}

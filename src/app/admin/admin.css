@@ -1,5 +1,5 @@
 /* Admin panel stylesheet — loaded only by app/admin/layout.tsx, never on the public site.
-   Glass design (D-020): translucent panels over a navy (dark) or softly washed white (light) canvas.
+   Glass design (D-020, D-050): translucent panels over a Blender render of the emblem (AdminBackdrop), icy slate.
    Token names follow shadcn/ui so the generated components in components/ui pick them up. */
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -67,109 +67,101 @@
     inset 0 1px 0 0 var(--glass-highlight), 0 2px 4px var(--glass-shadow), 0 28px 64px -20px var(--glass-shadow);
 }
 
-/* Light — white canvas with faint navy/coral washes so the blur stays visible; navy text */
+/* Light — a pale frosted render behind white glass; slate text, steel-blue accent (D-050) */
 :root {
   --radius: 0.75rem;
 
-  --background: var(--color-navy-50);
-  --foreground: var(--color-navy-950);
-  --card: rgb(255 255 255 / 0.62);
-  --card-foreground: var(--color-navy-950);
-  --popover: rgb(255 255 255 / 0.58);
-  --popover-foreground: var(--color-navy-950);
-  --primary: var(--color-navy-700);
+  --background: #e9eef3;
+  --foreground: #0f1b28;
+  --card: rgb(255 255 255 / 0.66);
+  --card-foreground: #0f1b28;
+  --popover: rgb(250 252 254 / 0.72);
+  --popover-foreground: #0f1b28;
+  --primary: #1f5677;
   --primary-foreground: #fff;
-  --secondary: rgb(20 48 107 / 0.07);
-  --secondary-foreground: var(--color-navy-700);
-  --muted: rgb(20 48 107 / 0.06);
-  --muted-foreground: #46557a;
-  --accent: rgb(20 48 107 / 0.08);
-  --accent-foreground: var(--color-navy-950);
+  --secondary: rgb(22 52 76 / 0.07);
+  --secondary-foreground: #1f4a66;
+  --muted: rgb(22 52 76 / 0.06);
+  --muted-foreground: #4a5b6c;
+  --accent: rgb(22 52 76 / 0.08);
+  --accent-foreground: #0f1b28;
   --destructive: var(--color-coral-700);
   --destructive-foreground: #fff;
   --success: #17703f;
   --warning: #96500a;
-  --info: var(--color-navy-600);
-  --border: rgb(16 39 86 / 0.12);
-  --input: rgb(16 39 86 / 0.18);
-  --ring: var(--color-navy-500);
+  --info: #1f5677;
+  --border: rgb(15 35 55 / 0.12);
+  --input: rgb(15 35 55 / 0.2);
+  --ring: #2f7099;
 
-  --sidebar: rgb(255 255 255 / 0.55);
-  --sidebar-foreground: var(--color-navy-950);
-  --sidebar-primary: var(--color-navy-700);
+  --sidebar: rgb(255 255 255 / 0.62);
+  --sidebar-foreground: #0f1b28;
+  --sidebar-primary: #1f5677;
   --sidebar-primary-foreground: #fff;
-  --sidebar-accent: rgb(20 48 107 / 0.08);
-  --sidebar-accent-foreground: var(--color-navy-800);
-  --sidebar-border: rgb(16 39 86 / 0.1);
-  --sidebar-ring: var(--color-navy-500);
+  --sidebar-accent: rgb(31 86 119 / 0.1);
+  --sidebar-accent-foreground: #133a52;
+  --sidebar-border: rgb(15 35 55 / 0.1);
+  --sidebar-ring: #2f7099;
 
-  --glass-1: rgb(255 255 255 / 0.62);
-  --glass-2: rgb(255 255 255 / 0.62);
-  --glass-3: rgb(20 48 107 / 0.05);
-  --glass-border: rgb(16 39 86 / 0.1);
-  --glass-highlight: rgb(255 255 255 / 0.9);
-  --glass-shadow: rgb(16 39 86 / 0.08);
-  --glass-sheen: rgb(255 255 255 / 0.55);
-  --hero-glow: rgb(52 84 154 / 0.1);
-  --track: rgb(16 39 86 / 0.14);
-
-  --wash-1: rgb(52 84 154 / 0.16);
-  --wash-2: rgb(228 87 61 / 0.1);
-  --wash-3: rgb(157 177 216 / 0.3);
-  --canvas: #fff;
+  --glass-1: rgb(255 255 255 / 0.66);
+  --glass-2: rgb(250 252 254 / 0.72);
+  --glass-3: rgb(22 52 76 / 0.05);
+  --glass-border: rgb(255 255 255 / 0.7);
+  --glass-highlight: rgb(255 255 255 / 0.95);
+  --glass-shadow: rgb(20 40 60 / 0.1);
+  --glass-sheen: rgb(255 255 255 / 0.6);
+  --hero-glow: rgb(120 170 205 / 0.14);
+  --track: rgb(15 35 55 / 0.14);
+  /* Keeps text readable where the render shows through (the left side, where the sidebar and cards sit) */
+  --backdrop-veil: linear-gradient(100deg, rgb(233 238 243 / 0.55), rgb(233 238 243 / 0.15) 55%, transparent);
 }
 
-/* Dark — the "operator console" look: a near-black canvas lit by a petrol (desaturated teal-slate) glow from the
-   top-left; every panel is lit from its top-left corner and fades to black, with a bright hairline top edge;
-   sky-blue accent, coral for danger */
+/* Dark — icy slate (D-050): the frosted-glass emblem render under smoked glass panels; one ice-blue accent,
+   coral for danger. Panels are opaque enough that text never depends on what is behind them. */
 .dark {
-  --background: #040607;
-  --foreground: #e8eff3;
-  --card: rgb(255 255 255 / 0.035);
-  --card-foreground: #dfe8ee;
-  --popover: rgb(14 22 27 / 0.6);
-  --popover-foreground: #dfe8ee;
-  --primary: #93cdf5;
-  --primary-foreground: #041420;
-  --secondary: rgb(255 255 255 / 0.08);
-  --secondary-foreground: #dfe8ee;
-  --muted: rgb(255 255 255 / 0.06);
-  --muted-foreground: #a3b3bd;
-  --accent: rgb(255 255 255 / 0.08);
+  --background: #070b10;
+  --foreground: #e7eef4;
+  --card: rgb(16 24 33 / 0.46);
+  --card-foreground: #e1e9f0;
+  --popover: rgb(14 21 29 / 0.78);
+  --popover-foreground: #e1e9f0;
+  --primary: #8fd0ff;
+  --primary-foreground: #04131f;
+  --secondary: rgb(200 225 245 / 0.08);
+  --secondary-foreground: #e1e9f0;
+  --muted: rgb(200 225 245 / 0.06);
+  --muted-foreground: #a2b2c1;
+  --accent: rgb(200 225 245 / 0.09);
   --accent-foreground: #fff;
   --destructive: #f8ae9e;
   --destructive-foreground: #061016;
   --success: #86efac;
   --warning: #fcd34d;
-  --info: #93cdf5;
-  --border: rgb(255 255 255 / 0.08);
-  --input: rgb(255 255 255 / 0.12);
-  --ring: #93cdf5;
+  --info: #8fd0ff;
+  --border: rgb(200 225 245 / 0.09);
+  --input: rgb(200 225 245 / 0.14);
+  --ring: #8fd0ff;
 
-  --sidebar: rgb(255 255 255 / 0.03);
-  --sidebar-foreground: #e8eff3;
-  --sidebar-primary: #93cdf5;
-  --sidebar-primary-foreground: #041420;
-  --sidebar-accent: rgb(147 205 245 / 0.14);
+  --sidebar: rgb(16 24 33 / 0.5);
+  --sidebar-foreground: #e7eef4;
+  --sidebar-primary: #8fd0ff;
+  --sidebar-primary-foreground: #04131f;
+  --sidebar-accent: rgb(143 208 255 / 0.12);
   --sidebar-accent-foreground: #fff;
-  --sidebar-border: rgb(255 255 255 / 0.08);
-  --sidebar-ring: #93cdf5;
+  --sidebar-border: rgb(200 225 245 / 0.09);
+  --sidebar-ring: #8fd0ff;
 
-  --glass-1: rgb(255 255 255 / 0.03);
-  --glass-2: rgb(14 22 27 / 0.62);
-  --glass-3: rgb(255 255 255 / 0.07);
-  --glass-border: rgb(255 255 255 / 0.09);
-  --glass-highlight: rgb(255 255 255 / 0.1);
+  --glass-1: rgb(16 24 33 / 0.46);
+  --glass-2: rgb(14 21 29 / 0.78);
+  --glass-3: rgb(200 225 245 / 0.07);
+  --glass-border: rgb(200 225 245 / 0.1);
+  --glass-highlight: rgb(220 238 255 / 0.12);
   --glass-shadow: rgb(0 0 0 / 0.5);
-  /* The light falling on each panel's top-left corner — tinted petrol, not white, so it reads as gloss */
-  --glass-sheen: rgb(120 170 196 / 0.16);
-  --hero-glow: rgb(110 170 200 / 0.24);
-  --track: rgb(255 255 255 / 0.12);
-
-  --wash-1: rgb(58 104 124 / 0.55);
-  --wash-2: rgb(34 66 82 / 0.3);
-  --wash-3: rgb(228 87 61 / 0.03);
-  --canvas: #0c171c;
+  /* Cold light on each panel's top-left corner */
+  --glass-sheen: rgb(170 205 235 / 0.1);
+  --hero-glow: rgb(143 208 255 / 0.12);
+  --track: rgb(200 225 245 / 0.12);
+  --backdrop-veil: linear-gradient(100deg, rgb(7 11 16 / 0.6), rgb(7 11 16 / 0.2) 55%, transparent);
 }
 
 @layer base {
@@ -185,15 +177,9 @@
     color-scheme: dark;
   }
 
-  /* The canvas: soft radial washes behind the glass panels */
+  /* The canvas is the backdrop render (AdminBackdrop); the colour shows only while it loads */
   body {
     @apply min-h-svh bg-background font-sans text-sm text-foreground;
-    background-image:
-      radial-gradient(70rem 48rem at 0% 0%, var(--wash-1), transparent 65%),
-      radial-gradient(50rem 36rem at 100% 0%, var(--wash-2), transparent 70%),
-      radial-gradient(56rem 40rem at 60% 110%, var(--wash-3), transparent 70%),
-      linear-gradient(160deg, var(--canvas), var(--background) 70%);
-    background-attachment: fixed;
   }
 
   h1,
@@ -227,9 +213,9 @@
       radial-gradient(48rem 22rem at 0% 0%, var(--hero-glow), transparent 70%),
       linear-gradient(155deg, var(--glass-sheen), transparent 60%);
   }
-  /* Dark: the sidebar is lit at the top and falls away to black, like the reference console */
-  .dark [data-slot='sidebar-inner'] {
-    background-image: linear-gradient(180deg, rgb(70 118 140 / 0.34), rgb(20 34 41 / 0.2) 45%, transparent 85%);
+  /* The sidebar catches a little cold light along its top */
+  [data-slot='sidebar-inner'] {
+    background-image: linear-gradient(180deg, var(--glass-sheen), transparent 40%);
   }
   /* The one filled card per screen (overview: "Your team") — the eye's resting point */
   .accent-card {
@@ -241,7 +227,7 @@
   .dark .accent-card {
     background-image:
       radial-gradient(30rem 18rem at 100% 0%, rgb(255 255 255 / 0.12), transparent 70%),
-      linear-gradient(160deg, #3b6a84, #1b3442 55%, #0c171d);
+      linear-gradient(160deg, #3d6e8e, #1c3446 55%, #0c1620);
   }
   /* The unfilled part of a progress bar: thin diagonal stripes */
   .track-striped {
@@ -260,6 +246,105 @@
 [data-slot='sheet-content'] {
   backdrop-filter: blur(var(--blur-glass-lg)) saturate(1.8);
   background-image: linear-gradient(180deg, var(--glass-highlight), transparent 45%);
+}
+
+/* Floating shell (D-050): the sidebar card floats over the page instead of taking a column, so the top bar runs
+   from the left edge (brand first) and only the content steps aside for it. */
+@media (min-width: 768px) {
+  [data-slot='sidebar-gap'] {
+    width: 0 !important;
+  }
+  [data-shell-content] {
+    padding-left: calc(var(--sidebar-width) + 1.75rem);
+    transition: padding-left 0.2s linear;
+  }
+  [data-slot='sidebar'][data-state='collapsed'] ~ [data-slot='sidebar-inset'] [data-shell-content] {
+    padding-left: calc(var(--sidebar-width-icon) + 2.75rem);
+  }
+}
+
+/* The backdrop (AdminBackdrop, D-050): a fixed render behind everything, a little larger than the screen so it can
+   drift with the pointer; the emblem sits right of centre, so crops keep it in view. */
+.admin-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 66% 45%;
+}
+.admin-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop-veil);
+}
+.admin-backdrop__layer {
+  position: absolute;
+  inset: -2%;
+  transform: translate3d(var(--drift-x, 0), var(--drift-y, 0), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.admin-backdrop__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 66% 50%;
+}
+.admin-backdrop__image--dark,
+.dark .admin-backdrop__image--light {
+  display: none;
+}
+.dark .admin-backdrop__image--dark {
+  display: block;
+}
+
+/* The intro after signing in (AdminIntro, D-050): the render rushes in from a point far away, then the sidebar, the
+   top bar and each card come forward out of the depth, one after another. Reduced motion skips it (rule below).
+   Fill is "backwards" only: a finished animation that kept holding its end state would stop the glass blurring
+   (Chrome treats it as a backdrop root) until the mark comes off. */
+@keyframes admin-intro-backdrop {
+  from {
+    transform: scale(0.06);
+    filter: blur(28px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+}
+@keyframes admin-intro-rise {
+  from {
+    transform: perspective(1200px) translate3d(0, 0, -1800px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+[data-intro] .admin-backdrop {
+  animation: admin-intro-backdrop 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+[data-intro] [data-slot='sidebar-inner'],
+[data-intro] [data-intro-item],
+[data-intro] [data-intro-content] > * {
+  animation: admin-intro-rise 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(500ms + var(--intro-order, 0) * 90ms);
+}
+[data-intro] [data-intro-content] > :nth-child(1) {
+  --intro-order: 2;
+}
+[data-intro] [data-intro-content] > :nth-child(2) {
+  --intro-order: 3;
+}
+[data-intro] [data-intro-content] > :nth-child(n + 3) {
+  --intro-order: 4;
 }
 
 /* Theme switch (ThemeToggle): no cross-fade — the new theme is revealed by a growing circle on top */

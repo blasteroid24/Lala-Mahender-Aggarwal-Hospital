@@ -8,9 +8,9 @@ export type AdminSessionUser = { name: string; email: string; roleLabel: string 
 export type AdminShellProps = { children: ReactNode }
 
 /** `allowedRoutes`: sidebar items this user may open (computed on the server from their permissions). */
-export type AdminSidebarProps = { brandName: string; allowedRoutes: AdminRoute[] }
+export type AdminSidebarProps = { allowedRoutes: AdminRoute[] }
 
-export type AdminTopBarProps = { user: AdminSessionUser }
+export type AdminTopBarProps = { user: AdminSessionUser; brandName: string }
 
 export type UserMenuProps = { user: AdminSessionUser }
 

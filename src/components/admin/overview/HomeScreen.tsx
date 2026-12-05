@@ -11,7 +11,8 @@ import { RecentChanges } from './RecentChanges'
 export function HomeScreen({ firstName, tasks, recentChanges }: HomeScreenProps) {
   const last = recentChanges?.[0]
   return (
-    <div className="flex flex-col gap-5">
+    // Wide screens: the main card on the left, recent changes on the right, the emblem showing between them (D-050)
+    <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,34rem)_1fr_minmax(0,22rem)] xl:items-start">
       <section
         aria-labelledby="home-greeting"
         className="glass glass-hero flex flex-col gap-7 rounded-[1.75rem] p-6 md:p-8"
@@ -36,7 +37,7 @@ export function HomeScreen({ firstName, tasks, recentChanges }: HomeScreenProps)
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold text-muted-foreground">{OVERVIEW_COPY.tasksHeading}</h3>
           {tasks.length ? (
-            <ul className="grid gap-2.5 md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-1">
               {tasks.map((task) => (
                 <li key={task.href}>
                   <Link
@@ -71,7 +72,11 @@ export function HomeScreen({ firstName, tasks, recentChanges }: HomeScreenProps)
         )}
       </section>
 
-      {recentChanges && <RecentChanges entries={recentChanges} />}
+      {recentChanges && (
+        <div className="xl:col-start-3">
+          <RecentChanges entries={recentChanges} />
+        </div>
+      )}
     </div>
   )
 }

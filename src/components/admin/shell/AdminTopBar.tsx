@@ -1,24 +1,43 @@
 'use client'
 
+import type { CSSProperties } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { SidebarTrigger } from '@/components/ui/sidebar'
-import { Separator } from '@/components/ui/separator'
+import { LogoMark } from '@/components/site/Logo'
 import { PageHeader } from '@/components/admin/PageHeader'
 import { adminPageMeta } from '@/constants/admin/navigation'
-import { ADMIN_SHELL_LABELS } from '@/constants/admin/shell'
+import { ADMIN_PANEL_LABEL, ADMIN_SHELL_LABELS } from '@/constants/admin/shell'
+import { AdminRoute } from '@/enums/admin'
 import type { AdminTopBarProps } from '@/types/admin/shell'
 import { ThemeToggle } from './ThemeToggle'
 import { UserMenu } from './UserMenu'
 
-/** Sticky glass top bar: sidebar toggle, the page's title and description, theme and account menus. */
-export function AdminTopBar({ user }: AdminTopBarProps) {
+/** Comes forward right after the sidebar in the sign-in intro (admin.css). */
+const INTRO_ORDER = { '--intro-order': 1 } as CSSProperties
+
+/** No bar (D-050): the brand, the sidebar toggle and the page's name sit straight on the backdrop; theme and account
+ *  are one small floating glass pill on the right. */
+export function AdminTopBar({ user, brandName }: AdminTopBarProps) {
   const { title, description } = adminPageMeta(usePathname())
   return (
-    <header className="glass sticky top-2 z-20 mx-2 mt-2 flex min-h-16 items-center gap-3 rounded-2xl px-3 py-2 md:mx-0 md:mr-2">
-      <SidebarTrigger aria-label={ADMIN_SHELL_LABELS.toggleSidebar} />
-      <Separator orientation="vertical" className="h-6" />
+    <header data-intro-item style={INTRO_ORDER} className="relative z-20 flex min-h-18 items-center gap-3 px-3 md:px-4">
+      <Link
+        href={AdminRoute.Overview}
+        className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+      >
+        <span className="grid size-9 place-items-center rounded-xl bg-white p-0.5 shadow-glass ring-1 ring-black/5">
+          <LogoMark className="size-8" />
+        </span>
+        <span className="hidden flex-col leading-tight lg:flex">
+          <span className="font-heading text-sm font-bold">{brandName}</span>
+          <span className="text-xs text-muted-foreground">{ADMIN_PANEL_LABEL}</span>
+        </span>
+      </Link>
+      <SidebarTrigger aria-label={ADMIN_SHELL_LABELS.toggleSidebar} className="rounded-full" />
+      <span className="h-6 w-px bg-border" aria-hidden />
       <PageHeader title={title} description={description} />
-      <div className="ml-auto flex items-center gap-1">
+      <div className="glass ml-auto flex items-center gap-1 rounded-full p-1">
         <ThemeToggle />
         <UserMenu user={user} />
       </div>

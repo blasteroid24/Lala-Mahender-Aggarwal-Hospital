@@ -10,6 +10,7 @@ import { AUTH_COPY, AUTH_ERROR_MESSAGES, TWO_FACTOR_COPY } from '@/constants/adm
 import { AUTH_FORM_IDS } from '@/constants/admin/forms'
 import { TOTP_QR_SIZE_PX, TOTP_SECRET_PARAM } from '@/constants/auth'
 import { AdminRoute, StatusTone } from '@/enums/admin'
+import { queueAdminIntro } from '@/lib/admin-intro'
 import { authClient } from '@/lib/auth-client'
 import { passwordConfirmSchema, twoFactorCodeSchema } from '@/schemas/admin-users'
 import type {
@@ -48,6 +49,7 @@ export function TwoFactorSetup({ issuer }: TwoFactorSetupProps) {
       setError(AUTH_ERROR_MESSAGES.invalidCode)
       return
     }
+    queueAdminIntro()
     router.replace(AdminRoute.Overview)
     router.refresh()
   })

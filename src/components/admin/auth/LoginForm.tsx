@@ -10,6 +10,7 @@ import { AUTH_COPY, AUTH_ERROR_MESSAGES, AUTH_SCREENS } from '@/constants/admin/
 import { AUTH_FORM_IDS } from '@/constants/admin/forms'
 import { HTTP_STATUS } from '@/constants/auth'
 import { AdminRoute, StatusTone } from '@/enums/admin'
+import { queueAdminIntro } from '@/lib/admin-intro'
 import { authClient } from '@/lib/auth-client'
 import { signInSchema } from '@/schemas/admin-users'
 import type { LoginFormProps, SignInValues } from '@/types/admin/auth'
@@ -37,6 +38,7 @@ export function LoginForm({ notice }: LoginFormProps) {
       )
       return
     }
+    queueAdminIntro()
     router.replace('twoFactorRedirect' in data && data.twoFactorRedirect ? AdminRoute.TwoFactor : AdminRoute.Overview)
     router.refresh()
   })
