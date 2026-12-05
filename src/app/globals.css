@@ -232,9 +232,111 @@
   }
 }
 
+/* First-visit intro (components/site/SiteIntro.tsx), about 3 s: the ring tips up, the leaves grow from the stem, the
+   person drops in, the name band is drawn around from "LALA" to "HOSPITAL", the foundation line opens from the
+   middle, then everything fades into the site. Layer animations use `backwards` fill, so nothing holds a transform
+   once it is in place and the final frame is exactly the logo. */
+@property --intro-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 210deg;
+}
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  cursor: pointer;
+  animation: site-intro-out 0.4s ease-in 2.6s forwards;
+}
+.site-intro[data-skipped] {
+  animation: site-intro-out 0.25s ease-in forwards;
+}
+html[data-intro-seen] .site-intro {
+  display: none;
+}
+.site-intro-logo {
+  position: relative;
+  width: min(72vw, 340px);
+  aspect-ratio: 720 / 700;
+  perspective: 900px;
+}
+.site-intro-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation-fill-mode: backwards;
+}
+.site-intro-layer[data-part='base'] {
+  transform-origin: 50% 67%;
+  animation: site-intro-base 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+}
+.site-intro-layer[data-part='leaves'] {
+  transform-origin: 49% 67%;
+  animation: site-intro-leaves 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+}
+.site-intro-layer[data-part='person'] {
+  transform-origin: 50% 20%;
+  animation: site-intro-person 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.95s backwards;
+}
+/* Centre of the band's circle in the layer, and the 200° it spans through the bottom (80° to 280°) */
+.site-intro-layer[data-part='band'] {
+  mask-image: conic-gradient(
+    from 80deg at 49.7% 43.5%,
+    transparent calc(200deg - var(--intro-sweep)),
+    #000 calc(206deg - var(--intro-sweep))
+  );
+  animation: site-intro-band 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1.45s backwards;
+}
+.site-intro-layer[data-part='foundation'] {
+  animation: site-intro-foundation 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.05s backwards;
+}
+@keyframes site-intro-base {
+  from {
+    opacity: 0;
+    transform: translateY(10%) rotateX(75deg) scale(0.9);
+  }
+}
+@keyframes site-intro-leaves {
+  from {
+    opacity: 0;
+    transform: rotateY(55deg) scale(0.2);
+  }
+}
+@keyframes site-intro-person {
+  from {
+    opacity: 0;
+    transform: translateZ(-320px);
+    filter: blur(6px);
+  }
+}
+@keyframes site-intro-band {
+  from {
+    --intro-sweep: 0deg;
+  }
+}
+@keyframes site-intro-foundation {
+  from {
+    opacity: 0;
+    clip-path: inset(0 50% 0 50%);
+  }
+}
+@keyframes site-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .site-intro {
+    display: none;
   }
   *,
   *::before,

@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { siteFontVariables } from '@/app/fonts'
 import { SiteChrome } from '@/components/layout/SiteChrome'
+import { SiteIntro } from '@/components/site/SiteIntro'
+import { features } from '@/config/features'
+import { SITE_INTRO_SCRIPT } from '@/constants/site-intro'
 import { SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
 import { SettingKey } from '@/enums/content'
 import { getImages, pickImage } from '@/server/content/media'
@@ -40,8 +43,16 @@ export const viewport: Viewport = {
  *  the other's CSS or JavaScript. */
 export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
-    <html lang={SITE_LANGUAGE} className={siteFontVariables}>
+    // The intro script marks <html> before React hydrates it
+    <html lang={SITE_LANGUAGE} className={siteFontVariables} suppressHydrationWarning>
       <body>
+        {features.siteIntro && (
+          <>
+            {/* Static string from constants, not stored content */}
+            <script dangerouslySetInnerHTML={{ __html: SITE_INTRO_SCRIPT }} />
+            <SiteIntro />
+          </>
+        )}
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

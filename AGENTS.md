@@ -5,7 +5,7 @@ These rules are **mandatory**. If a rule blocks you, stop and ask instead of wor
 
 ## Project at a glance
 
-Website for **Lala Mahendra Aggarwal Hospital**: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript,
+Website for **Lala Mahender Aggarwal Hospital**: Next.js 16 (App Router, Turbopack) + React 19 + TypeScript,
 Tailwind CSS v4, Motion, shadcn/ui (admin), Drizzle + Postgres, S3-compatible storage. Content lives in the database
 and public pages are prerendered from cached loaders; an admin panel at `/admin` is being added (plan in the local,
 gitignored `docs/plan/`). Local setup needs Docker — see the README. Use **pnpm**, never npm (lockfile:
@@ -304,7 +304,7 @@ export enum ButtonVariant {
 
 ## Brand / logo
 
-- **Hospital name.** Full name: **Lala Mahendra Aggarwal Hospital** (`branding.name`). Short name: **LMAH Hospital**
+- **Hospital name.** Full name: **Lala Mahender Aggarwal Hospital** (`branding.name`). Short name: **LMAH Hospital**
   (`branding.shortName`), from the Branding setting. Never type either name in a component — pass it in from
   `getSetting(SettingKey.Branding)` / `getSiteSettings()`.
   - Use the **full name** where there is room and it matters: page `<title>`/meta, desktop header, footer,

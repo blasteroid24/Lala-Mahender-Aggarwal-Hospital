@@ -1,6 +1,6 @@
-# Lala Mahendra Aggarwal Hospital — website
+# Lala Mahender Aggarwal Hospital — website
 
-Public website and admin panel for Lala Mahendra Aggarwal Hospital, built with Next.js 16 (App
+Public website and admin panel for Lala Mahender Aggarwal Hospital, built with Next.js 16 (App
 Router), React 19, TypeScript, Tailwind CSS v4 and Motion. Contribution rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Getting started

@@ -49,12 +49,12 @@ export const ABOUT_HERO = {
   title: 'Healing with heart since 1994',
   accent: 'heart',
   description:
-    'Lala Mahendra Aggarwal Hospital was founded with a single mission: world-class medicine with a human touch that reaches every patient.',
+    'Lala Mahender Aggarwal Hospital was founded with a single mission: world-class medicine with a human touch that reaches every patient.',
 }
 
 export const seedSettings = {
   [SettingKey.Branding]: {
-    name: 'Lala Mahendra Aggarwal Hospital',
+    name: 'Lala Mahender Aggarwal Hospital',
     shortName: 'LMAH Hospital',
     tagline: 'Multi-speciality Hospital',
     established: 1994,
@@ -73,9 +73,9 @@ export const seedSettings = {
   // PLACEHOLDER: real profile links to come from the client
   [SettingKey.Socials]: { facebook: '#', instagram: '#', linkedin: '#', youtube: '#' },
   [SettingKey.Seo]: {
-    defaultTitle: 'Lala Mahendra Aggarwal Hospital — Multi-speciality Care',
+    defaultTitle: 'Lala Mahender Aggarwal Hospital — Multi-speciality Care',
     defaultDescription:
-      'Lala Mahendra Aggarwal Hospital: 30+ years of compassionate, multi-speciality care with 24/7 emergency, expert doctors and advanced diagnostics.',
+      'Lala Mahender Aggarwal Hospital: 30+ years of compassionate, multi-speciality care with 24/7 emergency, expert doctors and advanced diagnostics.',
     ogImage: SeedImage.Banner,
   },
   [SettingKey.AboutIntro]: {
