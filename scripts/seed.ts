@@ -54,7 +54,7 @@ async function uploadImages() {
 async function main() {
   const [{ value: existing }] = await db.select({ value: count() }).from(schema.settings)
   if (existing > 0) {
-    console.info('The database already has content — nothing to seed. Run `npm run infra:reset` to start over.')
+    console.info('The database already has content — nothing to seed. Run `pnpm infra:reset` to start over.')
     return
   }
 

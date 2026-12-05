@@ -10,15 +10,19 @@ import { getImages, pickImage } from '@/server/content/media'
 import type { AboutIntro } from '@/types/content'
 import type { SettingValue, SiteSettings } from '@/types/settings'
 
+/** One settings value straight from the database, validated. For scripts, which run outside Next's cache. */
+export async function readSetting<K extends SettingKey>(key: K): Promise<SettingValue<K>> {
+  const [row] = await db.select({ value: settings.value }).from(settings).where(eq(settings.key, key))
+  if (!row) throw new Error(`Setting "${key}" is missing — run \`pnpm db:seed\``)
+  return settingSchemas[key].parse(row.value) as SettingValue<K>
+}
+
 /** One settings value, validated against its schema. Throws if the row is missing (database not seeded). */
 export async function getSetting<K extends SettingKey>(key: K): Promise<SettingValue<K>> {
   'use cache'
   cacheLife('max')
   cacheTag(CacheTag.Settings)
-
-  const [row] = await db.select({ value: settings.value }).from(settings).where(eq(settings.key, key))
-  if (!row) throw new Error(`Setting "${key}" is missing — run \`npm run db:seed\``)
-  return settingSchemas[key].parse(row.value) as SettingValue<K>
+  return readSetting(key)
 }
 
 /** Branding, contact, hours and socials — what the header, footer and contact blocks need. */

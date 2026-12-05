@@ -1,4 +1,4 @@
-/** Images uploaded to storage by `npm run db:seed`, keyed by file name in seed/images/. */
+/** Images uploaded to storage by `pnpm db:seed`, keyed by file name in seed/images/. */
 export enum SeedImage {
   Banner = 'banner.webp',
   Technology = 'tech2.webp',

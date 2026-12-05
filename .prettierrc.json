@@ -12,5 +12,13 @@
   "endOfLine": "lf",
   "plugins": ["prettier-plugin-tailwindcss"],
   "tailwindStylesheet": "./src/app/globals.css",
-  "tailwindFunctions": ["cn", "clsx", "cva", "twMerge"]
+  "tailwindFunctions": ["cn", "clsx", "cva", "twMerge"],
+  "overrides": [
+    {
+      "files": ["src/app/admin/**", "src/components/admin/**", "src/components/ui/**", "src/constants/admin/**"],
+      "options": {
+        "tailwindStylesheet": "./src/app/admin/admin.css"
+      }
+    }
+  ]
 }

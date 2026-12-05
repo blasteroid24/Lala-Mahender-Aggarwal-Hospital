@@ -1,0 +1,277 @@
+/* Admin panel stylesheet — loaded only by app/admin/layout.tsx, never on the public site.
+   Glass design (D-020): translucent panels over a navy (dark) or softly washed white (light) canvas.
+   Token names follow shadcn/ui so the generated components in components/ui pick them up. */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '../brand-palette.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat-family), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Glass surfaces: 1 = cards, 2 = raised (popovers, dialogs), 3 = hover / selected inside glass */
+  --color-glass-1: var(--glass-1);
+  --color-glass-2: var(--glass-2);
+  --color-glass-3: var(--glass-3);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --blur-glass-sm: 12px;
+  --blur-glass: 20px;
+  --blur-glass-lg: 32px;
+
+  --shadow-glass:
+    inset 0 1px 0 0 var(--glass-highlight), 0 1px 2px var(--glass-shadow), 0 12px 32px -12px var(--glass-shadow);
+  --shadow-glass-lg:
+    inset 0 1px 0 0 var(--glass-highlight), 0 2px 4px var(--glass-shadow), 0 28px 64px -20px var(--glass-shadow);
+}
+
+/* Light — white canvas with faint navy/coral washes so the blur stays visible; navy text */
+:root {
+  --radius: 0.75rem;
+
+  --background: var(--color-navy-50);
+  --foreground: var(--color-navy-950);
+  --card: rgb(255 255 255 / 0.62);
+  --card-foreground: var(--color-navy-950);
+  --popover: rgb(255 255 255 / 0.58);
+  --popover-foreground: var(--color-navy-950);
+  --primary: var(--color-navy-700);
+  --primary-foreground: #fff;
+  --secondary: rgb(20 48 107 / 0.07);
+  --secondary-foreground: var(--color-navy-700);
+  --muted: rgb(20 48 107 / 0.06);
+  --muted-foreground: #46557a;
+  --accent: rgb(20 48 107 / 0.08);
+  --accent-foreground: var(--color-navy-950);
+  --destructive: var(--color-coral-700);
+  --destructive-foreground: #fff;
+  --success: #17703f;
+  --warning: #96500a;
+  --info: var(--color-navy-600);
+  --border: rgb(16 39 86 / 0.12);
+  --input: rgb(16 39 86 / 0.18);
+  --ring: var(--color-navy-500);
+
+  --sidebar: rgb(255 255 255 / 0.55);
+  --sidebar-foreground: var(--color-navy-950);
+  --sidebar-primary: var(--color-navy-700);
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: rgb(20 48 107 / 0.08);
+  --sidebar-accent-foreground: var(--color-navy-800);
+  --sidebar-border: rgb(16 39 86 / 0.1);
+  --sidebar-ring: var(--color-navy-500);
+
+  --glass-1: rgb(255 255 255 / 0.62);
+  --glass-2: rgb(255 255 255 / 0.62);
+  --glass-3: rgb(20 48 107 / 0.05);
+  --glass-border: rgb(16 39 86 / 0.1);
+  --glass-highlight: rgb(255 255 255 / 0.9);
+  --glass-shadow: rgb(16 39 86 / 0.08);
+  --glass-sheen: rgb(255 255 255 / 0.55);
+  --hero-glow: rgb(52 84 154 / 0.1);
+  --track: rgb(16 39 86 / 0.14);
+
+  --wash-1: rgb(52 84 154 / 0.16);
+  --wash-2: rgb(228 87 61 / 0.1);
+  --wash-3: rgb(157 177 216 / 0.3);
+  --canvas: #fff;
+}
+
+/* Dark — near-black canvas lit by a steel-blue glow from the top-left, white/4–7 panels with a sheen, hairline
+   white/8 borders, sky-blue accent, coral for danger */
+.dark {
+  --background: #04070c;
+  --foreground: #e6eef8;
+  --card: rgb(255 255 255 / 0.045);
+  --card-foreground: var(--color-navy-100);
+  --popover: rgb(12 20 32 / 0.55);
+  --popover-foreground: var(--color-navy-100);
+  --primary: #93cdf5;
+  --primary-foreground: #04121f;
+  --secondary: rgb(255 255 255 / 0.08);
+  --secondary-foreground: var(--color-navy-100);
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #a9b8c9;
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #fff;
+  --destructive: #f8ae9e;
+  --destructive-foreground: var(--color-navy-950);
+  --success: #86efac;
+  --warning: #fcd34d;
+  --info: #93cdf5;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #93cdf5;
+
+  --sidebar: rgb(255 255 255 / 0.035);
+  --sidebar-foreground: #e6eef8;
+  --sidebar-primary: #93cdf5;
+  --sidebar-primary-foreground: #04121f;
+  --sidebar-accent: rgb(147 205 245 / 0.14);
+  --sidebar-accent-foreground: #fff;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-ring: #93cdf5;
+
+  --glass-1: rgb(255 255 255 / 0.045);
+  --glass-2: rgb(12 20 32 / 0.6);
+  --glass-3: rgb(255 255 255 / 0.07);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-highlight: rgb(255 255 255 / 0.07);
+  --glass-shadow: rgb(0 0 0 / 0.45);
+  --glass-sheen: rgb(255 255 255 / 0.05);
+  --hero-glow: rgb(96 160 210 / 0.2);
+  --track: rgb(255 255 255 / 0.12);
+
+  --wash-1: rgb(52 110 156 / 0.42);
+  --wash-2: rgb(30 70 110 / 0.22);
+  --wash-3: rgb(228 87 61 / 0.04);
+  --canvas: #0b1726;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply antialiased;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* The canvas: soft radial washes behind the glass panels */
+  body {
+    @apply min-h-svh bg-background font-sans text-sm text-foreground;
+    background-image:
+      radial-gradient(70rem 48rem at 0% 0%, var(--wash-1), transparent 65%),
+      radial-gradient(50rem 36rem at 100% 0%, var(--wash-2), transparent 70%),
+      radial-gradient(56rem 40rem at 60% 110%, var(--wash-3), transparent 70%),
+      linear-gradient(160deg, var(--canvas), var(--background) 70%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer components {
+  /* A glass panel — cards, sidebar, top bar */
+  .glass {
+    @apply border border-glass-border bg-glass-1 shadow-glass backdrop-blur-glass;
+    background-image: linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+  }
+  /* A raised glass panel — popovers, menus, dialogs */
+  .glass-raised {
+    @apply border border-glass-border bg-glass-2 shadow-glass-lg backdrop-blur-glass-lg;
+  }
+  /* Cards (components/ui/card) get the same top-left sheen as .glass panels */
+  [data-slot='card'] {
+    background-image: linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+  }
+  /* The overview's main card: glass with a soft light falling from the top-left */
+  .glass-hero {
+    background-image:
+      radial-gradient(48rem 22rem at 0% 0%, var(--hero-glow), transparent 70%),
+      linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+  }
+  /* The one filled card per screen (overview: "Your team") — the eye's resting point */
+  .accent-card {
+    @apply text-white shadow-glass-lg ring-1 ring-white/10;
+    background-image:
+      radial-gradient(30rem 18rem at 100% 0%, rgb(255 255 255 / 0.14), transparent 70%),
+      linear-gradient(160deg, var(--color-navy-500), var(--color-navy-800) 60%, var(--color-navy-950));
+  }
+  .dark .accent-card {
+    background-image:
+      radial-gradient(30rem 18rem at 100% 0%, rgb(255 255 255 / 0.12), transparent 70%),
+      linear-gradient(160deg, #2f5f82, #15304a 55%, #0b1828);
+  }
+  /* The unfilled part of a progress bar: thin diagonal stripes */
+  .track-striped {
+    background-image: repeating-linear-gradient(-45deg, var(--track) 0 2px, transparent 2px 7px);
+  }
+}
+
+/* Floating surfaces (menus, selects, popovers, dialogs, sheets): see-through frosted glass — a stronger blur with
+   boosted saturation so the colours behind glow through, and a soft sheen along the top edge */
+[data-slot='dropdown-menu-content'],
+[data-slot='dropdown-menu-sub-content'],
+[data-slot='select-content'],
+[data-slot='popover-content'],
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='sheet-content'] {
+  backdrop-filter: blur(var(--blur-glass-lg)) saturate(1.8);
+  background-image: linear-gradient(180deg, var(--glass-highlight), transparent 45%);
+}
+
+/* Theme switch (ThemeToggle): no cross-fade — the new theme is revealed by a growing circle on top */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -3,10 +3,16 @@
  * missing or invalid variable. Relative imports only: next.config.ts loads this file without path aliases.
  */
 import { z } from 'zod'
+import { LOCAL_DATABASE_HOSTS } from './constants/app-env'
+import { AUTH_SECRET_MIN_LENGTH } from './constants/auth'
+import { AppEnv } from './enums/app-env'
 import { MailDriver } from './enums/mail'
 
 const envSchema = z
   .object({
+    /** development = your machine (2FA skipped, CLI admin creation); unset or production = everything on. */
+    APP_ENV: z.enum(AppEnv).default(AppEnv.Production),
+
     DATABASE_URL: z.url(),
 
     /** SeaweedFS locally, the R2 endpoint in production. */
@@ -23,8 +29,25 @@ const envSchema = z
     SMTP_HOST: z.string().min(1).optional(),
     SMTP_PORT: z.coerce.number().int().positive().optional(),
     RESEND_API_KEY: z.string().min(1).optional(),
+
+    /** Signs session cookies. Generate with `openssl rand -base64 32`; never reuse the local value in production. */
+    BETTER_AUTH_SECRET: z.string().min(AUTH_SECRET_MIN_LENGTH),
+    /** Public origin of the admin panel — links in invite and reset emails start with it. */
+    BETTER_AUTH_URL: z.url(),
+    /** While no super admin exists, the login page can email a set-up link to this address only (D-015). */
+    SUPER_ADMIN_EMAIL: z
+      .union([z.email(), z.literal('')])
+      .optional()
+      .transform((value) => value || undefined),
   })
   .superRefine((value, ctx) => {
+    if (value.APP_ENV === AppEnv.Development && !LOCAL_DATABASE_HOSTS.includes(new URL(value.DATABASE_URL).hostname)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['APP_ENV'],
+        message: 'APP_ENV=development is only allowed with a local DATABASE_URL (it turns off 2FA)',
+      })
+    }
     if (value.MAIL_DRIVER === MailDriver.Smtp && (!value.SMTP_HOST || !value.SMTP_PORT)) {
       ctx.addIssue({ code: 'custom', path: ['SMTP_HOST'], message: 'SMTP_HOST and SMTP_PORT are required for smtp' })
     }

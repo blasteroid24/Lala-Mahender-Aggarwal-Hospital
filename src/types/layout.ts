@@ -7,3 +7,5 @@ export type SiteHeaderProps = { settings: SiteSettings; links: ContactLinks }
 export type SiteFooterProps = { settings: SiteSettings; links: ContactLinks; specialities: Speciality[] }
 
 export type SiteLayoutProps = { children: ReactNode }
+
+export type SiteChromeProps = { children: ReactNode }

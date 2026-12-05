@@ -1,25 +1,45 @@
-import { SiteHeader } from '@/components/layout/SiteHeader'
-import { SiteFooter } from '@/components/layout/SiteFooter'
-import { MotionProvider } from '@/components/providers/MotionProvider'
-import { BookingProvider } from '@/components/booking/BookingProvider'
-import { contactLinks } from '@/lib/contact'
-import { getSiteSettings } from '@/server/content/settings'
-import { getSpecialities } from '@/server/content/specialities'
+import type { Metadata, Viewport } from 'next'
+import { siteFontVariables } from '@/app/fonts'
+import { SiteChrome } from '@/components/layout/SiteChrome'
+import { ICONS, SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
+import { SettingKey } from '@/enums/content'
+import { getImages, pickImage } from '@/server/content/media'
+import { getSetting } from '@/server/content/settings'
 import type { SiteLayoutProps } from '@/types/layout'
+import '../globals.css'
 
-/** Public site chrome: one header and footer for every page. */
-export default async function SiteLayout({ children }: SiteLayoutProps) {
-  const [settings, specialities] = await Promise.all([getSiteSettings(), getSpecialities()])
-  const links = contactLinks(settings.contact)
+export async function generateMetadata(): Promise<Metadata> {
+  const [branding, seo] = await Promise.all([getSetting(SettingKey.Branding), getSetting(SettingKey.Seo)])
+  const ogImage = pickImage(await getImages([seo.ogImageId]), seo.ogImageId)
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: seo.defaultTitle, template: titleTemplate(branding.shortName) },
+    description: seo.defaultDescription,
+    applicationName: branding.shortName,
+    icons: ICONS,
+    openGraph: {
+      type: 'website',
+      locale: SITE_LOCALE,
+      siteName: branding.name,
+      title: seo.defaultTitle,
+      description: seo.defaultDescription,
+      images: ogImage ? [{ url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }] : [],
+    },
+  }
+}
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+}
+
+/** Root layout of the public site. The admin panel has its own root layout (admin/layout.tsx), so neither ships
+ *  the other's CSS or JavaScript. */
+export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
-    <MotionProvider>
-      <BookingProvider specialities={specialities} contact={settings.contact}>
-        <div className="flex min-h-screen flex-col bg-white font-sans text-navy-900 [&_*:focus-visible]:outline-coral-500">
-          <SiteHeader settings={settings} links={links} />
-          <main className="flex-1">{children}</main>
-          <SiteFooter settings={settings} links={links} specialities={specialities} />
-        </div>
-      </BookingProvider>
-    </MotionProvider>
+    <html lang={SITE_LANGUAGE} className={siteFontVariables}>
+      <body>
+        <SiteChrome>{children}</SiteChrome>
+      </body>
+    </html>
   )
 }

@@ -1,30 +1,35 @@
 # Lala Mahendra Aggarwal Hospital — website
 
-Public website (and, soon, an admin panel) for Lala Mahendra Aggarwal Hospital, built with Next.js 16 (App
+Public website and admin panel for Lala Mahendra Aggarwal Hospital, built with Next.js 16 (App
 Router), React 19, TypeScript, Tailwind CSS v4 and Motion. Contribution rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Getting started
 
-Requires Node 24 (`nvm use`) and Docker.
+Requires Node 24 (`nvm use`), pnpm 10 (`corepack enable` picks the version pinned in `package.json`) and Docker.
+Use pnpm, not npm — the lockfile is `pnpm-lock.yaml`.
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.development.local   # local defaults — matches docker-compose.yml
-npm run infra:up                         # Postgres, SeaweedFS (S3 storage), Mailpit — and creates the bucket
-npm run db:migrate && npm run db:seed    # tables + the site's content and images
-npm run dev                              # http://localhost:3000
+pnpm infra:up                            # Postgres, SeaweedFS (S3 storage), Mailpit — and creates the bucket
+# set BETTER_AUTH_SECRET in that file:   openssl rand -base64 32
+pnpm db:migrate && pnpm db:seed          # tables + the site's content and images
+pnpm admin:create you@example.com        # your local super admin (asks for a name and password)
+pnpm dev                                 # http://localhost:3000 — the panel is at /admin
 ```
 
-| Command               | What it does                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| `npm run build`       | Production build (needs the database running); `npm start` serves it    |
-| `npm run check`       | Type-check + lint + format check                                        |
-| `npm run infra:down`  | Stop the local services (data is kept in Docker volumes)                |
-| `npm run infra:reset` | Wipe the local services and start fresh: migrate + seed again           |
-| `npm run db:generate` | Create a migration in `drizzle/` after changing `src/db/schema/`        |
-| `npm run db:migrate`  | Apply pending migrations                                                |
-| `npm run db:studio`   | Browse and edit the database in Drizzle Studio                          |
-| `npm run db:seed`     | Fill an **empty** database (refuses to run when content already exists) |
+| Command             | What it does                                                            |
+| ------------------- | ----------------------------------------------------------------------- |
+| `pnpm build`        | Production build (needs the database running); `pnpm start` serves it   |
+| `pnpm check`        | Type-check + lint + format check + unit tests                           |
+| `pnpm test`         | Unit tests (Vitest)                                                     |
+| `pnpm admin:create` | Create the first super admin — see [Admin accounts](#admin-accounts)    |
+| `pnpm infra:down`   | Stop the local services (data is kept in Docker volumes)                |
+| `pnpm infra:reset`  | Wipe the local services and start fresh: migrate + seed again           |
+| `pnpm db:generate`  | Create a migration in `drizzle/` after changing `src/db/schema/`        |
+| `pnpm db:migrate`   | Apply pending migrations                                                |
+| `pnpm db:studio`    | Browse and edit the database in Drizzle Studio                          |
+| `pnpm db:seed`      | Fill an **empty** database (refuses to run when content already exists) |
 
 Local services: Postgres on `localhost:5433`, storage at http://localhost:8333 (master UI :9333), Mailpit inbox at
 http://localhost:8025.
@@ -35,6 +40,20 @@ Every variable is listed in [`.env.example`](.env.example) and validated at star
 refuses to start if one is missing or invalid. Locally they live in `.env.development.local`, which `next dev`
 reads before `.env.local`. `next build` / `next start` don't read it: export the values in your shell first
 (`set -a; source .env.development.local; set +a`) or the build uses whatever is in `.env.local`.
+
+### Local vs production (`APP_ENV`)
+
+`APP_ENV` says where the app runs. It is separate from `NODE_ENV`, which Next.js sets on its own (`dev` →
+development, `build`/`start` → production) and which scripts run through `tsx` don't get.
+
+| `APP_ENV`             | Where                         | Differences                                                                           |
+| --------------------- | ----------------------------- | ------------------------------------------------------------------------------------- |
+| `development`         | Your machine (`.env.example`) | No 2FA for super admins, `pnpm admin:create` makes an admin directly, `/admin/ui-kit` |
+| unset or `production` | Vercel                        | Everything on                                                                         |
+
+`APP_ENV=development` is refused unless `DATABASE_URL` points at localhost, so it can't switch off 2FA in
+production by mistake. Locally, every email (invites, password resets) lands in Mailpit at http://localhost:8025 —
+no Resend account is needed.
 
 ## Content
 
@@ -64,12 +83,53 @@ Brand colours and fonts are tokens in `src/app/globals.css`; fonts load via `nex
 | `/contact`      | Contact channels and map                                                                                    |
 | `/doctors`      | Doctor directory (hidden until `showDoctors`)                                                               |
 
+## Admin panel
+
+`/admin` has its own root layout and stylesheet (`src/app/admin/admin.css`), so none of its CSS/JS reaches the public
+site. Glass design, dark by default; the top-bar button switches light/dark in one click (the new theme spreads from
+the button across the page) and the choice is remembered in the browser, collapsible icon-rail sidebar,
+drawer on mobile.
+
+| Route                                                                   | Screen                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------- |
+| `/admin`                                                                | Overview — content counts, recent activity, shortcuts    |
+| `/admin/users`                                                          | Users — invite, change access, deactivate (super admins) |
+| `/admin/activity`                                                       | Activity log — filter by person, section and date        |
+| `/admin/profile`                                                        | Your account — password, two-step sign-in                |
+| `/admin/login`, `/accept-invite`, `/forgot-password`, `/reset-password` | Sign-in screens                                          |
+| `/admin/two-factor`, `/admin/two-factor/setup`                          | Authenticator code at sign-in; enrolment                 |
+| `/admin/ui-kit`                                                         | Every admin component, for design checks (dev only)      |
+
+The overview counts what the website shows right now (straight from the content tables) and shows the site switches
+from `src/config/features.ts`.
+Sections not built yet show in the sidebar as "Soon"; sections a user can't open are hidden.
+
+### Admin accounts
+
+Sign-in is Better Auth (email + password, no public sign-up). Each user has a role preset — Super admin, Admin,
+Editor, Viewer — that fills a per-section permission grid (No access / View / Edit), which super admins can then
+adjust. Only super admins manage users. Changes apply on the user's next request; deactivating signs them out.
+Every change is recorded in the activity log.
+
+- **First super admin.** Locally: `pnpm admin:create you@example.com` asks for a name and password. In production
+  (`APP_ENV` not `development`) the same command emails a set-up link instead, or set `SUPER_ADMIN_EMAIL` and use
+  "Send me a set-up link" on `/admin/login` (shown only while no active super admin exists).
+- **Everyone else** is invited from `/admin/users`: a single-use link valid for 48 hours (resend or revoke from the
+  row menu).
+- **Two-step sign-in** (authenticator app + 10 backup codes) is required for super admins in production and
+  optional for everyone else (`/admin/profile`).
+- **Forgotten password:** `/admin/forgot-password` emails a 1-hour link; resetting signs out every other device.
+- Sign-in, reset and code checks are rate-limited per IP, and errors never say whether an email has an account.
+
+Emails are React Email templates in `src/emails/`, sent through Resend in production (`MAIL_DRIVER=resend`) and
+Mailpit locally.
+
 ## Project structure
 
 ```
 src/
-├── app/                 # Routes: layout, (site)/ pages, not-found, sitemap, robots, globals.css
-├── components/          # home/, layout/, pages/, site/, providers/, ui/ (shadcn), booking/, cards/
+├── app/                 # (site)/ and admin/ (two root layouts), global-not-found, sitemap, robots, fonts, CSS
+├── components/          # home/, layout/, pages/, site/, providers/, booking/, cards/, admin/, ui/ (shadcn)
 ├── constants/           # Values: site links, SEO, brand, hero slider …
 ├── enums/               # String enums (routes, …)
 ├── types/               # Shared types
@@ -77,9 +137,11 @@ src/
 ├── data/doctors.ts      # Placeholder doctors for the hidden /doctors page (real data comes from HMIS)
 ├── db/                  # Drizzle schema, client and seed data
 ├── schemas/             # Zod schemas shared by forms, server actions and loaders
-├── server/              # Server-only: content loaders, storage, media, mail
+├── server/              # Server-only: content loaders, storage, media, mail, auth, admin data, server actions
+├── emails/              # React Email templates (invite, password reset, access changed, deactivated)
 ├── env.ts               # Validated environment variables
-└── lib/                 # Pure helpers (cn, contact links, rich text)
+└── lib/                 # Pure helpers (cn, contact links, rich text, permissions) + their unit tests
 drizzle/                 # Generated SQL migrations (commit them)
-seed/images/             # Source images uploaded by `npm run db:seed`
+seed/images/             # Source images uploaded by `pnpm db:seed`
+scripts/admin-create.ts  # `pnpm admin:create`
 ```
