@@ -8,6 +8,7 @@ import { formatDateTime } from '@/lib/admin-format'
 import { cn } from '@/lib/utils'
 import type { HomeScreenProps } from '@/types/admin/overview'
 import { DockMenu } from './DockMenu'
+import { DockLabel } from './DockLabel'
 import { DOCK_ICON_CLASS, DOCK_ITEM_CLASS, DOCK_TILE_CLASS } from './dock-styles'
 import { RecentChanges } from './RecentChanges'
 
@@ -30,8 +31,12 @@ export function HomeScreen({ firstName, tasks, pendingChanges, recentChanges }: 
         {tasks.length === 0 && <p className="text-sm text-muted-foreground">{OVERVIEW_COPY.noTasks}</p>}
       </section>
 
-      <nav aria-label={OVERVIEW_COPY.dockLabel} className="home-dock sticky bottom-4 z-10 mt-auto self-center">
-        <ul className="flex flex-wrap justify-center gap-2.5 rounded-[1.75rem] p-1.5">
+      {/* Phones: one row of equal slots (a hotbar) over the home indicator; wider screens: tiles centred */}
+      <nav
+        aria-label={OVERVIEW_COPY.dockLabel}
+        className="home-dock sticky bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mt-auto self-stretch sm:self-center"
+      >
+        <ul className="grid auto-cols-fr grid-flow-col gap-1.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5 sm:rounded-[1.75rem] sm:p-1.5">
           {pendingChanges !== null && (
             <li>
               <Link
@@ -41,14 +46,14 @@ export function HomeScreen({ firstName, tasks, pendingChanges, recentChanges }: 
                 <span className={cn(DOCK_ICON_CLASS, 'bg-white/20 text-current ring-white/25')}>
                   <MousePointerClick aria-hidden />
                 </span>
-                <span className="text-left">
-                  <span className="block font-semibold">{OVERVIEW_COPY.editWebsite}</span>
-                  <span className="block text-xs opacity-80">
-                    {pendingChanges ? OVERVIEW_COPY.pendingHint(pendingChanges) : OVERVIEW_COPY.editHint}
-                  </span>
-                </span>
+                <DockLabel
+                  label={OVERVIEW_COPY.editWebsite}
+                  shortLabel={OVERVIEW_COPY.editShort}
+                  hint={pendingChanges ? OVERVIEW_COPY.pendingHint(pendingChanges) : OVERVIEW_COPY.editHint}
+                  hintClassName="opacity-80"
+                />
                 {pendingChanges > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-warning text-[0.7rem] font-bold text-background ring-2 ring-background">
+                  <span className="absolute -top-1.5 -right-1 grid size-5 place-items-center rounded-full bg-warning text-[0.7rem] font-bold text-background ring-2 ring-background sm:-right-1.5">
                     <span className="absolute inset-0 animate-ping rounded-full bg-warning/60" aria-hidden />
                     <span className="relative">{pendingChanges}</span>
                   </span>
@@ -61,6 +66,7 @@ export function HomeScreen({ firstName, tasks, pendingChanges, recentChanges }: 
               <DockMenu
                 icon={<Zap aria-hidden />}
                 label={OVERVIEW_COPY.tasksHeading}
+                shortLabel={OVERVIEW_COPY.tasksShort}
                 hint={OVERVIEW_COPY.tasksHint(tasks.length)}
                 title={OVERVIEW_COPY.tasksHeading}
               >
@@ -91,6 +97,7 @@ export function HomeScreen({ firstName, tasks, pendingChanges, recentChanges }: 
               <DockMenu
                 icon={<History aria-hidden />}
                 label={OVERVIEW_COPY.recentTitle}
+                shortLabel={OVERVIEW_COPY.recentShort}
                 hint={last ? OVERVIEW_COPY.recentHint(formatDateTime(last.at)) : OVERVIEW_COPY.recentEmpty}
                 title={OVERVIEW_COPY.recentChanges(recentChanges.length)}
               >
@@ -103,10 +110,11 @@ export function HomeScreen({ firstName, tasks, pendingChanges, recentChanges }: 
               <span className={DOCK_ICON_CLASS}>
                 <ArrowUpRight aria-hidden />
               </span>
-              <span className="text-left">
-                <span className="block font-semibold">{OVERVIEW_COPY.viewSite}</span>
-                <span className="block text-xs text-muted-foreground">{OVERVIEW_COPY.viewSiteHint}</span>
-              </span>
+              <DockLabel
+                label={OVERVIEW_COPY.viewSite}
+                shortLabel={OVERVIEW_COPY.viewSiteShort}
+                hint={OVERVIEW_COPY.viewSiteHint}
+              />
             </a>
           </li>
         </ul>

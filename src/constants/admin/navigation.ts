@@ -1,7 +1,7 @@
-import { Blocks, History, House, Images, MousePointerClick, UserRound, Users } from 'lucide-react'
+import { History, House, Images, MousePointerClick, UserRound, Users } from 'lucide-react'
 import { CONTENT_MODULES } from '@/constants/admin/permissions'
-import { AdminModule, AdminNavGroup, AdminRoute } from '@/enums/admin'
-import type { AdminNavLink, AdminNavSection, AdminPageMeta } from '@/types/admin/navigation'
+import { AdminModule, AdminRoute } from '@/enums/admin'
+import type { AdminNavLink, AdminPageMeta } from '@/types/admin/navigation'
 
 const HOME: AdminNavLink = {
   href: AdminRoute.Overview,
@@ -44,19 +44,8 @@ const RECENT_CHANGES: AdminNavLink = {
   modules: [AdminModule.ActivityLog],
 }
 
-const UI_KIT: AdminNavLink = {
-  href: AdminRoute.UiKit,
-  title: 'UI kit',
-  description: 'Buttons, status labels and empty states — for design checks.',
-  icon: Blocks,
-  modules: null,
-}
-
-/** The sidebar. Items a user can't open are hidden; the Developer section needs APP_ENV=development. */
-export const ADMIN_NAV: AdminNavSection[] = [
-  { group: AdminNavGroup.Main, label: null, entries: [HOME, WEBSITE, PHOTOS, USERS, RECENT_CHANGES] },
-  { group: AdminNavGroup.Developer, label: 'Developer', entries: [UI_KIT] },
-]
+/** The sidebar, top to bottom. Items a user can't open are hidden. */
+export const ADMIN_NAV: AdminNavLink[] = [HOME, WEBSITE, PHOTOS, USERS, RECENT_CHANGES]
 
 /** Pages every signed-in user has that aren't in the sidebar (reached from the account menu). */
 const ACCOUNT_PAGES: AdminNavLink[] = [
@@ -69,7 +58,7 @@ const ACCOUNT_PAGES: AdminNavLink[] = [
   },
 ]
 
-const ALL_LINKS: AdminNavLink[] = [...ADMIN_NAV.flatMap((section) => section.entries), ...ACCOUNT_PAGES]
+const ALL_LINKS: AdminNavLink[] = [...ADMIN_NAV, ...ACCOUNT_PAGES]
 
 const FALLBACK_PAGE_META: AdminPageMeta = { title: 'Admin', description: '' }
 

@@ -10,7 +10,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -41,52 +40,42 @@ export function AdminSidebar({ allowedRoutes }: AdminSidebarProps) {
   const [clicked, setClicked] = useState<{ href: string; from: string } | null>(null)
   const activePath = clicked && clicked.from === pathname ? clicked.href : pathname
   // Rebuilt only when the user's access changes, not on every navigation
-  const sections = useMemo(
-    () =>
-      ADMIN_NAV.map((section) => ({
-        ...section,
-        entries: section.entries.filter((entry) => allowedRoutes.includes(entry.href)),
-      })).filter((section) => section.entries.length > 0),
-    [allowedRoutes],
-  )
+  const links = useMemo(() => ADMIN_NAV.filter((entry) => allowedRoutes.includes(entry.href)), [allowedRoutes])
 
   return (
     <Sidebar collapsible="icon" variant="floating" className={FLOATING_CARD_CLASS}>
       <SidebarContent onPointerLeave={() => setHovered(null)}>
         <LayoutGroup id="admin-nav">
-          {sections.map((section) => (
-            <SidebarGroup key={section.group}>
-              {section.label && <SidebarGroupLabel>{section.label}</SidebarGroupLabel>}
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {section.entries.map((entry) => (
-                    <SidebarMenuItem key={entry.href}>
-                      <SidebarMenuButton
-                        render={
-                          <Link
-                            href={entry.href}
-                            onClick={() => {
-                              setClicked({ href: entry.href, from: pathname })
-                              closeDrawer()
-                            }}
-                          />
-                        }
-                        isActive={activePath === entry.href}
-                        tooltip={entry.title}
-                        aria-current={pathname === entry.href ? 'page' : undefined}
-                        className={NAV_ITEM_CLASS}
-                        onPointerEnter={() => setHovered(entry.href)}
-                      >
-                        <NavHighlight isActive={activePath === entry.href} isHovered={hovered === entry.href} />
-                        <entry.icon aria-hidden />
-                        <span>{entry.title}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ))}
+          <SidebarGroup>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {links.map((entry) => (
+                  <SidebarMenuItem key={entry.href}>
+                    <SidebarMenuButton
+                      render={
+                        <Link
+                          href={entry.href}
+                          onClick={() => {
+                            setClicked({ href: entry.href, from: pathname })
+                            closeDrawer()
+                          }}
+                        />
+                      }
+                      isActive={activePath === entry.href}
+                      tooltip={entry.title}
+                      aria-current={pathname === entry.href ? 'page' : undefined}
+                      className={NAV_ITEM_CLASS}
+                      onPointerEnter={() => setHovered(entry.href)}
+                    >
+                      <NavHighlight isActive={activePath === entry.href} isHovered={hovered === entry.href} />
+                      <entry.icon aria-hidden />
+                      <span>{entry.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
         </LayoutGroup>
       </SidebarContent>
 

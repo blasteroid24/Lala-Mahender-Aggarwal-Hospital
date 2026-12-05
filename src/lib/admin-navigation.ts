@@ -1,5 +1,5 @@
 import { ADMIN_NAV } from '@/constants/admin/navigation'
-import { AccessLevel, AdminNavGroup, type AdminRoute } from '@/enums/admin'
+import { AccessLevel, type AdminRoute } from '@/enums/admin'
 import { hasAccess, isSuperAdmin } from '@/lib/permissions'
 import type { AdminNavLink } from '@/types/admin/navigation'
 import type { PermissionSubject } from '@/types/admin/permissions'
@@ -10,13 +10,7 @@ export function canOpenNavLink(subject: PermissionSubject, link: Pick<AdminNavLi
   return link.modules.some((module) => hasAccess(subject, module, AccessLevel.View))
 }
 
-/** Sidebar routes the user may open: links they have access to, plus dev tools locally. */
-export function visibleAdminRoutes(subject: PermissionSubject, showDeveloperTools: boolean): AdminRoute[] {
-  return ADMIN_NAV.flatMap((section) =>
-    section.entries
-      .filter((link) =>
-        section.group === AdminNavGroup.Developer ? showDeveloperTools : canOpenNavLink(subject, link),
-      )
-      .map((link) => link.href),
-  )
+/** Sidebar routes the user may open. */
+export function visibleAdminRoutes(subject: PermissionSubject): AdminRoute[] {
+  return ADMIN_NAV.filter((link) => canOpenNavLink(subject, link)).map((link) => link.href)
 }

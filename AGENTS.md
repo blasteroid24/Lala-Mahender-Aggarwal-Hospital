@@ -40,7 +40,7 @@ src/
 │   └── globals.css   # Public-site Tailwind tokens + base styles (admin tokens are in admin/admin.css)
 ├── components/
 │   ├── ui/           # shadcn/ui primitives (base-nova / Base UI), restyled with the admin glass tokens
-│   ├── admin/        # Admin building blocks: shell/, data-table/, users/, overview/, auth/, ui-kit/ …
+│   ├── admin/        # Admin building blocks: shell/, data-table/, users/, overview/, auth/ …
 │   ├── site/         # Public-site building blocks: Reveal, Counter, Accordion, PageHero, Logo …
 │   ├── layout/       # SiteHeader, SiteFooter
 │   ├── home/         # Homepage sections
@@ -81,7 +81,7 @@ src/
   `bg-glass-1/2/3`, `shadow-glass`, `text-success/warning/destructive` …), not the raw `navy-*`/`coral-*` palette,
   which doesn't switch with the theme. Every text/surface pair must stay ≥ 4.5:1 in both themes.
 - Build screens from `SectionCard`, `StatusPill`, `DataTable`, `FormField`, `ConfirmDialog`,
-  `EmptyState` … — check new pieces on `/admin/ui-kit` in light and dark (that page 404s unless `APP_ENV=development`).
+  `EmptyState` … — check new pieces in light and dark.
 - Website content is edited only in the visual editor (D-050): sidebar Home · Edit website · Photos · People ▸. New
   editable content becomes a part of a page (an `EditTarget`, see the visual-editor bullet below) — not a new screen
   or sidebar item. Every change is a draft until Publish; there are no live-save actions. Old `/admin/pages/…` and

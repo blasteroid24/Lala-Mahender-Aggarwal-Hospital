@@ -4,11 +4,14 @@ import { useState, type ReactNode } from 'react'
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { ChevronUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { DOCK_ICON_CLASS, DOCK_TILE_CLASS } from './dock-styles'
+import { DockLabel } from './DockLabel'
+import { DOCK_ICON_CLASS, DOCK_TILE_CLASS, DOCK_TRAILING_CLASS } from './dock-styles'
 
 type DockMenuProps = {
   icon: ReactNode
   label: string
+  /** Shown instead of `label` on phones, where four tiles share one row. */
+  shortLabel: string
   hint: string
   /** Heading inside the menu (also its accessible name). */
   title: string
@@ -19,19 +22,20 @@ type DockMenuProps = {
  * A tile in the home screen's dock that springs a menu up above it. Escape, a click outside or picking an item
  * closes it; focus moves into the menu and back to the tile.
  */
-export function DockMenu({ icon, label, hint, title, children }: DockMenuProps) {
+export function DockMenu({ icon, label, shortLabel, hint, title, children }: DockMenuProps) {
   const [isOpen, setOpen] = useState(false)
   return (
     <PopoverPrimitive.Root open={isOpen} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger className={DOCK_TILE_CLASS}>
         <span className={DOCK_ICON_CLASS}>{icon}</span>
-        <span className="min-w-0 text-left">
-          <span className="block font-semibold">{label}</span>
-          <span className="block max-w-44 truncate text-xs text-muted-foreground">{hint}</span>
-        </span>
+        <DockLabel label={label} shortLabel={shortLabel} hint={hint} />
         <ChevronUp
           aria-hidden
-          className={cn('size-4 text-muted-foreground transition-transform duration-300', isOpen && 'rotate-180')}
+          className={cn(
+            DOCK_TRAILING_CLASS,
+            'text-muted-foreground transition-transform duration-300',
+            isOpen && 'rotate-180',
+          )}
         />
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>

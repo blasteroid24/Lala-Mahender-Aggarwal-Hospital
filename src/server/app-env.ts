@@ -12,6 +12,4 @@ export const APP_ENV_POLICY = {
   /** `pnpm admin:create` creates a ready-to-use admin with a password, no email. In production it sends the
    *  normal claim email instead (D-015). */
   allowDirectAdminCreate: IS_DEVELOPMENT_APP,
-  /** Developer-only screens such as /admin/ui-kit. */
-  showDeveloperTools: IS_DEVELOPMENT_APP,
 } as const

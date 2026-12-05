@@ -10,7 +10,6 @@ import {
 import { ROLE_LABELS } from '@/constants/admin/users'
 import { SettingKey } from '@/enums/content'
 import { visibleAdminRoutes } from '@/lib/admin-navigation'
-import { APP_ENV_POLICY } from '@/server/app-env'
 import { requireAdmin } from '@/server/auth/session'
 import { getSetting } from '@/server/content/settings'
 import type { AdminShellProps } from '@/types/admin/shell'
@@ -29,7 +28,7 @@ export async function AdminShell({ children }: AdminShellProps) {
 
   return (
     <SidebarProvider defaultOpen={isSidebarOpen} style={SIDEBAR_SIZE}>
-      <AdminSidebar allowedRoutes={visibleAdminRoutes(admin, APP_ENV_POLICY.showDeveloperTools)} />
+      <AdminSidebar allowedRoutes={visibleAdminRoutes(admin)} />
       <SidebarInset>
         <AdminTopBar user={user} brandName={branding.shortName} />
         <div data-intro-content data-shell-content className="flex-1 px-3 pt-2 pb-6 md:pr-4">

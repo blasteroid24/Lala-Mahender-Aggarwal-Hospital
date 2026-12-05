@@ -46,10 +46,10 @@ reads before `.env.local`. `next build` / `next start` don't read it: export the
 `APP_ENV` says where the app runs. It is separate from `NODE_ENV`, which Next.js sets on its own (`dev` →
 development, `build`/`start` → production) and which scripts run through `tsx` don't get.
 
-| `APP_ENV`             | Where                         | Differences                                                                           |
-| --------------------- | ----------------------------- | ------------------------------------------------------------------------------------- |
-| `development`         | Your machine (`.env.example`) | No 2FA for super admins, `pnpm admin:create` makes an admin directly, `/admin/ui-kit` |
-| unset or `production` | Vercel                        | Everything on                                                                         |
+| `APP_ENV`             | Where                         | Differences                                                          |
+| --------------------- | ----------------------------- | -------------------------------------------------------------------- |
+| `development`         | Your machine (`.env.example`) | No 2FA for super admins, `pnpm admin:create` makes an admin directly |
+| unset or `production` | Vercel                        | Everything on                                                        |
 
 `APP_ENV=development` is refused unless `DATABASE_URL` points at localhost, so it can't switch off 2FA in
 production by mistake. Locally, every email (invites, password resets) lands in Mailpit at http://localhost:8025 —
@@ -103,7 +103,6 @@ drawer on mobile.
 
 Every content change is a draft until someone publishes it from the editor. Old `/admin/pages/…` and
 `/admin/hospital-details` links redirect to the matching part of the editor.
-| `/admin/ui-kit` | Every admin component, for design checks (dev only) |
 
 The overview counts what the website shows right now (straight from the content tables) and shows the site switches
 from `src/config/features.ts`.

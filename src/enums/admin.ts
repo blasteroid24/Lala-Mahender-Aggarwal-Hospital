@@ -8,7 +8,6 @@ export enum AdminRoute {
   Users = '/admin/users',
   ActivityLog = '/admin/activity',
   Profile = '/admin/profile',
-  UiKit = '/admin/ui-kit',
   Login = '/admin/login',
   AcceptInvite = '/admin/accept-invite',
   ForgotPassword = '/admin/forgot-password',
@@ -32,11 +31,6 @@ export enum AdminModule {
   AboutPage = 'about_page',
   Media = 'media',
   ActivityLog = 'activity_log',
-}
-
-export enum AdminNavGroup {
-  Main = 'main',
-  Developer = 'developer',
 }
 
 export enum RolePreset {
