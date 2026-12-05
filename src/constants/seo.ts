@@ -13,9 +13,6 @@ export const THEME_COLOR = '#0c1530'
 export const titleTemplate = (shortName: string) => `%s · ${shortName}`
 
 /** About page description, which names the hospital. */
-export const aboutDescription = (name: string) =>
-  `${name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`
-
 export const ICONS = {
   icon: BRAND_ASSETS.favicon,
   apple: BRAND_ASSETS.appleTouchIcon,
@@ -25,13 +22,12 @@ export const PAGE_META = {
   about: {
     title: 'About us',
   },
+  // Descriptions of these pages come from their intros, edited in the admin
   specialities: {
     title: 'Specialities',
-    description: 'Integrated departments where specialists, nurses and technology work together around you.',
   },
   contact: {
     title: 'Contact',
-    description: 'Reach our team any time — for appointments, reports, insurance or just a question.',
   },
   doctors: {
     title: 'Find a Doctor',

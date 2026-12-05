@@ -1,22 +1,26 @@
 import type { Metadata, Viewport } from 'next'
 import { siteFontVariables } from '@/app/fonts'
 import { SiteChrome } from '@/components/layout/SiteChrome'
-import { ICONS, SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
+import { SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
 import { SettingKey } from '@/enums/content'
 import { getImages, pickImage } from '@/server/content/media'
-import { getSetting } from '@/server/content/settings'
+import { getSetting, getSiteIcons } from '@/server/content/settings'
 import type { SiteLayoutProps } from '@/types/layout'
 import '../globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [branding, seo] = await Promise.all([getSetting(SettingKey.Branding), getSetting(SettingKey.Seo)])
+  const [branding, seo, icons] = await Promise.all([
+    getSetting(SettingKey.Branding),
+    getSetting(SettingKey.Seo),
+    getSiteIcons(),
+  ])
   const ogImage = pickImage(await getImages([seo.ogImageId]), seo.ogImageId)
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: seo.defaultTitle, template: titleTemplate(branding.shortName) },
     description: seo.defaultDescription,
     applicationName: branding.shortName,
-    icons: ICONS,
+    icons,
     openGraph: {
       type: 'website',
       locale: SITE_LOCALE,

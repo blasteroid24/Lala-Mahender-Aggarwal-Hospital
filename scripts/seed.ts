@@ -27,15 +27,13 @@ import { SeedImage } from '@/enums/seed'
 import { settingSchemas } from '@/schemas/settings'
 import { processImage } from '@/server/media/process'
 
-const WEBP_MIME = 'image/webp'
-
 const withPosition = <T extends object>(rows: T[]) => rows.map((row, position) => ({ ...row, position }))
 
 async function uploadImages() {
   const ids = new Map<SeedImage, string>()
   for (const image of Object.values(SeedImage)) {
     const file = await readFile(path.join(SEED_IMAGE_DIR, image))
-    const values = await processImage({ file, originalName: image, mime: WEBP_MIME, alt: SEED_IMAGE_ALT[image] })
+    const values = await processImage({ file, originalName: image, alt: SEED_IMAGE_ALT[image] })
     const [row] = await db
       .insert(schema.media)
       .values(values)
@@ -65,6 +63,9 @@ async function main() {
   const { primaryImage, secondaryImage, ...aboutIntro } = seedSettings[SettingKey.AboutIntro]
   const settingValues = {
     [SettingKey.Branding]: seedSettings[SettingKey.Branding],
+    [SettingKey.HomeHeadings]: seedSettings[SettingKey.HomeHeadings],
+    [SettingKey.SpecialitiesHero]: seedSettings[SettingKey.SpecialitiesHero],
+    [SettingKey.ContactHero]: seedSettings[SettingKey.ContactHero],
     [SettingKey.Contact]: seedSettings[SettingKey.Contact],
     [SettingKey.Hours]: seedSettings[SettingKey.Hours],
     [SettingKey.Socials]: seedSettings[SettingKey.Socials],

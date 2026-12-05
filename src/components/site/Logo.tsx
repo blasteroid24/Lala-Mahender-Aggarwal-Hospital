@@ -3,10 +3,10 @@ import { BRAND_ASSETS, LOGO_EMBLEM_SIZE_PX } from '@/constants/brand'
 import type { LogoMarkProps } from '@/types/logo'
 
 /** The hospital emblem. Decorative: the surrounding link or text carries the name. */
-export function LogoMark({ className }: LogoMarkProps) {
+export function LogoMark({ className, src }: LogoMarkProps) {
   return (
     <img
-      src={BRAND_ASSETS.emblem}
+      src={src || BRAND_ASSETS.emblem}
       width={LOGO_EMBLEM_SIZE_PX}
       height={LOGO_EMBLEM_SIZE_PX}
       alt=""

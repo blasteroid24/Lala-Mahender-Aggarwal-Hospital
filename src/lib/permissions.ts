@@ -1,6 +1,6 @@
 import { ACCESS_LEVEL_RANK, MODULE_ACCESS_OPTIONS, ROLE_PRESET_PERMISSIONS } from '@/constants/admin/permissions'
 import { AccessLevel, AdminModule, RolePreset } from '@/enums/admin'
-import type { PermissionMatrix, PermissionSubject } from '@/types/admin/permissions'
+import type { ModuleAccess, PermissionMatrix, PermissionSubject } from '@/types/admin/permissions'
 
 /** Super admins bypass every module check and are the only ones who manage users (D-013, D-034). */
 export function isSuperAdmin(role: RolePreset): boolean {
@@ -42,4 +42,12 @@ export function clampPermissions(permissions: PermissionMatrix): PermissionMatri
 /** Modules with Edit access, in enum order. */
 export function editableModules(permissions: PermissionMatrix): AdminModule[] {
   return Object.values(AdminModule).filter((module) => permissions[module] === AccessLevel.Edit)
+}
+
+/** View / Edit on one module, for showing a card and enabling its Save. */
+export function moduleAccess(subject: PermissionSubject, module: AdminModule): ModuleAccess {
+  return {
+    canView: hasAccess(subject, module, AccessLevel.View),
+    canEdit: hasAccess(subject, module, AccessLevel.Edit),
+  }
 }

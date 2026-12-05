@@ -1,6 +1,8 @@
 import { Clock, Mail, MapPin, Navigation, Phone, Siren } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa6'
+import { AccentTitle } from '@/components/site/AccentTitle'
 import { PageHero } from '@/components/site/PageHero'
+import { heroAccentCls } from '@/constants/site'
 import { Reveal } from '@/components/site/Reveal'
 import { BookingForm } from '@/components/booking/BookingForm'
 import { features } from '@/config/features'
@@ -16,18 +18,14 @@ const contactChannels = (contact: ContactSettings, links: ContactLinks) =>
     { icon: Mail, label: 'Email', value: contact.email, href: links.mail },
   ] as const
 
-export function ContactPage({ contact, hours, links }: ContactPageProps) {
+export function ContactPage({ contact, hours, links, hero }: ContactPageProps) {
   const channels = contactChannels(contact, links)
   return (
     <>
       <PageHero
         crumb="Contact"
-        title={
-          <>
-            We’re here <span className="serif-accent text-gradient pr-2">for you</span>
-          </>
-        }
-        description="Reach our team any time — for appointments, reports, insurance or just a question."
+        title={<AccentTitle title={hero.title} accent={hero.accent} accentClassName={heroAccentCls} />}
+        description={hero.description}
       />
 
       <section className="bg-white pb-20 md:pb-28">

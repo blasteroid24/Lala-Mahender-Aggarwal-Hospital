@@ -7,8 +7,7 @@ import { HeroSlideVariant } from '@/enums/content'
 import { actionHref } from '@/lib/contact'
 import { cn } from '@/lib/utils'
 import type { HeroSlideProps, SlideHeadingProps } from '@/types/hero-slider'
-import type { HeroCta } from '@/types/content'
-import type { ImageAsset } from '@/types/media'
+import type { HeroCta, HeroSlide } from '@/types/content'
 
 /* Bottom padding leaves room for the slider controls and the overlapping help card. */
 const slidePad = 'pt-12 pb-44 sm:pt-16 md:pb-36 lg:pt-20 lg:pb-48'
@@ -63,7 +62,8 @@ function BannerSlide({ slide, context, isFirst }: HeroSlideProps) {
             fetchPriority={isFirst ? 'high' : undefined}
             loading={isFirst ? undefined : 'lazy'}
             alt={image.alt}
-            className="size-full object-cover object-[85%_15%] md:object-[100%_0%]"
+            style={focusStyle(slide)}
+            className="size-full object-cover"
           />
         )}
         {/* Navy wash keeps the copy legible. Top-anchored image + this wash also hide the
@@ -105,7 +105,13 @@ function BannerSlide({ slide, context, isFirst }: HeroSlideProps) {
   )
 }
 
-function SplitSlide({ bg, image, children }: { bg: string; image: ImageAsset | null; children: ReactNode }) {
+/** Keeps the editor's chosen focal point in view when the photo is cropped. */
+const focusStyle = (slide: Pick<HeroSlide, 'imageFocusX' | 'imageFocusY'>) => ({
+  objectPosition: `${slide.imageFocusX}% ${slide.imageFocusY}%`,
+})
+
+function SplitSlide({ slide, bg, children }: { slide: HeroSlide; bg: string; children: ReactNode }) {
+  const { image } = slide
   return (
     <div className={cn('h-full md:min-h-[560px] lg:min-h-[600px]', bg)}>
       <div className={cn(container, slidePad, 'grid h-full items-center gap-8 md:grid-cols-2 lg:gap-14')}>
@@ -119,6 +125,7 @@ function SplitSlide({ bg, image, children }: { bg: string; image: ImageAsset | n
             height={image.height}
             loading="lazy"
             alt={image.alt}
+            style={focusStyle(slide)}
             className="hidden aspect-[4/3] w-full rounded-2xl object-cover shadow-lift sm:block"
           />
         )}
@@ -129,7 +136,7 @@ function SplitSlide({ bg, image, children }: { bg: string; image: ImageAsset | n
 
 function FeatureSlide({ slide, context, isFirst }: HeroSlideProps) {
   return (
-    <SplitSlide bg="bg-navy-50" image={slide.image}>
+    <SplitSlide bg="bg-navy-50" slide={slide}>
       {slide.eyebrow && (
         <p className="text-[13px] font-semibold tracking-[0.16em] text-navy-600 uppercase">{slide.eyebrow}</p>
       )}
@@ -149,7 +156,7 @@ function FeatureSlide({ slide, context, isFirst }: HeroSlideProps) {
 
 function EmergencySlide({ slide, context, isFirst }: HeroSlideProps) {
   return (
-    <SplitSlide bg="bg-white" image={slide.image}>
+    <SplitSlide bg="bg-white" slide={slide}>
       <p className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.16em] text-coral-600 uppercase">
         <Siren className="size-4" aria-hidden="true" />
         {slide.eyebrow ?? context.emergencyEyebrow}

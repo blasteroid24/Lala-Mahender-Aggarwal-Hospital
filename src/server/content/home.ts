@@ -30,6 +30,8 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
     titleAccent: slide.titleAccent,
     body: slide.body,
     ctas: slide.ctas,
+    imageFocusX: slide.imageFocusX,
+    imageFocusY: slide.imageFocusY,
     image: toImageAsset(image),
   }))
 }

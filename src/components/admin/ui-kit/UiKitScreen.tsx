@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EmptyState } from '@/components/admin/EmptyState'
-import { ImagePicker } from '@/components/admin/ImagePicker'
 import { SectionCard } from '@/components/admin/SectionCard'
 import { StatTile } from '@/components/admin/StatTile'
 import { StatusPill } from '@/components/admin/StatusPill'
@@ -85,10 +84,7 @@ export function UiKitScreen() {
         </div>
       </SectionCard>
       <SectionCard title={UI_KIT_COPY.media}>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <ImagePicker label={UI_KIT_COPY.imageLabel} />
-          <UiKitSortable />
-        </div>
+        <UiKitSortable />
       </SectionCard>
       <section className="flex flex-col gap-3 xl:col-span-2" aria-label={UI_KIT_COPY.stats}>
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

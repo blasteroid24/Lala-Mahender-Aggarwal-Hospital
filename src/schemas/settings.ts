@@ -1,29 +1,52 @@
 import { z } from 'zod'
+import { ESTABLISHED_YEAR_RANGE, TEXT_LIMITS } from '@/constants/content'
+import { CONTENT_MESSAGES } from '@/constants/validation'
 import { SettingKey } from '@/enums/content'
+import {
+  accentTitleSchema,
+  imageIdSchema,
+  indianPhoneSchema,
+  optionalText,
+  pageHeroSchema,
+  requiredText,
+  sectionHeadingSchema,
+  whatsappNumberSchema,
+} from './fields'
 
 /** Blank hides the icon; "#" is a placeholder until the client shares the real profile. */
-const socialUrlSchema = z.union([z.url(), z.literal(''), z.literal('#')])
+const socialUrlSchema = z.union([z.url(CONTENT_MESSAGES.socialUrl), z.literal(''), z.literal('#')], {
+  error: CONTENT_MESSAGES.socialUrl,
+})
+
+/** Storage keys of the favicon and Apple touch icon generated from the logo (null = the built-in files). */
+const brandIconsSchema = z.object({ favicon: z.string().min(1), apple: z.string().min(1) }).nullable()
 
 export const brandingSettingsSchema = z.object({
-  name: z.string().trim().min(1),
-  shortName: z.string().trim().min(1),
-  tagline: z.string().trim().min(1),
-  established: z.int().min(1800).max(2100),
+  name: requiredText(TEXT_LIMITS.short),
+  shortName: requiredText(TEXT_LIMITS.short),
+  tagline: requiredText(TEXT_LIMITS.short),
+  established: z
+    .int(CONTENT_MESSAGES.year)
+    .min(ESTABLISHED_YEAR_RANGE.min, CONTENT_MESSAGES.year)
+    .max(ESTABLISHED_YEAR_RANGE.max, CONTENT_MESSAGES.year),
+  /** Square logo emblem; null shows the built-in emblem. */
+  logoImageId: imageIdSchema,
+  icons: brandIconsSchema,
 })
 
 export const contactSettingsSchema = z.object({
-  phone: z.string().trim().min(1),
-  emergencyPhone: z.string().trim().min(1),
+  phone: indianPhoneSchema,
+  emergencyPhone: indianPhoneSchema,
   /** Digits only, with country code — used to build the wa.me link. */
-  whatsapp: z.string().regex(/^\d{8,15}$/),
-  email: z.email(),
-  address: z.string().trim().min(1),
-  mapsUrl: z.url(),
+  whatsapp: whatsappNumberSchema,
+  email: z.email(CONTENT_MESSAGES.email),
+  address: requiredText(TEXT_LIMITS.line),
+  mapsUrl: z.url(CONTENT_MESSAGES.url),
 })
 
 export const hoursSettingsSchema = z.object({
-  opd: z.string().trim().min(1),
-  emergency: z.string().trim().min(1),
+  opd: requiredText(TEXT_LIMITS.short),
+  emergency: requiredText(TEXT_LIMITS.short),
 })
 
 export const socialsSettingsSchema = z.object({
@@ -34,18 +57,29 @@ export const socialsSettingsSchema = z.object({
 })
 
 export const seoSettingsSchema = z.object({
-  defaultTitle: z.string().trim().min(1),
-  defaultDescription: z.string().trim().min(1),
-  ogImageId: z.uuid().nullable(),
+  defaultTitle: requiredText(TEXT_LIMITS.title),
+  defaultDescription: requiredText(TEXT_LIMITS.line),
+  ogImageId: imageIdSchema,
 })
 
 export const aboutIntroSettingsSchema = z.object({
-  missionTitle: z.string().trim().min(1),
+  hero: pageHeroSchema,
+  missionTitle: requiredText(TEXT_LIMITS.title),
   /** Trailing words of the title shown in the accent style. */
-  missionAccent: z.string().trim(),
-  missionBody: z.string().trim().min(1),
-  primaryImageId: z.uuid().nullable(),
-  secondaryImageId: z.uuid().nullable(),
+  missionAccent: optionalText(TEXT_LIMITS.short),
+  missionBody: requiredText(TEXT_LIMITS.paragraph),
+  primaryImageId: imageIdSchema,
+  secondaryImageId: imageIdSchema,
+  values: accentTitleSchema.extend({ eyebrow: requiredText(TEXT_LIMITS.short) }),
+  journey: accentTitleSchema.extend({ eyebrow: requiredText(TEXT_LIMITS.short) }),
+})
+
+export const homeHeadingsSettingsSchema = z.object({
+  centres: sectionHeadingSchema,
+  facilities: sectionHeadingSchema,
+  quality: sectionHeadingSchema.omit({ eyebrow: true }),
+  stories: sectionHeadingSchema,
+  faq: sectionHeadingSchema,
 })
 
 /** Validates the JSONB `value` of each settings row, on write (admin) and on read (loaders). */
@@ -56,4 +90,7 @@ export const settingSchemas = {
   [SettingKey.Socials]: socialsSettingsSchema,
   [SettingKey.Seo]: seoSettingsSchema,
   [SettingKey.AboutIntro]: aboutIntroSettingsSchema,
+  [SettingKey.HomeHeadings]: homeHeadingsSettingsSchema,
+  [SettingKey.SpecialitiesHero]: pageHeroSchema,
+  [SettingKey.ContactHero]: pageHeroSchema,
 } as const

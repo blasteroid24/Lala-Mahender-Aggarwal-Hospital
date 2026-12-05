@@ -20,7 +20,7 @@ const groupSpecialities = (specialities: Speciality[]) =>
     .map((id) => ({ id, label: SPECIALITY_GROUP_LABELS[id], items: specialities.filter((s) => s.group === id) }))
     .filter((group) => group.items.length > 0)
 
-export function Centres({ specialities, links, phone }: CentresProps) {
+export function Centres({ specialities, links, phone, heading }: CentresProps) {
   const groups = groupSpecialities(specialities)
   const [active, setActive] = useState(0)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -44,9 +44,9 @@ export function Centres({ specialities, links, phone }: CentresProps) {
         <Reveal>
           <SectionHead
             id="t3-centres"
-            eyebrow="Our specialities"
-            title="Centres of Excellence"
-            desc="Specialist teams working together, so every patient gets coordinated, complete care."
+            eyebrow={heading.eyebrow}
+            title={heading.title}
+            desc={heading.description}
             action={
               <Link href={AppRoute.Specialities} className={outlineBtn}>
                 View all specialities

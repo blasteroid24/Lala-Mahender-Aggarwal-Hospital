@@ -15,6 +15,27 @@
       "when": 1796437538171,
       "tag": "0001_auth_and_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796441188291,
+      "tag": "0002_stage5_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796441199403,
+      "tag": "0003_stage5_settings_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796441370398,
+      "tag": "0004_activity_restored",
+      "breakpoints": true
     }
   ]
 }

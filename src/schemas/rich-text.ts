@@ -1,10 +1,15 @@
 import { z } from 'zod'
+import { RICH_TEXT_LINK_PATTERN } from '@/constants/content'
+import { CONTENT_MESSAGES } from '@/constants/validation'
 import { RichTextMark, RichTextNode } from '@/enums/rich-text'
 
 const markSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal(RichTextMark.Bold) }),
   z.object({ type: z.literal(RichTextMark.Italic) }),
-  z.object({ type: z.literal(RichTextMark.Link), attrs: z.object({ href: z.string().min(1) }) }),
+  z.object({
+    type: z.literal(RichTextMark.Link),
+    attrs: z.object({ href: z.string().regex(RICH_TEXT_LINK_PATTERN, CONTENT_MESSAGES.linkHref) }),
+  }),
 ])
 
 const textSchema = z.object({
@@ -22,7 +27,7 @@ const paragraphSchema = z.object({
 
 const listItemSchema = z.object({
   type: z.literal(RichTextNode.ListItem),
-  content: z.array(paragraphSchema),
+  content: z.array(paragraphSchema, { error: CONTENT_MESSAGES.nestedList }),
 })
 
 const listSchema = z.object({

@@ -1,16 +1,13 @@
-/** Admin panel routes. Content-module routes are listed now so the sidebar shows the whole panel; their pages
- *  arrive in stage 5 (see `isReady` in constants/admin/navigation.ts). */
+/** Admin panel routes. Website-page section editors live under `/admin/pages/<page>/<section>` (see
+ *  `websiteSectionHref` in constants/admin/website.ts). */
 export enum AdminRoute {
   Overview = '/admin',
-  Branding = '/admin/branding',
-  Contact = '/admin/contact',
-  HeroSlider = '/admin/hero-slider',
-  HomeSections = '/admin/home-sections',
-  Specialities = '/admin/specialities',
-  Testimonials = '/admin/testimonials',
-  Faqs = '/admin/faqs',
-  AboutPage = '/admin/about',
+  HomePage = '/admin/pages/home',
+  AboutPage = '/admin/pages/about',
+  SpecialitiesPage = '/admin/pages/specialities',
+  ContactPage = '/admin/pages/contact',
   Media = '/admin/media',
+  HospitalDetails = '/admin/hospital-details',
   Users = '/admin/users',
   ActivityLog = '/admin/activity',
   Profile = '/admin/profile',
@@ -41,9 +38,14 @@ export enum AdminModule {
 }
 
 export enum AdminNavGroup {
-  Content = 'content',
-  Administration = 'administration',
+  Main = 'main',
   Developer = 'developer',
+}
+
+/** Sidebar items that open to show their children. */
+export enum AdminNavParent {
+  Website = 'website',
+  People = 'people',
 }
 
 export enum RolePreset {
@@ -74,6 +76,8 @@ export enum ActivityAction {
   Updated = 'updated',
   Deleted = 'deleted',
   Reordered = 'reordered',
+  /** An earlier version was brought back from the history drawer. */
+  Restored = 'restored',
   Uploaded = 'uploaded',
   Invited = 'invited',
   InviteResent = 'invite_resent',

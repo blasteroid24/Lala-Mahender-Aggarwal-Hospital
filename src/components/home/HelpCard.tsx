@@ -10,6 +10,7 @@ import { LINK_ACTION_ICONS } from '@/constants/icons'
 import { container, headingCls, specialityHref } from '@/constants/site'
 import { LinkAction } from '@/enums/content'
 import { AppRoute } from '@/enums/routes'
+import { HomeSection } from '@/enums/routes'
 import type { Speciality } from '@/types/content'
 import type { HelpCardProps } from '@/types/home'
 
@@ -37,7 +38,7 @@ export function HelpCard({ specialities, quickLinks, links, phone }: HelpCardPro
   }
 
   return (
-    <section aria-labelledby="t3-help" className="relative z-20">
+    <section id={HomeSection.Help} aria-labelledby="t3-help" className="relative z-20">
       <div className={container}>
         <div className="-mt-12 rounded-2xl border border-navy-100 bg-white p-6 shadow-lift sm:p-8 lg:-mt-20 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">

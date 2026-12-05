@@ -82,11 +82,15 @@ src/
   which doesn't switch with the theme. Every text/surface pair must stay ≥ 4.5:1 in both themes.
 - Build screens from `SectionCard`, `StatTile`, `StatusPill`, `DataTable`, `FormField`, `ConfirmDialog`,
   `EmptyState` … — check new pieces on `/admin/ui-kit` in light and dark (that page 404s unless `APP_ENV=development`).
-- Add a screen: add its `AdminRoute`, its `ADMIN_NAV` item (title + description shown in the top bar) and set
-  `isReady: true`; put the page in `app/admin/(panel)/<path>/page.tsx` with `title: adminPageTitle(route)`.
+- The admin is organised by the website's pages (D-048): sidebar Home · Website ▸ (pages, Photos, Hospital details) ·
+  People ▸. New editable content goes into a section of `WEBSITE_PAGES` (`src/constants/admin/website.ts`) with a
+  plain-language title/description and an anchor on the public page, and its cards into `SectionEditors` — not into a
+  new sidebar item. Write copy for a non-technical owner ("showing on the website", not "active"/"live").
+- Add a screen (rare): add its `AdminRoute` and an `ADMIN_NAV` link (title + description shown in the top bar, the
+  modules that open it); put the page in `app/admin/(panel)/<path>/page.tsx` with `title: adminPageTitle(route)`.
 - **Every admin page and server action checks access itself** with the helpers in `src/server/auth/session.ts`:
   pages call `requireAdmin` / `requirePermission(module, level)` / `requireSuperAdmin` (redirect or 403), actions
-  call `requireActionAdmin` / `requireActionSuperAdmin`. `proxy.ts` only redirects signed-out visitors and hiding a
+  call `requireActionAdmin` / `requireActionPermission(module, level)` / `requireActionSuperAdmin`. `proxy.ts` only redirects signed-out visitors and hiding a
   button is not security (D-013). Record changes with `logActivity` in the same transaction.
 - Panel pages read the session inside their own `<Suspense fallback={<PanelSkeleton />}>` (a sync `page.tsx`
   wrapping an async `…Content` component) — otherwise client navigations block and dev logs a Cache Components error.
@@ -97,6 +101,10 @@ src/
 - Screen composition: one main card per screen (`glass glass-hero`), at most one filled `accent-card`, everything
   else plain glass. Progress uses `ProgressMeter` (solid fill + striped remainder). Menus, selects and dialogs are
   frosted automatically (see the `[data-slot=…]` rule in `admin.css`) — don't give them solid backgrounds.
+- Content editors: lists use `ListEditor` + an entry in `LIST_CONFIG` (`src/server/admin/content/lists.ts`: module,
+  cache tags, schema, row ↔ form mapping); settings use `SettingCard` + `SETTING_CONFIG`. Writes go through the
+  actions in `src/server/actions/content.ts`, which check permission, record a version and revalidate — don't write
+  content tables from anywhere else. Image fields use `ImageField` (picker + upload), never a URL input.
 - Base UI primitives take `render={<Link … />}` instead of `asChild`.
 - shadcn's CLI writes `import { cn } from "cn"` with this config — change it to `@/lib/utils` and don't install `cn`.
 - Prettier sorts admin classes against `admin.css` (override in `.prettierrc.json`).
@@ -250,8 +258,8 @@ export enum ButtonVariant {
     `aria-label`s, FAQs and body copy after the first mention.
 - The official logo source is `public/logo.jpeg`. Web-ready derivatives live in `public/brand/`
   (`emblem.webp`, `favicon-48.png`, `apple-touch-icon.png`); paths are in `src/constants/brand.ts`.
-- Always render the logo through `LogoMark` in `src/components/site/Logo.tsx` — never draw placeholder
-  or SVG logos. On dark backgrounds the emblem sits on a white tile.
+- Always render the logo through `LogoMark` in `src/components/site/Logo.tsx` (pass `settings.logoSrc` on the public
+  site, so an uploaded logo replaces the built-in one) — never draw placeholder or SVG logos. On dark backgrounds the emblem sits on a white tile.
 
 ## Adding a route
 

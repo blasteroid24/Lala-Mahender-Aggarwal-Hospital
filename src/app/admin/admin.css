@@ -119,25 +119,26 @@
   --canvas: #fff;
 }
 
-/* Dark — near-black canvas lit by a steel-blue glow from the top-left, white/4–7 panels with a sheen, hairline
-   white/8 borders, sky-blue accent, coral for danger */
+/* Dark — the "operator console" look: a near-black canvas lit by a petrol (desaturated teal-slate) glow from the
+   top-left; every panel is lit from its top-left corner and fades to black, with a bright hairline top edge;
+   sky-blue accent, coral for danger */
 .dark {
-  --background: #04070c;
-  --foreground: #e6eef8;
-  --card: rgb(255 255 255 / 0.045);
-  --card-foreground: var(--color-navy-100);
-  --popover: rgb(12 20 32 / 0.55);
-  --popover-foreground: var(--color-navy-100);
+  --background: #040607;
+  --foreground: #e8eff3;
+  --card: rgb(255 255 255 / 0.035);
+  --card-foreground: #dfe8ee;
+  --popover: rgb(14 22 27 / 0.6);
+  --popover-foreground: #dfe8ee;
   --primary: #93cdf5;
-  --primary-foreground: #04121f;
+  --primary-foreground: #041420;
   --secondary: rgb(255 255 255 / 0.08);
-  --secondary-foreground: var(--color-navy-100);
+  --secondary-foreground: #dfe8ee;
   --muted: rgb(255 255 255 / 0.06);
-  --muted-foreground: #a9b8c9;
+  --muted-foreground: #a3b3bd;
   --accent: rgb(255 255 255 / 0.08);
   --accent-foreground: #fff;
   --destructive: #f8ae9e;
-  --destructive-foreground: var(--color-navy-950);
+  --destructive-foreground: #061016;
   --success: #86efac;
   --warning: #fcd34d;
   --info: #93cdf5;
@@ -145,29 +146,30 @@
   --input: rgb(255 255 255 / 0.12);
   --ring: #93cdf5;
 
-  --sidebar: rgb(255 255 255 / 0.035);
-  --sidebar-foreground: #e6eef8;
+  --sidebar: rgb(255 255 255 / 0.03);
+  --sidebar-foreground: #e8eff3;
   --sidebar-primary: #93cdf5;
-  --sidebar-primary-foreground: #04121f;
+  --sidebar-primary-foreground: #041420;
   --sidebar-accent: rgb(147 205 245 / 0.14);
   --sidebar-accent-foreground: #fff;
-  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-border: rgb(255 255 255 / 0.08);
   --sidebar-ring: #93cdf5;
 
-  --glass-1: rgb(255 255 255 / 0.045);
-  --glass-2: rgb(12 20 32 / 0.6);
+  --glass-1: rgb(255 255 255 / 0.03);
+  --glass-2: rgb(14 22 27 / 0.62);
   --glass-3: rgb(255 255 255 / 0.07);
-  --glass-border: rgb(255 255 255 / 0.08);
-  --glass-highlight: rgb(255 255 255 / 0.07);
-  --glass-shadow: rgb(0 0 0 / 0.45);
-  --glass-sheen: rgb(255 255 255 / 0.05);
-  --hero-glow: rgb(96 160 210 / 0.2);
+  --glass-border: rgb(255 255 255 / 0.09);
+  --glass-highlight: rgb(255 255 255 / 0.1);
+  --glass-shadow: rgb(0 0 0 / 0.5);
+  /* The light falling on each panel's top-left corner — tinted petrol, not white, so it reads as gloss */
+  --glass-sheen: rgb(120 170 196 / 0.16);
+  --hero-glow: rgb(110 170 200 / 0.24);
   --track: rgb(255 255 255 / 0.12);
 
-  --wash-1: rgb(52 110 156 / 0.42);
-  --wash-2: rgb(30 70 110 / 0.22);
-  --wash-3: rgb(228 87 61 / 0.04);
-  --canvas: #0b1726;
+  --wash-1: rgb(58 104 124 / 0.55);
+  --wash-2: rgb(34 66 82 / 0.3);
+  --wash-3: rgb(228 87 61 / 0.03);
+  --canvas: #0c171c;
 }
 
 @layer base {
@@ -209,7 +211,7 @@
   /* A glass panel — cards, sidebar, top bar */
   .glass {
     @apply border border-glass-border bg-glass-1 shadow-glass backdrop-blur-glass;
-    background-image: linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+    background-image: linear-gradient(155deg, var(--glass-sheen), transparent 60%);
   }
   /* A raised glass panel — popovers, menus, dialogs */
   .glass-raised {
@@ -217,13 +219,17 @@
   }
   /* Cards (components/ui/card) get the same top-left sheen as .glass panels */
   [data-slot='card'] {
-    background-image: linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+    background-image: linear-gradient(155deg, var(--glass-sheen), transparent 60%);
   }
   /* The overview's main card: glass with a soft light falling from the top-left */
   .glass-hero {
     background-image:
       radial-gradient(48rem 22rem at 0% 0%, var(--hero-glow), transparent 70%),
-      linear-gradient(160deg, var(--glass-sheen), transparent 55%);
+      linear-gradient(155deg, var(--glass-sheen), transparent 60%);
+  }
+  /* Dark: the sidebar is lit at the top and falls away to black, like the reference console */
+  .dark [data-slot='sidebar-inner'] {
+    background-image: linear-gradient(180deg, rgb(70 118 140 / 0.34), rgb(20 34 41 / 0.2) 45%, transparent 85%);
   }
   /* The one filled card per screen (overview: "Your team") — the eye's resting point */
   .accent-card {
@@ -235,7 +241,7 @@
   .dark .accent-card {
     background-image:
       radial-gradient(30rem 18rem at 100% 0%, rgb(255 255 255 / 0.12), transparent 70%),
-      linear-gradient(160deg, #2f5f82, #15304a 55%, #0b1828);
+      linear-gradient(160deg, #3b6a84, #1b3442 55%, #0c171d);
   }
   /* The unfilled part of a progress bar: thin diagonal stripes */
   .track-striped {

@@ -9,23 +9,22 @@ import { whatsappLink } from '@/lib/contact'
 import { specialityEnquiry } from '@/constants/specialities'
 import { RichText } from '@/components/site/RichText'
 import type { SpecialitiesPageProps } from '@/types/pages'
+import { AccentTitle } from '@/components/site/AccentTitle'
 import { PageHero } from '@/components/site/PageHero'
+import { SPECIALITIES_LIST_ANCHOR } from '@/constants/site'
+import { heroAccentCls } from '@/constants/site'
 import { Reveal } from '@/components/site/Reveal'
 import { useBooking } from '@/components/booking/BookingProvider'
 
-export function SpecialitiesPage({ specialities, whatsapp }: SpecialitiesPageProps) {
+export function SpecialitiesPage({ specialities, whatsapp, hero }: SpecialitiesPageProps) {
   const { openBooking } = useBooking()
 
   return (
     <>
       <PageHero
         crumb="Specialities"
-        title={
-          <>
-            Centres of <span className="serif-accent text-gradient pr-2">excellence</span>
-          </>
-        }
-        description="Integrated departments where specialists, nurses and technology work together around you."
+        title={<AccentTitle title={hero.title} accent={hero.accent} accentClassName={heroAccentCls} />}
+        description={hero.description}
       >
         <div className="mx-auto mt-10 flex max-w-4xl scrollbar-none gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center">
           {specialities.map((s) => {
@@ -43,7 +42,7 @@ export function SpecialitiesPage({ specialities, whatsapp }: SpecialitiesPagePro
         </div>
       </PageHero>
 
-      <section className="section bg-white">
+      <section id={SPECIALITIES_LIST_ANCHOR} className="section bg-white">
         <div className="container-x grid gap-5 md:grid-cols-2">
           {specialities.map((s, i) => {
             const team = features.showDoctors ? doctors.filter((d) => d.speciality === s.slug) : []

@@ -1,3 +1,4 @@
+import type { AboutIntroSettings } from '@/types/settings'
 import type { z } from 'zod'
 import type { InferSelectModel } from 'drizzle-orm'
 import type { heroCtaSchema } from '@/schemas/content'
@@ -22,7 +23,7 @@ export type MediaRow = InferSelectModel<typeof schema.media>
 /** What public components receive: plain data, images already resolved to URLs. */
 export type HeroSlide = Pick<
   HeroSlideRow,
-  'id' | 'variant' | 'label' | 'eyebrow' | 'title' | 'titleAccent' | 'body' | 'ctas'
+  'id' | 'variant' | 'label' | 'eyebrow' | 'title' | 'titleAccent' | 'body' | 'ctas' | 'imageFocusX' | 'imageFocusY'
 > & {
   image: ImageAsset | null
 }
@@ -42,10 +43,8 @@ export type AboutValue = Pick<AboutValueRow, 'id' | 'title' | 'description' | 'i
 export type Milestone = Pick<MilestoneRow, 'id' | 'year' | 'text'>
 export type QualityPoint = Pick<QualityPointRow, 'id' | 'title' | 'description' | 'icon'>
 
-export type AboutIntro = {
-  missionTitle: string
-  missionAccent: string
-  missionBody: string
+/** The About page's editable text, with its two image ids resolved to images. */
+export type AboutIntro = Omit<AboutIntroSettings, 'primaryImageId' | 'secondaryImageId'> & {
   primaryImage: ImageAsset | null
   secondaryImage: ImageAsset | null
 }

@@ -7,6 +7,7 @@ export const ACTIVITY_ACTION_META: Record<ActivityAction, { label: string; tone:
   [ActivityAction.Updated]: { label: 'Edited', tone: StatusTone.Info },
   [ActivityAction.Deleted]: { label: 'Deleted', tone: StatusTone.Danger },
   [ActivityAction.Reordered]: { label: 'Reordered', tone: StatusTone.Neutral },
+  [ActivityAction.Restored]: { label: 'Restored', tone: StatusTone.Warning },
   [ActivityAction.Uploaded]: { label: 'Uploaded', tone: StatusTone.Info },
   [ActivityAction.Invited]: { label: 'Invited', tone: StatusTone.Info },
   [ActivityAction.InviteResent]: { label: 'Invite resent', tone: StatusTone.Neutral },
@@ -42,9 +43,23 @@ export const ACTIVITY_SUMMARIES = {
   passwordChanged: 'Changed their password',
   twoFactorEnabled: 'Turned on two-step sign-in',
   twoFactorDisabled: 'Turned off two-step sign-in',
+  contentAdded: (kind: string, name: string) => `Added ${kind} “${name}”`,
+  contentEdited: (kind: string, name: string) => `Edited ${kind} “${name}”`,
+  contentDeleted: (kind: string, name: string) => `Deleted ${kind} “${name}”`,
+  contentShown: (kind: string, name: string) => `Showed ${kind} “${name}” on the site`,
+  contentHidden: (kind: string, name: string) => `Hid ${kind} “${name}” from the site`,
+  contentReordered: (kinds: string) => `Reordered ${kinds}`,
+  contentRestored: (kind: string, name: string) => `Restored an earlier version of ${kind} “${name}”`,
+  settingEdited: (label: string) => `Edited ${label}`,
+  settingRestored: (label: string) => `Restored an earlier version of ${label}`,
+  mediaUploaded: (name: string) => `Uploaded image “${name}”`,
+  mediaReplaced: (name: string) => `Replaced the file of image “${name}”`,
+  mediaEdited: (name: string) => `Edited the alt text of image “${name}”`,
+  mediaDeleted: (name: string) => `Deleted image “${name}”`,
+  mediaRestored: (name: string) => `Restored deleted image “${name}”`,
 } as const
 
-/** Entries per page on /admin/activity, and how many the overview shows. */
+/** Entries per page on /admin/activity, and how many the home screen shows. */
 export const ACTIVITY_PAGE_SIZE = 25
 export const RECENT_ACTIVITY_COUNT = 5
 

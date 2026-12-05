@@ -27,3 +27,10 @@ export const btnBase =
   'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold whitespace-nowrap transition-colors'
 export const btnNavy = `${btnBase} bg-navy-700 text-white hover:bg-navy-800`
 export const btnCoral = `${btnBase} bg-coral-600 text-white hover:bg-coral-700`
+
+/** Highlighted words in inner-page headings (page tops and About section headings). */
+export const heroAccentCls = 'serif-accent text-gradient pr-2'
+export const sectionAccentCls = 'serif-accent text-brand-600'
+
+/** In-page anchor of the full list on the Specialities page. */
+export const SPECIALITIES_LIST_ANCHOR = 'all-specialities'

@@ -92,7 +92,11 @@ drawer on mobile.
 
 | Route                                                                   | Screen                                                   |
 | ----------------------------------------------------------------------- | -------------------------------------------------------- |
-| `/admin`                                                                | Overview — content counts, recent activity, shortcuts    |
+| `/admin`                                                                | Home — quick tasks, last change, recent changes (folded) |
+| `/admin/pages/home` · `about` · `specialities` · `contact`              | A website page as a list of its parts, with Preview/Edit |
+| `/admin/pages/<page>/<section>`                                         | Edit one part beside a live preview of the real page     |
+| `/admin/media`                                                          | Photos — the image library                               |
+| `/admin/hospital-details`                                               | Name, logo, phones, address, hours, social links, Google |
 | `/admin/users`                                                          | Users — invite, change access, deactivate (super admins) |
 | `/admin/activity`                                                       | Activity log — filter by person, section and date        |
 | `/admin/profile`                                                        | Your account — password, two-step sign-in                |
@@ -102,7 +106,10 @@ drawer on mobile.
 
 The overview counts what the website shows right now (straight from the content tables) and shows the site switches
 from `src/config/features.ts`.
-Sections not built yet show in the sidebar as "Soon"; sections a user can't open are hidden.
+Every save is live within seconds (the public pages' cache tags are revalidated; no rebuild) and kept in History —
+the last 10 versions of each item or setting, with a diff against what's live and one-click restore. Images are
+uploaded straight from the browser to storage, then checked and resized on the server.
+Sections a user can't open are hidden.
 
 ### Admin accounts
 

@@ -11,10 +11,6 @@ export const STATUS_TONE_CLASSES: Record<StatusTone, string> = {
 
 export const UI_COPY = {
   cancel: 'Cancel',
-  imagePicker: {
-    choose: 'Choose image',
-    hint: 'Pick from the media library or upload a new one.',
-  },
   sortable: {
     dragHandle: (label: string) => `Reorder ${label}`,
   },

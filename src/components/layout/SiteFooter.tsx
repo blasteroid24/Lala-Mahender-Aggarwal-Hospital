@@ -46,7 +46,7 @@ export function SiteFooter({ settings, links, specialities }: SiteFooterProps) {
       <div className={cn(container, 'grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]')}>
         <div>
           <div className="flex items-center gap-3">
-            <LogoMark className="size-12 rounded-xl bg-white p-1" />
+            <LogoMark className="size-12 rounded-xl bg-white p-1" src={settings.logoSrc} />
             <span className="font-montserrat text-[16px] leading-tight font-semibold text-white">{branding.name}</span>
           </div>
           <p className="mt-5 max-w-xs leading-relaxed">

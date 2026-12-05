@@ -8,7 +8,7 @@ import { container, headingCls } from '@/constants/site'
 import { HomeSection } from '@/enums/routes'
 import type { FaqProps } from '@/types/home'
 
-export function Faq({ faqs, links, phone }: FaqProps) {
+export function Faq({ faqs, links, phone, heading }: FaqProps) {
   const [open, setOpen] = useState<number | null>(0)
   const uid = useId()
 
@@ -18,13 +18,13 @@ export function Faq({ faqs, links, phone }: FaqProps) {
         <Reveal>
           <p className="flex items-center gap-2.5 text-[13px] font-semibold tracking-[0.14em] text-navy-600 uppercase">
             <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-coral-500" />
-            FAQ
+            {heading.eyebrow}
           </p>
           <h2 id="t3-faq" className={cn(headingCls, 'mt-3 text-[30px] leading-tight md:text-[38px]')}>
-            Frequently asked questions
+            {heading.title}
           </h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-navy-900/75 md:text-base">
-            Can’t find what you’re looking for? Our front desk is happy to help.
+            {heading.description}
           </p>
           <a
             href={links.call}

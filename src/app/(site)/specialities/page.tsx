@@ -5,9 +5,16 @@ import { SettingKey } from '@/enums/content'
 import { getSetting } from '@/server/content/settings'
 import { getSpecialities } from '@/server/content/specialities'
 
-export const metadata: Metadata = PAGE_META.specialities
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getSetting(SettingKey.SpecialitiesHero)
+  return { ...PAGE_META.specialities, description: hero.description }
+}
 
 export default async function Page() {
-  const [specialities, contact] = await Promise.all([getSpecialities(), getSetting(SettingKey.Contact)])
-  return <SpecialitiesPage specialities={specialities} whatsapp={contact.whatsapp} />
+  const [specialities, contact, hero] = await Promise.all([
+    getSpecialities(),
+    getSetting(SettingKey.Contact),
+    getSetting(SettingKey.SpecialitiesHero),
+  ])
+  return <SpecialitiesPage specialities={specialities} whatsapp={contact.whatsapp} hero={hero} />
 }

@@ -12,7 +12,7 @@ import type { FacilitiesProps, QualityProps, StatsProps, TestimonialsProps } fro
 
 export function Stats({ stats, shortName }: StatsProps) {
   return (
-    <section aria-label={`${shortName} in numbers`} className="bg-navy-700 text-white">
+    <section id={HomeSection.Numbers} aria-label={`${shortName} in numbers`} className="bg-navy-700 text-white">
       <div className={cn(container, 'py-14 md:py-16')}>
         <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/15">
           {stats.map((s, i) => (
@@ -35,7 +35,7 @@ export function Stats({ stats, shortName }: StatsProps) {
   )
 }
 
-export function Facilities({ facilities }: FacilitiesProps) {
+export function Facilities({ facilities, heading }: FacilitiesProps) {
   const featured = facilities.slice(0, 3)
   const rest = facilities.slice(3)
   return (
@@ -44,9 +44,9 @@ export function Facilities({ facilities }: FacilitiesProps) {
         <Reveal>
           <SectionHead
             id="t3-facilities"
-            eyebrow="Infrastructure"
-            title="World-class facilities"
-            desc="Modern equipment and purpose-built spaces that support safer, faster care."
+            eyebrow={heading.eyebrow}
+            title={heading.title}
+            desc={heading.description}
             action={
               <Link href={AppRoute.About} className={outlineBtn}>
                 About the hospital
@@ -116,16 +116,20 @@ export function Facilities({ facilities }: FacilitiesProps) {
   )
 }
 
-export function Quality({ points }: QualityProps) {
+export function Quality({ points, heading }: QualityProps) {
   return (
-    <section aria-labelledby="t3-quality" className="border-b border-navy-100 bg-white py-14 md:py-16">
+    <section
+      id={HomeSection.Quality}
+      aria-labelledby="t3-quality"
+      className="border-b border-navy-100 bg-white py-14 md:py-16"
+    >
       <div className={container}>
         <Reveal>
           <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
             <h2 id="t3-quality" className={cn(headingCls, 'text-[24px] md:text-[28px]')}>
-              Quality & Safety
+              {heading.title}
             </h2>
-            <p className="text-[15px] text-navy-900/75">The everyday standards behind every treatment.</p>
+            <p className="text-[15px] text-navy-900/75">{heading.description}</p>
           </div>
           <ul className="mt-8 grid gap-px overflow-hidden rounded-xl border border-navy-100 bg-navy-100 sm:grid-cols-2 lg:grid-cols-5">
             {points.map(({ id, icon, title, description }) => {
@@ -152,17 +156,12 @@ export function Quality({ points }: QualityProps) {
   )
 }
 
-export function Testimonials({ testimonials }: TestimonialsProps) {
+export function Testimonials({ testimonials, heading }: TestimonialsProps) {
   return (
     <section id={HomeSection.Stories} aria-labelledby="t3-stories" className="bg-navy-50 py-16 md:py-24">
       <div className={container}>
         <Reveal>
-          <SectionHead
-            id="t3-stories"
-            eyebrow="Patient stories"
-            title="What our patients say"
-            desc="Words from patients and families we have had the privilege to care for."
-          />
+          <SectionHead id="t3-stories" eyebrow={heading.eyebrow} title={heading.title} desc={heading.description} />
         </Reveal>
         <ul className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.slice(0, HOME_TESTIMONIAL_COUNT).map((t, i) => (

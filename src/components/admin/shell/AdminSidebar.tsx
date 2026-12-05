@@ -18,15 +18,13 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar'
 import { LogoMark } from '@/components/site/Logo'
-import { ADMIN_NAV } from '@/constants/admin/navigation'
+import { ADMIN_NAV, isNavParent } from '@/constants/admin/navigation'
 import { ADMIN_PANEL_LABEL, ADMIN_SHELL_LABELS } from '@/constants/admin/shell'
 import { AdminRoute } from '@/enums/admin'
 import { useSignOut } from '@/hooks/use-sign-out'
 import type { AdminSidebarProps } from '@/types/admin/shell'
-
-/** Roomier items; the active one is a soft pill with a hairline ring in the accent colour. */
-const NAV_ITEM_CLASS =
-  'h-9 rounded-xl data-active:bg-primary/12 data-active:text-primary data-active:ring-1 data-active:ring-primary/25'
+import { NAV_ITEM_CLASS } from './nav-styles'
+import { NavParent } from './NavParent'
 
 /** Glass sidebar: brand, the sections this user may open, sign out. Collapses to an icon rail; a drawer on mobile. */
 export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
@@ -37,8 +35,14 @@ export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
   const closeDrawer = () => setOpenMobile(false)
   const sections = ADMIN_NAV.map((section) => ({
     ...section,
-    items: section.items.filter((item) => allowedRoutes.includes(item.href)),
-  })).filter((section) => section.items.length > 0)
+    entries: section.entries
+      .map((entry) =>
+        isNavParent(entry)
+          ? { ...entry, children: entry.children.filter((child) => allowedRoutes.includes(child.href)) }
+          : entry,
+      )
+      .filter((entry) => (isNavParent(entry) ? entry.children.length > 0 : allowedRoutes.includes(entry.href))),
+  })).filter((section) => section.entries.length > 0)
 
   return (
     <Sidebar collapsible="icon" variant="floating">
@@ -65,37 +69,27 @@ export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
       <SidebarContent>
         {sections.map((section) => (
           <SidebarGroup key={section.group}>
-            <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+            {section.label && <SidebarGroupLabel>{section.label}</SidebarGroupLabel>}
             <SidebarGroupContent>
               <SidebarMenu>
-                {section.items.map(({ href, title, icon: Icon, isReady }) => (
-                  <SidebarMenuItem key={href}>
-                    {isReady ? (
+                {section.entries.map((entry) =>
+                  isNavParent(entry) ? (
+                    <NavParent key={entry.parent} item={entry} pathname={pathname} onNavigate={closeDrawer} />
+                  ) : (
+                    <SidebarMenuItem key={entry.href}>
                       <SidebarMenuButton
-                        render={<Link href={href} onClick={closeDrawer} />}
-                        isActive={pathname === href}
-                        tooltip={title}
-                        aria-current={pathname === href ? 'page' : undefined}
+                        render={<Link href={entry.href} onClick={closeDrawer} />}
+                        isActive={pathname === entry.href}
+                        tooltip={entry.title}
+                        aria-current={pathname === entry.href ? 'page' : undefined}
                         className={NAV_ITEM_CLASS}
                       >
-                        <Icon aria-hidden />
-                        <span>{title}</span>
+                        <entry.icon aria-hidden />
+                        <span>{entry.title}</span>
                       </SidebarMenuButton>
-                    ) : (
-                      // Not built yet: dimmed, no badge (less noise); the tooltip and screen-reader text say "Soon"
-                      <SidebarMenuButton
-                        aria-disabled
-                        tooltip={`${title} · ${ADMIN_SHELL_LABELS.soon}`}
-                        title={ADMIN_SHELL_LABELS.soonHint}
-                        className={`${NAV_ITEM_CLASS} cursor-default opacity-50 hover:bg-transparent`}
-                      >
-                        <Icon aria-hidden />
-                        <span>{title}</span>
-                        <span className="sr-only">({ADMIN_SHELL_LABELS.soon})</span>
-                      </SidebarMenuButton>
-                    )}
-                  </SidebarMenuItem>
-                ))}
+                    </SidebarMenuItem>
+                  ),
+                )}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

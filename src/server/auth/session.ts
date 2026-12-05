@@ -88,6 +88,12 @@ export async function requireActionAdmin(): Promise<CurrentAdmin> {
   return admin
 }
 
+export async function requireActionPermission(module: AdminModule, level: AccessLevel): Promise<CurrentAdmin> {
+  const admin = await requireActionAdmin()
+  if (!hasAccess(admin, module, level)) forbidden()
+  return admin
+}
+
 export async function requireActionSuperAdmin(): Promise<CurrentAdmin> {
   const admin = await requireActionAdmin()
   if (!isSuperAdmin(admin.role)) forbidden()

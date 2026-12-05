@@ -8,3 +8,6 @@ export type PermissionSubject = { role: RolePreset; permissions: PermissionMatri
 
 /** A content module or another area of the panel — what an activity-log entry is about. */
 export type ActivityScope = AdminModule | ActivityArea
+
+/** What the user may do with one module's screens and cards. */
+export type ModuleAccess = { canView: boolean; canEdit: boolean }

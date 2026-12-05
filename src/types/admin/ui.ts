@@ -37,11 +37,18 @@ export type FormFieldProps = {
   children: ReactNode
 }
 
-export type ImagePickerProps = { label: string; hint?: string }
+/** `label` names the row for the drag handle's screen-reader text. */
+export type SortableItem = { id: string; label: string }
 
-export type SortableItem = { id: string; label: string; description?: string }
+export type SortableListProps<T extends SortableItem> = {
+  items: T[]
+  onReorder: (items: T[]) => void
+  renderItem: (item: T) => ReactNode
+  /** Read-only: no drag handles. */
+  isDisabled?: boolean
+}
 
-export type SortableListProps = { items: SortableItem[]; onReorder: (items: SortableItem[]) => void }
+export type SortableRowProps = { item: SortableItem; isDisabled: boolean; children: ReactNode }
 
 export type SectionCardProps = { title: string; description?: string; action?: ReactNode; children: ReactNode }
 

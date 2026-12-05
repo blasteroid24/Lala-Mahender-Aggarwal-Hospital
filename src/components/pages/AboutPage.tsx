@@ -1,26 +1,25 @@
+import { AccentTitle } from '@/components/site/AccentTitle'
 import { PageHero } from '@/components/site/PageHero'
+import { AboutSection } from '@/enums/routes'
+import { heroAccentCls, sectionAccentCls } from '@/constants/site'
 import { Reveal } from '@/components/site/Reveal'
 import { Counter } from '@/components/site/Counter'
 import { SectionHeading } from '@/components/site/SectionHeading'
 import { CONTENT_ICONS } from '@/constants/icons'
 import type { AboutPageProps } from '@/types/pages'
 
-export function AboutPage({ branding, intro, stats, values, milestones }: AboutPageProps) {
+export function AboutPage({ intro, stats, values, milestones }: AboutPageProps) {
   const { primaryImage, secondaryImage } = intro
   return (
     <>
       <PageHero
         crumb="About us"
-        title={
-          <>
-            Healing with <span className="serif-accent text-gradient pr-2">heart</span> since {branding.established}
-          </>
-        }
-        description={`${branding.name} was founded with a single mission: world-class medicine with a human touch that reaches every patient.`}
+        title={<AccentTitle title={intro.hero.title} accent={intro.hero.accent} accentClassName={heroAccentCls} />}
+        description={intro.hero.description}
       />
 
       {/* Mission */}
-      <section className="section bg-white">
+      <section id={AboutSection.Mission} className="section bg-white">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal className="relative">
             {primaryImage && (
@@ -77,15 +76,13 @@ export function AboutPage({ branding, intro, stats, values, milestones }: AboutP
       </section>
 
       {/* Values */}
-      <section className="section bg-canvas">
+      <section id={AboutSection.Values} className="section bg-canvas">
         <div className="container-x">
           <SectionHeading
             align="center"
-            eyebrow="What guides us"
+            eyebrow={intro.values.eyebrow}
             title={
-              <>
-                Our core <span className="serif-accent text-brand-600">values</span>
-              </>
+              <AccentTitle title={intro.values.title} accent={intro.values.accent} accentClassName={sectionAccentCls} />
             }
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -110,16 +107,18 @@ export function AboutPage({ branding, intro, stats, values, milestones }: AboutP
       </section>
 
       {/* Timeline */}
-      <section className="section bg-white">
+      <section id={AboutSection.Journey} className="section bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
-                eyebrow="Our journey"
+                eyebrow={intro.journey.eyebrow}
                 title={
-                  <>
-                    Milestones that <span className="serif-accent text-brand-600">shaped</span> us
-                  </>
+                  <AccentTitle
+                    title={intro.journey.title}
+                    accent={intro.journey.accent}
+                    accentClassName={sectionAccentCls}
+                  />
                 }
               />
             </div>

@@ -26,8 +26,6 @@ export const ADMIN_SHELL_LABELS = {
   toggleTheme: 'Switch between light and dark mode',
   signOut: 'Sign out',
   viewSite: 'View website',
-  soon: 'Soon',
-  soonHint: 'This screen is being built',
   loading: 'Loading…',
 } as const
 
@@ -37,11 +35,11 @@ export const MOBILE_BREAKPOINT_PX = 768
 export const ADMIN_NOT_FOUND = {
   title: 'Page not found',
   description: 'This admin page doesn’t exist or has moved.',
-  back: 'Back to overview',
+  back: 'Back to Home',
 } as const
 
 export const ADMIN_FORBIDDEN = {
   title: 'No access',
   description: 'Your account can’t open this page. Ask a super admin if you need it.',
-  back: 'Back to overview',
+  back: 'Back to Home',
 } as const

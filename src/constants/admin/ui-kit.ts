@@ -56,7 +56,6 @@ export const UI_KIT_COPY = {
   emptyDescription: 'Add a patient story and it appears on the homepage.',
   emptyAction: 'Add testimonial',
   media: 'Images and ordering',
-  imageLabel: 'Slide image',
   stats: 'Stat tiles',
 } as const
 
@@ -68,7 +67,7 @@ export const UI_KIT_PILLS = [
   { tone: StatusTone.Neutral, label: 'Hidden' },
 ] as const
 
-export const UI_KIT_SORTABLE_ITEMS: SortableItem[] = [
+export const UI_KIT_SORTABLE_ITEMS: (SortableItem & { description: string })[] = [
   { id: 'slide-1', label: 'Care that never sleeps', description: 'Banner' },
   { id: 'slide-2', label: 'Advanced diagnostics', description: 'Feature' },
   { id: 'slide-3', label: '24×7 Emergency', description: 'Emergency' },

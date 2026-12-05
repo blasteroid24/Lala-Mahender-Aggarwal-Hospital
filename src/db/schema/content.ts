@@ -1,15 +1,20 @@
 import { integer, jsonb, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 import { listColumns, timestamps, updatedBy } from './columns'
-import { contentIconEnum, heroSlideVariantEnum, linkActionEnum, settingKeyEnum, specialityGroupEnum } from './enums'
+import { contentIconEnum, heroSlideVariantEnum, linkActionEnum, specialityGroupEnum } from './enums'
 import { media } from './media'
+import { HERO_FOCUS_CENTER_PERCENT } from '@/constants/content'
+import type { SettingKey } from '@/enums/content'
 import type { HeroCta } from '@/types/content'
 import type { RichTextDoc } from '@/types/rich-text'
 
 const imageId = () => uuid().references(() => media.id, { onDelete: 'restrict' })
 
-/** Singletons (branding, contact, hours…): one row per key, value validated by `settingSchemas[key]`. */
+/**
+ * Singletons (branding, contact, hours…): one row per key, value validated by `settingSchemas[key]`. The key is text,
+ * not a Postgres enum, so a migration can add a key and its row in one go (D-047).
+ */
 export const settings = pgTable('settings', {
-  key: settingKeyEnum().primaryKey(),
+  key: text().$type<SettingKey>().primaryKey(),
   value: jsonb().$type<unknown>().notNull(),
   updatedAt: timestamps.updatedAt,
   ...updatedBy,
@@ -27,6 +32,9 @@ export const heroSlides = pgTable('hero_slides', {
   titleAccent: text(),
   body: text().notNull(),
   imageId: imageId(),
+  /** Point of the photo (0–100 % from the left / top) kept in view when the slide crops it. */
+  imageFocusX: integer().notNull().default(HERO_FOCUS_CENTER_PERCENT),
+  imageFocusY: integer().notNull().default(HERO_FOCUS_CENTER_PERCENT),
   ctas: jsonb().$type<HeroCta[]>().notNull().default([]),
 })
 

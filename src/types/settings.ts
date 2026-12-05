@@ -10,6 +10,11 @@ export type HoursSettings = SettingValue<SettingKey.Hours>
 export type SocialsSettings = SettingValue<SettingKey.Socials>
 export type SeoSettings = SettingValue<SettingKey.Seo>
 export type AboutIntroSettings = SettingValue<SettingKey.AboutIntro>
+export type HomeHeadings = SettingValue<SettingKey.HomeHeadings>
+/** Small heading, title and intro above a homepage section. */
+export type SectionHeadingContent = HomeHeadings['centres']
+/** Heading (with highlighted words) and intro at the top of an inner page. */
+export type PageHeroContent = SettingValue<SettingKey.ContactHero>
 
 /** Everything the site header, footer and contact blocks need — loaded once per page. */
 export type SiteSettings = {
@@ -17,6 +22,8 @@ export type SiteSettings = {
   contact: ContactSettings
   hours: HoursSettings
   socials: SocialsSettings
+  /** URL of the uploaded logo emblem, or null for the built-in one. */
+  logoSrc: string | null
 }
 
 /** Ready-made hrefs derived from contact settings. */

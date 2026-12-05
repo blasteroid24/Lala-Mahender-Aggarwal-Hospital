@@ -6,6 +6,12 @@ export enum SettingKey {
   Socials = 'socials',
   Seo = 'seo',
   AboutIntro = 'about_intro',
+  /** Eyebrow, title and intro of each homepage section. */
+  HomeHeadings = 'home_headings',
+  /** Hero copy of the Specialities page (the About hero is part of AboutIntro). */
+  SpecialitiesHero = 'specialities_hero',
+  /** Hero copy of the Contact page. */
+  ContactHero = 'contact_hero',
 }
 
 /** Layout of a hero slide. */

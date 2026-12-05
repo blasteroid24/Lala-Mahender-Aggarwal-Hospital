@@ -8,12 +8,58 @@ import { homeSectionHref } from '@/constants/site'
 import { richTextFromParagraphs } from '@/lib/rich-text'
 import { SeedImage } from '@/enums/seed'
 
+/** Headings and page intros that used to be typed into components. Migration 0003 inserts the same values. */
+export const HOME_HEADINGS = {
+  centres: {
+    eyebrow: 'Our specialities',
+    title: 'Centres of Excellence',
+    description: 'Specialist teams working together, so every patient gets coordinated, complete care.',
+  },
+  facilities: {
+    eyebrow: 'Infrastructure',
+    title: 'World-class facilities',
+    description: 'Modern equipment and purpose-built spaces that support safer, faster care.',
+  },
+  quality: { title: 'Quality & Safety', description: 'The everyday standards behind every treatment.' },
+  stories: {
+    eyebrow: 'Patient stories',
+    title: 'What our patients say',
+    description: 'Words from patients and families we have had the privilege to care for.',
+  },
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Frequently asked questions',
+    description: 'Can’t find what you’re looking for? Our front desk is happy to help.',
+  },
+}
+
+export const SPECIALITIES_HERO = {
+  title: 'Centres of excellence',
+  accent: 'excellence',
+  description: 'Integrated departments where specialists, nurses and technology work together around you.',
+}
+
+export const CONTACT_HERO = {
+  title: 'We’re here for you',
+  accent: 'for you',
+  description: 'Reach our team any time — for appointments, reports, insurance or just a question.',
+}
+
+export const ABOUT_HERO = {
+  title: 'Healing with heart since 1994',
+  accent: 'heart',
+  description:
+    'Lala Mahendra Aggarwal Hospital was founded with a single mission: world-class medicine with a human touch that reaches every patient.',
+}
+
 export const seedSettings = {
   [SettingKey.Branding]: {
     name: 'Lala Mahendra Aggarwal Hospital',
     shortName: 'LMAH Hospital',
     tagline: 'Multi-speciality Hospital',
     established: 1994,
+    logoImageId: null,
+    icons: null,
   },
   [SettingKey.Contact]: {
     phone: '+91 93552 65757',
@@ -33,6 +79,9 @@ export const seedSettings = {
     ogImage: SeedImage.Banner,
   },
   [SettingKey.AboutIntro]: {
+    hero: ABOUT_HERO,
+    values: { eyebrow: 'What guides us', title: 'Our core values', accent: 'values' },
+    journey: { eyebrow: 'Our journey', title: 'Milestones that shaped us', accent: 'shaped' },
     missionTitle: 'Leading through clinical excellence',
     missionAccent: 'and empathy.',
     missionBody:
@@ -40,6 +89,9 @@ export const seedSettings = {
     primaryImage: SeedImage.CriticalCare,
     secondaryImage: SeedImage.Cardiology,
   },
+  [SettingKey.HomeHeadings]: HOME_HEADINGS,
+  [SettingKey.SpecialitiesHero]: SPECIALITIES_HERO,
+  [SettingKey.ContactHero]: CONTACT_HERO,
 } as const
 
 export const seedHeroSlides = [
@@ -51,6 +103,9 @@ export const seedHeroSlides = [
     titleAccent: null,
     body: 'Experienced specialists, modern facilities and an emergency team that never closes — all under one roof, close to home.',
     image: SeedImage.Banner,
+    // Top-right corner stays in view (keeps the photo's watermark cropped out)
+    imageFocusX: 100,
+    imageFocusY: 0,
     ctas: [
       { label: 'Call us', action: LinkAction.Call },
       { label: 'Emergency', action: LinkAction.Emergency },

@@ -1,12 +1,15 @@
 import 'server-only'
 import { eq } from 'drizzle-orm'
+import type { Metadata } from 'next'
 import { cacheLife, cacheTag } from 'next/cache'
+import { ICONS } from '@/constants/seo'
 import { db } from '@/db'
 import { settings } from '@/db/schema'
 import { CacheTag } from '@/enums/cache'
 import { SettingKey } from '@/enums/content'
 import { settingSchemas } from '@/schemas/settings'
 import { getImages, pickImage } from '@/server/content/media'
+import { publicUrl } from '@/server/storage'
 import type { AboutIntro } from '@/types/content'
 import type { SettingValue, SiteSettings } from '@/types/settings'
 
@@ -33,7 +36,14 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     getSetting(SettingKey.Hours),
     getSetting(SettingKey.Socials),
   ])
-  return { branding, contact, hours, socials }
+  const logo = pickImage(await getImages([branding.logoImageId]), branding.logoImageId)
+  return { branding, contact, hours, socials, logoSrc: logo?.src ?? null }
+}
+
+/** Browser-tab and home-screen icons: the ones made from the uploaded logo, or the built-in ones. */
+export async function getSiteIcons(): Promise<Metadata['icons']> {
+  const { icons } = await getSetting(SettingKey.Branding)
+  return icons ? { icon: publicUrl(icons.favicon), apple: publicUrl(icons.apple) } : ICONS
 }
 
 export async function getAboutIntro(): Promise<AboutIntro> {

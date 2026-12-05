@@ -28,7 +28,7 @@ export const CONTENT_MODULES: readonly AdminModule[] = [
 
 const ALL_LEVELS: readonly AccessLevel[] = [AccessLevel.None, AccessLevel.View, AccessLevel.Edit]
 
-/** Levels that make sense per module: everyone sees the overview; the activity log is read-only. */
+/** Levels that make sense per module: everyone sees the home screen; the activity log is read-only. */
 export const MODULE_ACCESS_OPTIONS: Record<AdminModule, readonly AccessLevel[]> = {
   ...(Object.fromEntries(Object.values(AdminModule).map((module) => [module, ALL_LEVELS])) as Record<
     AdminModule,
