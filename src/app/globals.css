@@ -128,6 +128,8 @@
   html {
     @apply scroll-smooth antialiased;
     scroll-padding-top: 6rem;
+    /* No rubber-band bounce past the header / footer (macOS, iOS) — the page stays put at either end */
+    overscroll-behavior-y: none;
   }
 
   body {
