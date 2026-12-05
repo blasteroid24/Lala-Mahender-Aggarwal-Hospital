@@ -72,7 +72,8 @@ export const MEDIA_COPY = {
   description:
     'Every photo the website can use. Images in use can’t be deleted — replace them where they’re used first.',
   filters: 'Show',
-  open: (name: string) => `Open ${name}`,
+  /** Read before an image's name on its tile ("Open logo.jpeg"); the visible text stays just the name. */
+  openPrefix: 'Open',
   inBin: 'In the bin',
   readOnly: 'You can view images but not change them.',
   inUseNote: 'In use on the website, so it can’t be deleted.',

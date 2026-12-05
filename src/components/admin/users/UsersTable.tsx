@@ -97,6 +97,10 @@ const FILTERS: DataTableFilter[] = [
   },
 ]
 
+// Module-level so the table gets the same functions on every render
+const getRowId = (user: AdminUser) => user.id
+const renderExpanded = (user: AdminUser) => <UserPermissionsSummary user={user} />
+
 /** Users screen: everyone who can sign in, with filters, row actions and per-user permissions. */
 export function UsersTable({ users, currentUserId }: UsersTableProps) {
   const columns = useMemo(() => columnsFor(currentUserId), [currentUserId])
@@ -104,11 +108,11 @@ export function UsersTable({ users, currentUserId }: UsersTableProps) {
     <DataTable
       data={users}
       columns={columns}
-      getRowId={(user) => user.id}
+      getRowId={getRowId}
       searchPlaceholder={USERS_COPY.searchPlaceholder}
       filters={FILTERS}
       toolbarAction={<InviteUserDialog />}
-      renderExpanded={(user) => <UserPermissionsSummary user={user} />}
+      renderExpanded={renderExpanded}
     />
   )
 }

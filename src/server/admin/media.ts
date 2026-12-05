@@ -109,9 +109,9 @@ export async function imagesAreLive(executor: DbExecutor, ids: (string | null)[]
 }
 
 /** A fresh key under uploads/ and a presigned URL the browser PUTs the file to. */
-export async function createUploadTarget(contentType: string) {
+export async function createUploadTarget(contentType: string, bytes: number) {
   const key = `${MEDIA_UPLOAD_PREFIX}/${randomUUID()}`
-  return { key, url: await presignPut(key, contentType), contentType }
+  return { key, url: await presignPut(key, contentType, bytes), contentType }
 }
 
 /** Deletes an image's stored files (original + variants) — after a replace, or when the bin is emptied. */

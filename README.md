@@ -131,6 +131,34 @@ Every change is recorded in the activity log.
 Emails are React Email templates in `src/emails/`, sent through Resend in production (`MAIL_DRIVER=resend`) and
 Mailpit locally.
 
+## Testing
+
+```bash
+pnpm test                 # unit tests (Vitest): permissions, schemas, phone numbers, slugs, security headers
+pnpm exec playwright install chromium   # once
+E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… pnpm e2e   # end-to-end + accessibility (needs pnpm infra:up and pnpm dev)
+```
+
+`pnpm e2e` covers the invite → set password → edit → website journey (emails are read from Mailpit), password-reset
+and deactivation sign-out, permission denial, image upload, the security headers, that no admin code loads on the
+public site, and an axe WCAG 2.1 AA audit of the public pages and the admin in both themes. It clears the local
+rate-limit counters first and refuses to run unless `APP_ENV=development`. Each run leaves one deactivated
+`e2e-admin-…@lmah.local` user and one image in the media bin.
+
+## Security and recovery
+
+- Security headers (CSP, HSTS, framing, referrer, permissions) are set in `src/lib/security-headers.ts`; the admin is
+  also sent `X-Robots-Tag: noindex`.
+- Sign-in, password reset and two-step codes are rate-limited by Better Auth; invite acceptance, the set-up link and
+  uploads by the app (`src/server/rate-limit.ts`). Limits are stored in the database, so they hold across servers.
+- Server errors are logged as one JSON line tagged `server-error` (Vercel → Logs). The error page shows the same
+  reference number.
+- **Database**: restore with Neon point-in-time restore (Neon console → Branches → Restore, or restore to a new
+  branch and point `DATABASE_URL` at it). Check the project's history-retention window in stage 7.
+- **Content mistakes**: every content item keeps its last 10 versions — use History in the editor to restore.
+- **Images**: deleted images stay in the media bin for 30 days and can be restored from Photos → Bin. Image files are
+  never overwritten in place (new files get new names), so a restored database row still finds its files.
+
 ## Project structure
 
 ```

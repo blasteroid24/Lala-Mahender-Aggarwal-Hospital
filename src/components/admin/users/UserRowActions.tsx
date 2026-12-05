@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Ellipsis, KeyRound, Mail, MailX, UserCheck, UserX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,8 +19,9 @@ import { deactivateUser, reactivateUser, resendInvite, revokeInvite } from '@/se
 import type { UserRowActionsProps } from '@/types/admin/users'
 import { EditUserAccessDialog } from './EditUserAccessDialog'
 
-/** The "…" menu on each user row. Your own row has no menu — you can't change or deactivate yourself. */
-export function UserRowActions({ user, isSelf }: UserRowActionsProps) {
+/** The "…" menu on each user row. Your own row has no menu — you can't change or deactivate yourself. Memoised:
+ *  the table re-renders every cell on each search keystroke, but a row's user only changes after a save. */
+export const UserRowActions = memo(function UserRowActions({ user, isSelf }: UserRowActionsProps) {
   const [isAccessOpen, setIsAccessOpen] = useState(false)
   const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
   const [isRevokeOpen, setIsRevokeOpen] = useState(false)
@@ -89,4 +90,4 @@ export function UserRowActions({ user, isSelf }: UserRowActionsProps) {
       />
     </div>
   )
-}
+})

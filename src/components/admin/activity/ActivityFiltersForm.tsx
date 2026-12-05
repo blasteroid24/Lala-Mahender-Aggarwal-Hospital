@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,10 +24,14 @@ export function ActivityFiltersForm({ filters, users }: ActivityFiltersFormProps
   const [scope, setScope] = useState<string>(filters.scope ?? ALL_FILTER_VALUE)
   const [from, setFrom] = useState(filters.from ?? '')
   const [to, setTo] = useState(filters.to ?? '')
-  const userItems = [
-    { value: ALL_FILTER_VALUE, label: ACTIVITY_COPY.filters.allUsers },
-    ...users.map((user) => ({ value: user.id, label: user.name })),
-  ]
+  // Stable for the Select, which looks labels up in it
+  const userItems = useMemo(
+    () => [
+      { value: ALL_FILTER_VALUE, label: ACTIVITY_COPY.filters.allUsers },
+      ...users.map((user) => ({ value: user.id, label: user.name })),
+    ],
+    [users],
+  )
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

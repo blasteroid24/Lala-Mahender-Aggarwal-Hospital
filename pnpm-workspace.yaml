@@ -3,3 +3,14 @@ onlyBuiltDependencies:
   - esbuild # tsx and drizzle-kit
 ignoredBuiltDependencies:
   - msw # pulled in by the shadcn CLI, not used at runtime
+
+# Patched versions of vulnerable transitive dependencies (stage-6 `pnpm audit`); drop each once its parent ships it.
+overrides:
+  fast-uri: '>=3.1.9' # via @hookform/resolvers > ajv
+  browserslist: '>=4.28.7' # via next > styled-jsx (build time)
+  source-map-js: '>=1.2.2' # via next > postcss (build time)
+  # Same-major patches for dev tooling (eslint, Next's browser data)
+  cross-spawn@7: ^7.1.2
+  brace-expansion@5: ^5.1.2
+  baseline-browser-mapping@2: ^2.11.42
+  '@babel/core@7': ^7.29.6

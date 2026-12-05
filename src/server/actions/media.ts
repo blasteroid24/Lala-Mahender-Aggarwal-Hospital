@@ -2,6 +2,7 @@
 
 import 'server-only'
 import { eq } from 'drizzle-orm'
+import { z } from 'zod'
 import { forbidden, unauthorized } from 'next/navigation'
 import { refresh } from 'next/cache'
 import { ACTIVITY_SUMMARIES } from '@/constants/admin/activity'
@@ -12,6 +13,7 @@ import { db } from '@/db'
 import { media } from '@/db/schema'
 import { AccessLevel, ActionStatus, ActivityAction, AdminModule } from '@/enums/admin'
 import { CacheTag } from '@/enums/cache'
+import { RateLimitScope } from '@/enums/rate-limit'
 import { hasAccess } from '@/lib/permissions'
 import { finaliseUploadSchema, mediaAltSchema, mediaIdSchema, requestUploadSchema } from '@/schemas/media'
 import { logActivity } from '@/server/admin/activity'
@@ -26,7 +28,8 @@ import {
 import { getCurrentAdmin, needsTwoFactorSetup, requireActionPermission } from '@/server/auth/session'
 import { revalidateContent } from '@/server/content/revalidate'
 import { processImage, sniffImage } from '@/server/media/process'
-import { deleteObject, getObjectBytes } from '@/server/storage'
+import { deleteObject, getObjectBytes, getObjectSize } from '@/server/storage'
+import { withinRateLimit } from '@/server/rate-limit'
 import type { ActionResult } from '@/types/admin/actions'
 import type { CurrentAdmin } from '@/types/admin/auth'
 import type {
@@ -57,16 +60,20 @@ async function requireUploader(module: AdminModule): Promise<CurrentAdmin> {
 }
 
 /** Images for the picker: anyone who can edit a section with images may browse them. */
-export async function getPickerMedia(module: AdminModule): Promise<PickerMediaResult> {
-  await requireUploader(module)
+export async function getPickerMedia(input: AdminModule): Promise<PickerMediaResult> {
+  await requireUploader(z.enum(AdminModule).parse(input))
   return { items: await listPickerMedia() }
 }
 
 export async function requestUpload(input: RequestUploadInput): Promise<UploadTargetResult> {
   const parsed = requestUploadSchema.safeParse(input)
   if (!parsed.success) return failure(parsed.error.issues[0]?.message ?? MEDIA_MESSAGES.wrongType)
-  await requireUploader(parsed.data.module)
-  return { ...ok(MEDIA_MESSAGES.uploaded), target: await createUploadTarget(parsed.data.contentType) }
+  const admin = await requireUploader(parsed.data.module)
+  if (!(await withinRateLimit(RateLimitScope.Upload, admin.id))) return failure(ACTION_MESSAGES.tooMany)
+  return {
+    ...ok(MEDIA_MESSAGES.uploaded),
+    target: await createUploadTarget(parsed.data.contentType, parsed.data.bytes),
+  }
 }
 
 /** Reads the file the browser uploaded, checks what it really is, makes the WebP sizes and saves the image. */
@@ -77,15 +84,21 @@ export async function finaliseUpload(input: FinaliseUploadInput): Promise<Upload
   const admin = replaceId
     ? await requireActionPermission(AdminModule.Media, AccessLevel.Edit)
     : await requireUploader(module)
+  if (!(await withinRateLimit(RateLimitScope.Upload, admin.id))) return failure(ACTION_MESSAGES.tooMany)
 
   let file: Uint8Array
   try {
+    // Check the size before downloading: the browser could have sent more than it said it would
+    const size = await getObjectSize(key)
+    if (size > MEDIA_MAX_BYTES) {
+      await deleteObject(key)
+      return failure(MEDIA_MESSAGES.tooBig)
+    }
     file = await getObjectBytes(key)
   } catch {
     return failure(MEDIA_MESSAGES.uploadMissing)
   }
   try {
-    if (file.byteLength > MEDIA_MAX_BYTES) return failure(MEDIA_MESSAGES.tooBig)
     const sniffed = await sniffImage(file)
     if (!sniffed) return failure(MEDIA_MESSAGES.wrongType)
     if (Math.min(sniffed.width, sniffed.height) < MEDIA_MIN_SIDE_PX) return failure(MEDIA_MESSAGES.tooSmall)

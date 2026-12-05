@@ -28,8 +28,14 @@ export function UploadDropzone({ module, replaceId, isSingle = false, onUploaded
   useEffect(() => {
     queueRef.current = queue
   }, [queue])
-  // Free the preview URLs of whatever is still queued when the dialog closes
-  useEffect(() => () => queueRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl)), [])
+  // Free the preview URLs of whatever is still queued when the dialog closes. Next also runs this when it hides the
+  // screen (<Activity>) and keeps the queue, so coming back makes fresh previews from the kept files.
+  useEffect(() => {
+    if (queueRef.current.length) {
+      setQueue((current) => current.map((item) => ({ ...item, previewUrl: URL.createObjectURL(item.file) })))
+    }
+    return () => queueRef.current.forEach((item) => URL.revokeObjectURL(item.previewUrl))
+  }, [])
 
   function removeFromQueue(id: string) {
     setQueue((current) =>

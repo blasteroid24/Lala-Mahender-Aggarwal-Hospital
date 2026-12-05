@@ -25,7 +25,7 @@ import {
 import { SETTING_CONFIG, settingImageIds, withDerivedFields, writeSetting } from '@/server/admin/content/settings'
 import { ensureBaseline, findVersion, listVersions, recordVersion } from '@/server/admin/content/versions'
 import { imagesAreLive } from '@/server/admin/media'
-import { requireActionPermission } from '@/server/auth/session'
+import { requireActionAdmin, requireActionPermission } from '@/server/auth/session'
 import { readSetting } from '@/server/content/settings'
 import { revalidateContent } from '@/server/content/revalidate'
 import type { ActionResult } from '@/types/admin/actions'
@@ -281,6 +281,8 @@ export async function getVersions(input: VersionsQuery): Promise<VersionEntry[]>
 }
 
 export async function restoreVersion(input: { id: string }): Promise<ActionResult> {
+  // Signed in before anything is looked up; the section's own permission is checked once it's known
+  await requireActionAdmin()
   const parsed = versionIdSchema.safeParse(input)
   if (!parsed.success) return failure(ACTION_MESSAGES.failed)
   const version = await findVersion(parsed.data.id)

@@ -69,7 +69,7 @@ export function SiteHeader({ settings, links }: SiteHeaderProps) {
       {/* Main header */}
       <header className="sticky top-0 z-50 border-b border-navy-100 bg-white">
         <div className={cn(container, 'flex h-[72px] items-center justify-between gap-4')}>
-          <Link href={AppRoute.Home} className="flex min-w-0 items-center gap-3" aria-label={`${branding.name} — home`}>
+          <Link href={AppRoute.Home} className="flex min-w-0 items-center gap-3">
             <LogoMark className="size-12" src={settings.logoSrc} />
             <span className="min-w-0 leading-tight">
               <span className="block font-montserrat text-[15px] font-semibold text-navy-900 sm:hidden">

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { ListPlus, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/admin/ConfirmDialog'
@@ -45,21 +45,56 @@ export function ListEditor<E extends ListEntity>({
   const { run, isPending } = useAdminAction()
   const labels = LIST_LABELS[entity]
 
-  const ordered = pendingOrder ? pendingOrder.flatMap((id) => items.filter((item) => item.id === id)) : items
-  const rows = ordered.map((item) => ({ ...item, label: summarize(item.values).title }))
   const visibleCount = items.filter((item) => item.isActive).length
   const editingItem = editing && editing !== NEW_ITEM ? (items.find((item) => item.id === editing) ?? null) : null
 
-  function reorder(next: typeof rows) {
-    const ids = next.map((row) => row.id)
-    setPendingOrder(ids)
-    run(
-      reorderList,
-      { entity, ids },
-      () => setPendingOrder(null),
-      () => setPendingOrder(null),
-    )
-  }
+  // Each row's summary, handlers and history button are built once per list change, so the memoised ListRow
+  // skips re-rendering when only the dialogs' state changes
+  const rows = useMemo(() => {
+    const ordered = pendingOrder ? pendingOrder.flatMap((id) => items.filter((item) => item.id === id)) : items
+    return ordered.map((item) => {
+      const summary = summarize(item.values)
+      return {
+        ...item,
+        label: summary.title,
+        summary,
+        onToggle: (isActive: boolean) => run(setListItemActive, { entity, id: item.id, isActive }),
+        onEdit: () => setEditing(item.id),
+        onDelete: () => setToDelete(item),
+        history: <HistoryButton entity={entity} entityId={item.id} name={summary.title} canRestore={canEdit} />,
+      }
+    })
+  }, [pendingOrder, items, summarize, run, entity, canEdit])
+
+  const reorder = useCallback(
+    (next: typeof rows) => {
+      const ids = next.map((row) => row.id)
+      setPendingOrder(ids)
+      run(
+        reorderList,
+        { entity, ids },
+        () => setPendingOrder(null),
+        () => setPendingOrder(null),
+      )
+    },
+    [run, entity],
+  )
+
+  const renderRow = useCallback(
+    (row: (typeof rows)[number]) => (
+      <ListRow
+        summary={row.summary}
+        isActive={row.isActive}
+        canEdit={canEdit}
+        isPending={isPending}
+        onToggle={row.onToggle}
+        onEdit={row.onEdit}
+        onDelete={row.onDelete}
+        history={row.history}
+      />
+    ),
+    [canEdit, isPending],
+  )
 
   return (
     <section
@@ -94,23 +129,7 @@ export function ListEditor<E extends ListEntity>({
       ) : (
         <>
           {canEdit && items.length > 1 && <p className="text-xs text-muted-foreground">{EDITOR_COPY.dragHint}</p>}
-          <SortableList
-            items={rows}
-            onReorder={reorder}
-            isDisabled={!canEdit || isPending}
-            renderItem={(row) => (
-              <ListRow
-                summary={summarize(row.values)}
-                isActive={row.isActive}
-                canEdit={canEdit}
-                isPending={isPending}
-                onToggle={(isActive) => run(setListItemActive, { entity, id: row.id, isActive })}
-                onEdit={() => setEditing(row.id)}
-                onDelete={() => setToDelete(row)}
-                history={<HistoryButton entity={entity} entityId={row.id} name={row.label} canRestore={canEdit} />}
-              />
-            )}
-          />
+          <SortableList items={rows} onReorder={reorder} isDisabled={!canEdit || isPending} renderItem={renderRow} />
         </>
       )}
       {footer}

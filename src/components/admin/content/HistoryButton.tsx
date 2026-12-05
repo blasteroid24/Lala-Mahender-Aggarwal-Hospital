@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useMemo, useState, useTransition } from 'react'
 import { History, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -50,7 +50,11 @@ export function HistoryButton({ entity, entityId, name, isWide = false, canResto
     startLoading(async () => setVersions(await getVersions({ entity, entityId })))
   }
 
-  const live = versions?.[0]
+  // What each older version changes compared with the live one — diffed once per fetch, not on every render
+  const changesByVersion = useMemo(() => {
+    const live = versions?.[0]
+    return versions?.map((version, index) => (live && index > 0 ? diffSnapshots(version.snapshot, live.snapshot) : []))
+  }, [versions])
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -81,7 +85,7 @@ export function HistoryButton({ entity, entityId, name, isWide = false, canResto
           {versions?.length === 0 && <p className="text-sm text-muted-foreground">{HISTORY_COPY.empty}</p>}
           <ol className="flex flex-col gap-3">
             {versions?.map((version, index) => {
-              const changes = live && index > 0 ? diffSnapshots(version.snapshot, live.snapshot) : []
+              const changes = changesByVersion?.[index] ?? []
               return (
                 <li key={version.id} className="rounded-xl border border-glass-border bg-glass-1 p-3">
                   <div className="flex items-start justify-between gap-2">

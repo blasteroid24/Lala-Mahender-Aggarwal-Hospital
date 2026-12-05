@@ -5,19 +5,21 @@ import { randomUUID } from 'node:crypto'
 import { eq } from 'drizzle-orm'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { AUTH_ERROR_MESSAGES, INVITE_PROBLEMS } from '@/constants/admin/auth'
+import { ACTION_MESSAGES, AUTH_ERROR_MESSAGES, INVITE_PROBLEMS } from '@/constants/admin/auth'
 import { USERS_COPY } from '@/constants/admin/users'
 import { db } from '@/db'
 import { user } from '@/db/schema'
 import { env } from '@/env'
 import { ActionStatus, AdminRoute, AdminSearchParam, LoginNotice, RolePreset } from '@/enums/admin'
 import { SettingKey } from '@/enums/content'
+import { RateLimitScope } from '@/enums/rate-limit'
 import { presetPermissions } from '@/lib/permissions'
 import { acceptInviteSchema } from '@/schemas/admin-users'
 import { acceptInvite, deliverInvite, issueInvite } from '@/server/admin/invites'
 import { findUserIdByEmail, hasActiveSuperAdmin, hasPassword, savePermissions } from '@/server/admin/users'
 import { auth } from '@/server/auth/auth'
 import { getSetting } from '@/server/content/settings'
+import { clientIp, withinRateLimit } from '@/server/rate-limit'
 import type { ActionResult } from '@/types/admin/actions'
 
 /**
@@ -25,6 +27,9 @@ import type { ActionResult } from '@/types/admin/actions'
  * only ever goes to SUPER_ADMIN_EMAIL, so asking gains nothing. Rate-limited like invites.
  */
 export async function claimSuperAdmin(): Promise<ActionResult> {
+  if (!(await withinRateLimit(RateLimitScope.ClaimSuperAdmin, await clientIp()))) {
+    return { status: ActionStatus.Error, message: ACTION_MESSAGES.tooMany }
+  }
   const email = env.SUPER_ADMIN_EMAIL?.toLowerCase()
   if (!email || (await hasActiveSuperAdmin()))
     return { status: ActionStatus.Error, message: AUTH_ERROR_MESSAGES.generic }
@@ -63,6 +68,9 @@ export async function acceptInviteAction(input: unknown): Promise<ActionResult> 
   const parsed = acceptInviteSchema.safeParse(input)
   if (!parsed.success) {
     return { status: ActionStatus.Invalid, message: parsed.error.issues[0]?.message ?? AUTH_ERROR_MESSAGES.generic }
+  }
+  if (!(await withinRateLimit(RateLimitScope.AcceptInvite, await clientIp()))) {
+    return { status: ActionStatus.Error, message: ACTION_MESSAGES.tooMany }
   }
   const { token, name, password } = parsed.data
   const result = await acceptInvite(token, name, password)

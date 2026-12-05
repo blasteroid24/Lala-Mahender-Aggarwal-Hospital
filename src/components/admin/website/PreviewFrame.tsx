@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { PREVIEW_SCROLL_RETRY_MS, PREVIEW_WIDTH_PX } from '@/constants/admin/website'
 import type { PreviewFrameProps } from '@/types/admin/website'
 
@@ -21,12 +21,18 @@ export function PreviewFrame({ src, anchor, device, title }: PreviewFrameProps) 
 
   // The site resets the scroll position while it starts up, so the URL's #anchor isn't enough: scroll the
   // (same-origin) page to the section once it has loaded, and again shortly after
-  const scrollToSection = (frame: HTMLIFrameElement) => {
-    const scroll = () => frame.contentDocument?.getElementById(anchor ?? '')?.scrollIntoView({ block: 'start' })
-    if (!anchor) return
-    scroll()
-    window.setTimeout(scroll, PREVIEW_SCROLL_RETRY_MS)
-  }
+  const retryRef = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(retryRef.current), [])
+  const scrollToSection = useCallback(
+    (frame: HTMLIFrameElement) => {
+      if (!anchor) return
+      const scroll = () => frame.contentDocument?.getElementById(anchor)?.scrollIntoView({ block: 'start' })
+      scroll()
+      window.clearTimeout(retryRef.current)
+      retryRef.current = window.setTimeout(scroll, PREVIEW_SCROLL_RETRY_MS)
+    },
+    [anchor],
+  )
 
   const width = PREVIEW_WIDTH_PX[device]
   const scale = box.width ? Math.min(1, box.width / width) : 1

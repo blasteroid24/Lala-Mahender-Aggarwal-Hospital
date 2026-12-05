@@ -2,6 +2,8 @@
  * Authentication limits and lifetimes (D-012 – D-015, D-032). No path-alias imports: src/env.ts loads this file
  * from next.config.ts.
  */
+import { RateLimitScope } from '../enums/rate-limit'
+
 export const MS_PER_SECOND = 1000
 const SECONDS_PER_MINUTE = 60
 const SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE
@@ -36,6 +38,16 @@ export const AUTH_RATE_LIMIT = {
   passwordReset: { window: SECONDS_PER_HOUR, max: 5 },
   twoFactor: { window: 10 * SECONDS_PER_MINUTE, max: 10 },
 } as const
+
+/** Limits on server actions that Better Auth's own limiter doesn't cover (stage 6). */
+export const ACTION_RATE_LIMITS: Record<RateLimitScope, { window: number; max: number }> = {
+  [RateLimitScope.AcceptInvite]: { window: 10 * SECONDS_PER_MINUTE, max: 10 },
+  [RateLimitScope.ClaimSuperAdmin]: { window: SECONDS_PER_HOUR, max: 5 },
+  [RateLimitScope.Upload]: { window: 10 * SECONDS_PER_MINUTE, max: 120 },
+}
+
+/** Rate-limit rows written by the app (not Better Auth) start with this, so the two never share a key. */
+export const ACTION_RATE_LIMIT_KEY_PREFIX = 'action'
 
 /** Better Auth's API is mounted here (src/app/api/auth/[...all]/route.ts). */
 export const AUTH_API_BASE_PATH = '/api/auth'

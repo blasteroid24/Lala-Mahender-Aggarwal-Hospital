@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { TEXT_LIMITS } from '@/constants/content'
+import { SITE_PATH_PATTERN, TEXT_LIMITS } from '@/constants/content'
 import { CONTENT_MESSAGES } from '@/constants/validation'
 import { formatIndianPhone, whatsappDigits } from '@/lib/phone'
 
@@ -14,7 +14,7 @@ export const optionalText = (max: number) => z.string().trim().max(max, CONTENT_
 export const imageIdSchema = z.uuid().nullable()
 
 /** A page on this site, e.g. "/about" or "/#facilities". */
-export const sitePathSchema = z.string().trim().startsWith('/', CONTENT_MESSAGES.path)
+export const sitePathSchema = z.string().trim().regex(SITE_PATH_PATTERN, CONTENT_MESSAGES.path)
 
 /** Stored as "+91 98765 43210" whatever the editor typed. */
 export const indianPhoneSchema = z

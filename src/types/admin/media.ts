@@ -45,3 +45,6 @@ export type MediaDetailSheetProps = {
 }
 
 export type MediaDetailsProps = Omit<MediaDetailSheetProps, 'item'> & { item: MediaLibraryItem }
+
+/** One image in the library grid; `onOpen` gets its id. */
+export type MediaTileProps = { item: MediaLibraryItem; onOpen: (id: string) => void }

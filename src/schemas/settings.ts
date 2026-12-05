@@ -14,7 +14,7 @@ import {
 } from './fields'
 
 /** Blank hides the icon; "#" is a placeholder until the client shares the real profile. */
-const socialUrlSchema = z.union([z.url(CONTENT_MESSAGES.socialUrl), z.literal(''), z.literal('#')], {
+const socialUrlSchema = z.union([z.httpUrl(CONTENT_MESSAGES.socialUrl), z.literal(''), z.literal('#')], {
   error: CONTENT_MESSAGES.socialUrl,
 })
 
@@ -41,7 +41,8 @@ export const contactSettingsSchema = z.object({
   whatsapp: whatsappNumberSchema,
   email: z.email(CONTENT_MESSAGES.email),
   address: requiredText(TEXT_LIMITS.line),
-  mapsUrl: z.url(CONTENT_MESSAGES.url),
+  // http(s) only: z.url() would also accept javascript: links
+  mapsUrl: z.httpUrl(CONTENT_MESSAGES.url),
 })
 
 export const hoursSettingsSchema = z.object({

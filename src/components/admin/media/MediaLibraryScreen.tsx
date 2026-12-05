@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ImageIcon, Search, Upload } from 'lucide-react'
 import { EmptyState } from '@/components/admin/EmptyState'
 import { StatusPill } from '@/components/admin/StatusPill'
@@ -11,9 +11,9 @@ import { MEDIA_COPY, MEDIA_FILTER_LABELS, MEDIA_FORM_IDS } from '@/constants/adm
 import { AdminModule, StatusTone } from '@/enums/admin'
 import { MediaFilter } from '@/enums/media'
 import { matchesMediaFilter, matchesMediaSearch } from '@/lib/media'
-import { cn } from '@/lib/utils'
 import type { MediaLibraryScreenProps } from '@/types/admin/editors'
 import { MediaDetailSheet } from './MediaDetailSheet'
+import { MediaTile } from './MediaTile'
 import { UploadDropzone } from './UploadDropzone'
 
 export function MediaLibraryScreen({ items, canEdit }: MediaLibraryScreenProps) {
@@ -22,8 +22,8 @@ export function MediaLibraryScreen({ items, canEdit }: MediaLibraryScreenProps) 
   const [openId, setOpenId] = useState<string | null>(null)
   const [isUploadOpen, setUploadOpen] = useState(false)
 
-  const pool = items.filter((item) => matchesMediaFilter(item, filter))
-  const shown = pool.filter((item) => matchesMediaSearch(item, query))
+  const pool = useMemo(() => items.filter((item) => matchesMediaFilter(item, filter)), [items, filter])
+  const shown = useMemo(() => pool.filter((item) => matchesMediaSearch(item, query)), [pool, query])
   // Looked up from the latest props, so the sheet shows saved changes straight away
   const open = items.find((item) => item.id === openId) ?? null
 
@@ -93,36 +93,7 @@ export function MediaLibraryScreen({ items, canEdit }: MediaLibraryScreenProps) 
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {shown.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                aria-label={MEDIA_COPY.open(item.name)}
-                onClick={() => setOpenId(item.id)}
-                className="group flex w-full flex-col overflow-hidden rounded-xl border border-glass-border bg-glass-1 text-left transition-colors hover:border-primary/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-              >
-                <img
-                  src={item.src}
-                  alt=""
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  className={cn('aspect-[4/3] w-full object-cover', item.deletedAt && 'opacity-50 grayscale')}
-                />
-                <span className="flex flex-col gap-1 p-2.5">
-                  <span className="truncate text-xs font-medium">{item.name}</span>
-                  <span className="flex flex-wrap gap-1">
-                    {item.deletedAt ? (
-                      <StatusPill tone={StatusTone.Danger}>{MEDIA_COPY.inBin}</StatusPill>
-                    ) : (
-                      !item.usage.length && (
-                        <StatusPill tone={StatusTone.Neutral}>{MEDIA_FILTER_LABELS[MediaFilter.Unused]}</StatusPill>
-                      )
-                    )}
-                    {!item.alt.trim() && <StatusPill tone={StatusTone.Warning}>{MEDIA_COPY.missingAlt}</StatusPill>}
-                  </span>
-                </span>
-              </button>
-            </li>
+            <MediaTile key={item.id} item={item} onOpen={setOpenId} />
           ))}
         </ul>
       )}

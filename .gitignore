@@ -48,3 +48,6 @@ coverage/
 
 # Planning notes are local only
 docs/
+/e2e/.auth/
+/test-results/
+/playwright-report/

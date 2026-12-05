@@ -1,5 +1,6 @@
 import 'server-only'
 import { eq } from 'drizzle-orm'
+import { io } from 'next/cache'
 import { headers } from 'next/headers'
 import { forbidden, redirect, unauthorized } from 'next/navigation'
 import { cache } from 'react'
@@ -18,7 +19,10 @@ import { auth } from './auth'
 
 /** The signed-in admin, or null. Deactivated users count as signed out. Cached for the length of one request. */
 export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin | null> => {
-  const session = await auth.api.getSession({ headers: await headers() })
+  const requestHeaders = await headers()
+  // Session checks read the clock (expiry): mark them request-time I/O so Cache Components never prerenders them
+  await io()
+  const session = await auth.api.getSession({ headers: requestHeaders })
   if (!session) return null
   const [row] = await db
     .select({

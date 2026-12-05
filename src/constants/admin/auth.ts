@@ -140,6 +140,7 @@ export const TWO_FACTOR_COPY = {
 export const ACTION_MESSAGES = {
   forbidden: 'You don’t have permission to do that.',
   failed: 'That didn’t work. Please try again.',
+  tooMany: 'Too many attempts. Please wait a few minutes and try again.',
 } as const
 
 /** Name shown next to the account in the authenticator app. */

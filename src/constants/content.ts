@@ -46,4 +46,10 @@ export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const SPECIALITY_HIGHLIGHTS_MAX = 8
 
 /** Links allowed inside rich text: web, email, phone, or a path on this site. */
-export const RICH_TEXT_LINK_PATTERN = /^(https?:\/\/|mailto:|tel:|\/|#)/
+export const RICH_TEXT_LINK_PATTERN = /^(https?:\/\/|mailto:|tel:|\/(?![/\\])|#)/
+
+/** An http(s) link — opened in a new tab. */
+export const WEB_LINK_PATTERN = /^https?:\/\//
+
+/** A path on this site: starts with one "/" ("//host" and "/\host" would take visitors to another site). */
+export const SITE_PATH_PATTERN = /^\/(?![/\\])/

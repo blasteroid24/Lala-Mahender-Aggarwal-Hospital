@@ -1,5 +1,6 @@
 'use client'
 
+import { memo } from 'react'
 import { Pencil, Trash2, Eye } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
@@ -9,8 +10,18 @@ import { StatusTone } from '@/enums/admin'
 import { cn } from '@/lib/utils'
 import type { ListRowProps } from '@/types/admin/editor'
 
-/** One item of a content list: thumbnail, name, show/hide switch, edit, history and delete. */
-export function ListRow({ summary, isActive, canEdit, isPending, onToggle, onEdit, onDelete, history }: ListRowProps) {
+/** One item of a content list: thumbnail, name, show/hide switch, edit, history and delete. Memoised: ListEditor
+ *  keeps each row's props stable, so opening a dialog doesn't re-render the whole list. */
+export const ListRow = memo(function ListRow({
+  summary,
+  isActive,
+  canEdit,
+  isPending,
+  onToggle,
+  onEdit,
+  onDelete,
+  history,
+}: ListRowProps) {
   const { title, subtitle, thumbnail } = summary
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -66,4 +77,4 @@ export function ListRow({ summary, isActive, canEdit, isPending, onToggle, onEdi
       </div>
     </div>
   )
-}
+})

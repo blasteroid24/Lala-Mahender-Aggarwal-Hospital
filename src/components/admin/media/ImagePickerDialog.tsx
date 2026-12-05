@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useMemo, useState, useTransition } from 'react'
 import { Check, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -44,7 +44,7 @@ export function ImagePickerDialog({ open, onOpenChange, module, onPick }: ImageP
     onOpenChange(false)
   }
 
-  const visible = (items ?? []).filter((item) => matchesMediaSearch(item, query))
+  const visible = useMemo(() => (items ?? []).filter((item) => matchesMediaSearch(item, query)), [items, query])
 
   return (
     <Dialog

@@ -1,5 +1,6 @@
 'use client'
 
+import { useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LogOut } from 'lucide-react'
@@ -32,17 +33,22 @@ export function AdminSidebar({ brandName, allowedRoutes }: AdminSidebarProps) {
   const { setOpenMobile } = useSidebar()
   const signOut = useSignOut()
   // The mobile drawer stays open across client navigations unless a link closes it
-  const closeDrawer = () => setOpenMobile(false)
-  const sections = ADMIN_NAV.map((section) => ({
-    ...section,
-    entries: section.entries
-      .map((entry) =>
-        isNavParent(entry)
-          ? { ...entry, children: entry.children.filter((child) => allowedRoutes.includes(child.href)) }
-          : entry,
-      )
-      .filter((entry) => (isNavParent(entry) ? entry.children.length > 0 : allowedRoutes.includes(entry.href))),
-  })).filter((section) => section.entries.length > 0)
+  const closeDrawer = useCallback(() => setOpenMobile(false), [setOpenMobile])
+  // Rebuilt only when the user's access changes, not on every navigation
+  const sections = useMemo(
+    () =>
+      ADMIN_NAV.map((section) => ({
+        ...section,
+        entries: section.entries
+          .map((entry) =>
+            isNavParent(entry)
+              ? { ...entry, children: entry.children.filter((child) => allowedRoutes.includes(child.href)) }
+              : entry,
+          )
+          .filter((entry) => (isNavParent(entry) ? entry.children.length > 0 : allowedRoutes.includes(entry.href))),
+      })).filter((section) => section.entries.length > 0),
+    [allowedRoutes],
+  )
 
   return (
     <Sidebar collapsible="icon" variant="floating">

@@ -123,25 +123,28 @@ export function AboutPage({ intro, stats, values, milestones }: AboutPageProps) 
               />
             </div>
           </div>
-          <ol className="relative space-y-4 lg:col-span-8">
+          <div className="relative lg:col-span-8">
             <span
               className="absolute top-2 bottom-2 left-[27px] w-px bg-gradient-to-b from-brand-300 via-line to-transparent"
               aria-hidden="true"
             />
-            {milestones.map((m, i) => (
-              <Reveal key={m.id} delay={i * 0.05}>
-                <li className="relative flex gap-6">
-                  <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-4 border-white bg-brand-600 font-heading text-xs font-bold text-white shadow-glow">
-                    {m.year === 'Today' ? 'Now' : `'${m.year.slice(2)}`}
-                  </span>
-                  <div className="flex-1 rounded-3xl border border-line bg-white p-6 transition hover:shadow-soft">
-                    <p className="font-heading text-2xl font-bold text-brand-700">{m.year}</p>
-                    <p className="mt-1 text-ink-soft">{m.text}</p>
-                  </div>
+            {/* The line sits outside the list: an <ol> may only contain <li> */}
+            <ol className="relative space-y-4">
+              {milestones.map((m, i) => (
+                <li key={m.id}>
+                  <Reveal delay={i * 0.05} className="relative flex gap-6">
+                    <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border-4 border-white bg-brand-600 font-heading text-xs font-bold text-white shadow-glow">
+                      {m.year === 'Today' ? 'Now' : `'${m.year.slice(2)}`}
+                    </span>
+                    <div className="flex-1 rounded-3xl border border-line bg-white p-6 transition hover:shadow-soft">
+                      <p className="font-heading text-2xl font-bold text-brand-700">{m.year}</p>
+                      <p className="mt-1 text-ink-soft">{m.text}</p>
+                    </div>
+                  </Reveal>
                 </li>
-              </Reveal>
-            ))}
-          </ol>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     </>

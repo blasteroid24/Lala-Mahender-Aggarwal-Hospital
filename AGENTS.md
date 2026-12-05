@@ -109,6 +109,35 @@ src/
 - shadcn's CLI writes `import { cn } from "cn"` with this config — change it to `@/lib/utils` and don't install `cn`.
 - Prettier sorts admin classes against `admin.css` (override in `.prettierrc.json`).
 
+## Server, security and caching rules (stages 2–6)
+
+- **Server actions**: validate every input with zod (`safeParse`, even plain ids and enums), then check the session
+  and permission, then touch the database. Never trust a value the browser sends for a storage key, a module or a
+  user id. Actions reachable before sign-in, and uploads, count against `withinRateLimit` (`src/server/rate-limit.ts`,
+  limits in `ACTION_RATE_LIMITS`); Better Auth limits its own endpoints (`AUTH_RATE_LIMIT`).
+- **Links from content**: site paths use `sitePathSchema` (one leading "/", never "//" or "/\\"), web links use
+  `z.httpUrl()` — `z.url()` also accepts `javascript:`. Rich text is rendered by `RichText`, which re-checks every
+  link; never use `dangerouslySetInnerHTML` for stored content.
+- **Uploads**: presigned PUTs sign the declared size; the server checks the stored size (HEAD) before downloading,
+  sniffs the real format with sharp and re-encodes it. No SVG.
+- **Headers**: CSP, HSTS and friends come from `src/lib/security-headers.ts` (D-049). A new external origin (embed,
+  font, analytics) must be added there, with a reason — otherwise the browser blocks it.
+- **Caching**: public pages are static (`'use cache'` + tags, refreshed by `revalidateContent`). Don't add a
+  `loading.tsx` or a `<Suspense>` around public page content — the static HTML would show the fallback first (layout
+  shift). Admin screens are reused from the router cache for `ADMIN_TAB_CACHE_SECONDS`; every action that changes
+  data must call `refresh()` (or revalidate a tag) so the cached screens are dropped.
+- Code that reads the clock or randomness during a request (sessions, tokens) runs after `await io()`
+  (`next/cache`), so Cache Components never tries to prerender it.
+- **Client components**: memoise what's passed to memoised children, context values and effect dependencies
+  (`useCallback` / `useMemo`), and wrap rows rendered in long lists in `memo` (`ListRow`, `MediaTile`,
+  `UserRowActions`). Don't wrap everything — inline handlers on plain elements are fine.
+- **Errors**: `error.tsx` exists for the site, the admin and the panel, plus `global-error.tsx`; uncaught server errors
+  are logged as one JSON line by `src/instrumentation.ts` (tag `server-error`, the digest matches the "Reference" on
+  the error page).
+- **Tests**: `pnpm test` (Vitest, pure logic and schemas) and `pnpm e2e` (Playwright + axe against `pnpm dev` and the
+  local Docker services; set `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`). New screens and public pages go into the
+  axe lists in `e2e/a11y.spec.ts` (both admin themes). Selectors use the copy constants, not literal text.
+
 ## Rule 1 — No magic strings or magic numbers
 
 A "magic" value is any literal whose meaning isn't obvious on its own, or that appears in more than one place.

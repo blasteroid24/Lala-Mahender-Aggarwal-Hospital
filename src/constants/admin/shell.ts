@@ -38,6 +38,14 @@ export const ADMIN_NOT_FOUND = {
   back: 'Back to Home',
 } as const
 
+export const ADMIN_ERROR = {
+  title: 'Something went wrong',
+  description: 'This screen couldn’t load. Your saved changes are safe — try again, or go back to Home.',
+  retry: 'Try again',
+  back: 'Back to Home',
+  reference: (digest: string) => `Reference for support: ${digest}`,
+} as const
+
 export const ADMIN_FORBIDDEN = {
   title: 'No access',
   description: 'Your account can’t open this page. Ask a super admin if you need it.',
