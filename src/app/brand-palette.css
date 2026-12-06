@@ -1,0 +1,20 @@
+/* Navy + coral brand palette — shared by the public site (globals.css) and the admin panel (admin/admin.css) */
+@theme {
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e8eef8;
+  --color-navy-200: #c9d5ec;
+  --color-navy-300: #9db1d8;
+  --color-navy-400: #5f7cb8;
+  --color-navy-500: #34549a;
+  --color-navy-600: #213f82;
+  --color-navy-700: #14306b;
+  --color-navy-800: #102756;
+  --color-navy-900: #1a2238;
+  --color-navy-950: #0c1530;
+  --color-coral-50: #fdf1ee;
+  --color-coral-100: #fbe0d9;
+  --color-coral-400: #ec7a63;
+  --color-coral-500: #e4573d;
+  --color-coral-600: #c9442c;
+  --color-coral-700: #a53622;
+}

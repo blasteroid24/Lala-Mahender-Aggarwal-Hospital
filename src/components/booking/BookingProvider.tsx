@@ -1,15 +1,12 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+'use client'
+
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import type { BookingContextValue, BookingPreset, BookingProviderProps } from '@/types/booking'
 import { BookingDialog } from './BookingDialog'
-
-export type BookingPreset = { speciality?: string; doctorId?: string }
-
-type BookingContextValue = {
-  openBooking: (preset?: BookingPreset) => void
-}
 
 const BookingContext = createContext<BookingContextValue | null>(null)
 
-export function BookingProvider({ children }: { children: ReactNode }) {
+export function BookingProvider({ specialities, contact, children }: BookingProviderProps) {
   const [open, setOpen] = useState(false)
   const [preset, setPreset] = useState<BookingPreset>({})
 
@@ -18,7 +15,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setOpen(true)
   }, [])
 
-  const value = useMemo(() => ({ openBooking }), [openBooking])
+  const value = useMemo(() => ({ openBooking, specialities, contact }), [openBooking, specialities, contact])
 
   return (
     <BookingContext.Provider value={value}>
@@ -28,7 +25,6 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useBooking() {
   const ctx = useContext(BookingContext)
   if (!ctx) throw new Error('useBooking must be used inside <BookingProvider>')

@@ -1,9 +1,12 @@
+'use client'
+
 import { useMemo, useState, type FormEvent } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { ArrowRight, CalendarCheck, Check, Hospital, Video } from 'lucide-react'
-import { doctors, hospital, specialities } from '@/data/site'
+import { doctors } from '@/data/doctors'
+import { useBooking } from './BookingProvider'
 import { cn } from '@/lib/utils'
-import type { BookingPreset } from './BookingProvider'
+import type { BookingPreset } from '@/types/booking'
 
 const SLOTS = ['09:30', '10:30', '11:30', '12:30', '15:00', '16:00', '17:00', '18:30']
 
@@ -29,6 +32,7 @@ type BookingFormProps = {
  * Hook `handleSubmit` up to your backend / EmailJS / CRM before going live.
  */
 export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) {
+  const { specialities, contact } = useBooking()
   const presetDoctor = doctors.find((d) => d.id === preset.doctorId)
   const [speciality, setSpeciality] = useState(presetDoctor?.speciality ?? preset.speciality ?? '')
   const [doctorId, setDoctorId] = useState(preset.doctorId ?? '')
@@ -75,8 +79,8 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
           </p>
           <p className="mt-6 text-sm text-muted">
             Need help now? Call{' '}
-            <a className="font-semibold text-brand-700" href={`tel:${hospital.phone}`}>
-              {hospital.phone}
+            <a className="font-semibold text-brand-700" href={`tel:${contact.phone}`}>
+              {contact.phone}
             </a>
           </p>
           {onDone && (
@@ -131,7 +135,7 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
               >
                 <option value="">Any speciality</option>
                 {specialities.map((s) => (
-                  <option key={s.slug} value={s.slug}>
+                  <option key={s.id} value={s.slug}>
                     {s.name}
                   </option>
                 ))}
@@ -153,7 +157,7 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
           {/* Date */}
           <div className="space-y-2">
             <span className="text-xs font-semibold text-ink-soft">Preferred date</span>
-            <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            <div className="-mx-1 flex scrollbar-none gap-2 overflow-x-auto px-1 pb-1">
               {days.map((d, i) => (
                 <button
                   key={d.toISOString()}
@@ -234,8 +238,8 @@ export function BookingForm({ preset = {}, onDone, compact }: BookingFormProps) 
           </button>
           <p className="text-center text-xs text-muted">
             For medical emergencies, call{' '}
-            <a href={`tel:${hospital.emergencyPhone}`} className="font-semibold text-alert">
-              {hospital.emergencyPhone}
+            <a href={`tel:${contact.emergencyPhone}`} className="font-semibold text-alert">
+              {contact.emergencyPhone}
             </a>{' '}
             immediately.
           </p>

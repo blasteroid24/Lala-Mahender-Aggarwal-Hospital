@@ -11,14 +11,14 @@ lerna-debug.log*
 node_modules/
 dist/
 dist-ssr/
+.next/
+out/
+next-env.d.ts
 *.local
 
-# Environment Variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Environment Variables — every .env* file holds secrets except the committed template
+.env*
+!.env.example
 
 # Typescript
 *.tsbuildinfo
@@ -43,8 +43,11 @@ coverage/
 .claude/skills/
 .claude/settings.local.json
 
-# Generated image variants (scripts/resize-images.mjs)
-public/img/r/
+# Browser-test output
 .playwright-mcp/
 
+# Planning notes are local only
 docs/
+/e2e/.auth/
+/test-results/
+/playwright-report/

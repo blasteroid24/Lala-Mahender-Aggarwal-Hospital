@@ -1,0 +1,50 @@
+# Local backend for development — see README "Local setup".
+# Production uses Neon (Postgres), Cloudflare R2 (storage) and Resend (email) instead.
+name: lmah
+
+services:
+  postgres:
+    image: postgres:17-alpine # same major version as Neon
+    environment:
+      POSTGRES_USER: lmah
+      POSTGRES_PASSWORD: lmah
+      POSTGRES_DB: lmah
+    ports:
+      - '5433:5432' # 5433 on the host so it doesn't clash with a locally installed Postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U lmah -d lmah']
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: server -ip.bind=0.0.0.0 -dir=/data -s3 -s3.config=/etc/seaweedfs/s3.json
+    ports:
+      - '8333:8333' # S3 API (also serves public media)
+      - '9333:9333' # master UI
+    volumes:
+      - seaweedfs-data:/data
+      - ./infra/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://localhost:8333/healthz']
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # web inbox
+    volumes:
+      - mailpit-data:/data
+    environment:
+      MP_DATABASE: /data/mailpit.db
+
+volumes:
+  postgres-data:
+  seaweedfs-data:
+  mailpit-data:

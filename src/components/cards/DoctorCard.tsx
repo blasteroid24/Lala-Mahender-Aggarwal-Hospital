@@ -1,9 +1,11 @@
+'use client'
+
 import { m } from 'motion/react'
 import { ArrowUpRight, BadgeCheck, CalendarDays, Languages } from 'lucide-react'
-import type { Doctor } from '@/data/site'
-import { specialities } from '@/data/site'
-import { cn, srcSet } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 import { useBooking } from '@/components/booking/BookingProvider'
+import { CONTENT_ICONS } from '@/constants/icons'
+import type { DoctorCardProps } from '@/types/doctors'
 
 function initials(name: string) {
   return name
@@ -14,10 +16,10 @@ function initials(name: string) {
     .join('')
 }
 
-export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: string }) {
-  const { openBooking } = useBooking()
+export function DoctorCard({ doctor, className }: DoctorCardProps) {
+  const { openBooking, specialities } = useBooking()
   const spec = specialities.find((s) => s.slug === doctor.speciality)
-  const Icon = spec?.icon
+  const Icon = spec ? CONTENT_ICONS[spec.icon] : null
 
   return (
     <m.article
@@ -32,23 +34,11 @@ export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: 
       )}
     >
       <div className="relative aspect-[4/4.4] overflow-hidden bg-gradient-to-br from-brand-50 to-brand-100">
-        {doctor.image ? (
-          <img
-            src={doctor.image}
-            srcSet={srcSet(doctor.image)}
-            sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
-            alt={doctor.name}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-105"
-          />
-        ) : (
-          <div className="relative grid size-full place-items-center">
-            <div className="bg-grid absolute inset-0 opacity-60" />
-            <span className="relative font-serif text-7xl text-brand-600/80 italic">{initials(doctor.name)}</span>
-            {Icon && <Icon className="absolute right-5 bottom-5 size-10 text-brand-300" strokeWidth={1.25} />}
-          </div>
-        )}
+        <div className="relative grid size-full place-items-center">
+          <div className="bg-grid absolute inset-0 opacity-60" />
+          <span className="relative font-serif text-7xl text-brand-600/80 italic">{initials(doctor.name)}</span>
+          {Icon && <Icon className="absolute right-5 bottom-5 size-10 text-brand-300" strokeWidth={1.25} />}
+        </div>
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink backdrop-blur">
           <BadgeCheck className="size-3.5 text-brand-600" /> {doctor.experience}+ yrs
