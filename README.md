@@ -83,6 +83,22 @@ Brand colours and fonts are tokens in `src/app/globals.css`; fonts load via `nex
 | `/contact`      | Contact channels and map                                                                                    |
 | `/doctors`      | Doctor directory (hidden until `showDoctors`)                                                               |
 
+### Google indexing
+
+`/sitemap.xml` lists every public page (a hidden page drops out with its feature switch) and `/robots.txt` points to
+it, keeping crawlers out of `/admin`, `/preview` and `/api/auth`. Each page names its canonical URL, and admin and
+preview pages are `noindex`. All of these start with `NEXT_PUBLIC_SITE_URL`, which production refuses to start
+without (or with localhost).
+
+To go live in [Google Search Console](https://search.google.com/search-console):
+
+1. Add a **Domain** property and verify it with the DNS TXT record Google gives you (covers `www` and every
+   subdomain). Using the **URL prefix** property with the "HTML tag" method instead? Put the tag's `content` value in
+   `GOOGLE_SITE_VERIFICATION` and redeploy.
+2. Under **Sitemaps**, submit `sitemap.xml`.
+3. Pick one host (`www.` or bare) and redirect the other to it at the hosting/DNS level, matching
+   `NEXT_PUBLIC_SITE_URL`.
+
 ## Admin panel
 
 `/admin` has its own root layout and stylesheet (`src/app/admin/admin.css`), so none of its CSS/JS reaches the public

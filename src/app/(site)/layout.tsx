@@ -6,6 +6,7 @@ import { features } from '@/config/features'
 import { SITE_INTRO_SCRIPT } from '@/constants/site-intro'
 import { SITE_LANGUAGE, SITE_LOCALE, SITE_URL, THEME_COLOR, titleTemplate } from '@/constants/seo'
 import { SettingKey } from '@/enums/content'
+import { env } from '@/env'
 import { getImages, pickImage } from '@/server/content/media'
 import { getSetting, getSiteIcons } from '@/server/content/settings'
 import type { SiteLayoutProps } from '@/types/layout'
@@ -24,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: seo.defaultDescription,
     applicationName: branding.shortName,
     icons,
+    verification: { google: env.GOOGLE_SITE_VERIFICATION },
     openGraph: {
       type: 'website',
       locale: SITE_LOCALE,

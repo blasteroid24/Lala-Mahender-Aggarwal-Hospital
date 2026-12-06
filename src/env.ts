@@ -34,6 +34,13 @@ const envSchema = z
     BETTER_AUTH_SECRET: z.string().min(AUTH_SECRET_MIN_LENGTH),
     /** Public origin of the admin panel — links in invite and reset emails start with it. */
     BETTER_AUTH_URL: z.url(),
+    /** Public origin of the website: canonical URLs, sitemap.xml, robots.txt and Open Graph links start with it. */
+    NEXT_PUBLIC_SITE_URL: z.url({ protocol: /^https?$/ }),
+    /** Google Search Console's HTML-tag verification code (only the content value); not needed with DNS verification. */
+    GOOGLE_SITE_VERIFICATION: z
+      .string()
+      .optional()
+      .transform((value) => value || undefined),
     /** While no super admin exists, the login page can email a set-up link to this address only (D-015). */
     SUPER_ADMIN_EMAIL: z
       .union([z.email(), z.literal('')])
@@ -46,6 +53,16 @@ const envSchema = z
         code: 'custom',
         path: ['APP_ENV'],
         message: 'APP_ENV=development is only allowed with a local DATABASE_URL (it turns off 2FA)',
+      })
+    }
+    if (
+      value.APP_ENV === AppEnv.Production &&
+      LOCAL_DATABASE_HOSTS.includes(new URL(value.NEXT_PUBLIC_SITE_URL).hostname)
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['NEXT_PUBLIC_SITE_URL'],
+        message: 'set the real domain in production, or Google is sent localhost links in the sitemap',
       })
     }
     if (value.MAIL_DRIVER === MailDriver.Smtp && (!value.SMTP_HOST || !value.SMTP_PORT)) {
