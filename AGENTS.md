@@ -304,7 +304,7 @@ export enum ButtonVariant {
 
 ## Brand / logo
 
-- **Hospital name.** Full name: **Lala Mahender Aggarwal Hospital** (`branding.name`). Short name: **LMAH Hospital**
+- **Hospital name.** Full name: **Lala Mahender Aggarwal Hospital** (`branding.name`). Short name: **LMA Hospital**
   (`branding.shortName`), from the Branding setting. Never type either name in a component — pass it in from
   `getSetting(SettingKey.Branding)` / `getSiteSettings()`.
   - Use the **full name** where there is room and it matters: page `<title>`/meta, desktop header, footer,

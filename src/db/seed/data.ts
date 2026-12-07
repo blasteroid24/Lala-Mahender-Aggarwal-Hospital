@@ -55,7 +55,7 @@ export const ABOUT_HERO = {
 export const seedSettings = {
   [SettingKey.Branding]: {
     name: 'Lala Mahender Aggarwal Hospital',
-    shortName: 'LMAH Hospital',
+    shortName: 'LMA Hospital',
     tagline: 'Multi-speciality Hospital',
     established: 1994,
     logoImageId: null,
@@ -396,7 +396,7 @@ export const seedFaqs = [
     isActive: false,
   },
   {
-    question: 'Which specialities are available at LMAH Hospital?',
+    question: 'Which specialities are available at LMA Hospital?',
     answer:
       'We offer care across cardiology, neurosciences, oncology, orthopaedics, paediatrics, women’s health, nephrology, gastroenterology, ENT, ophthalmology and more — supported by 24/7 emergency and critical care.',
   },
