@@ -15,7 +15,7 @@ export const SITE_LANGUAGE = 'en'
 /** Browser UI colour on mobile (navy-950). */
 export const THEME_COLOR = '#0c1530'
 
-/** Inner pages render as "About us · LMAH Hospital". */
+/** Inner pages render as "About us · LMA Hospital". */
 export const titleTemplate = (shortName: string) => `%s · ${shortName}`
 
 /** About page description, which names the hospital. */

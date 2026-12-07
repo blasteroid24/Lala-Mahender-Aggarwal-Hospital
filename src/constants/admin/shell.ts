@@ -18,7 +18,7 @@ export const THEME_REVEAL = {
 
 export const ADMIN_PANEL_LABEL = 'Admin panel'
 
-/** `<title>` template for admin pages: "Users · LMAH Hospital admin". */
+/** `<title>` template for admin pages: "Users · LMA Hospital admin". */
 export function adminTitleTemplate(shortName: string): string {
   return `%s · ${shortName} admin`
 }

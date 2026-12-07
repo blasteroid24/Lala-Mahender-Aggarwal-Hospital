@@ -135,7 +135,7 @@ describe('sameJson', () => {
 describe('draftImageIds', () => {
   it('finds image ids in list-item values and in setting values', () => {
     expect(draftImageIds({ values: { title: 'x', imageId: 'img1' }, isActive: true })).toEqual(['img1'])
-    expect(draftImageIds({ logoImageId: 'logo', ogImageId: null, name: 'LMAH' })).toEqual(['logo'])
+    expect(draftImageIds({ logoImageId: 'logo', ogImageId: null, name: 'LMA' })).toEqual(['logo'])
     expect(draftImageIds({ ids: ['a'] })).toEqual([])
     expect(draftImageIds(null)).toEqual([])
   })
