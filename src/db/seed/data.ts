@@ -65,7 +65,7 @@ export const seedSettings = {
     phone: '+91 93552 65757',
     emergencyPhone: '+91 97182 65757',
     whatsapp: '919355265757',
-    email: 'care@lmahospital.com',
+    email: 'care@lmah.in',
     address: 'Gla Badi, Nagla Baheri, Uttar Pradesh 250101',
     mapsUrl: 'https://maps.google.com/?q=Nagla+Baheri+Uttar+Pradesh+250101',
   },
