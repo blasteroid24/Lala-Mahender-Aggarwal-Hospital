@@ -132,9 +132,15 @@ export function SiteFooter({ settings, links, specialities }: SiteFooterProps) {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />
-              <a href={links.call} className={linkCls}>
-                {contact.phone}
-              </a>
+              <span>
+                <a href={links.call} className={linkCls}>
+                  {contact.phone}
+                </a>
+                {', '}
+                <a href={links.emergency} className={linkCls}>
+                  {contact.emergencyPhone}
+                </a>
+              </span>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-1 size-4 shrink-0 text-white/50" aria-hidden="true" />

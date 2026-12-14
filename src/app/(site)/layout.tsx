@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { siteFontVariables } from '@/app/fonts'
 import { SiteChrome } from '@/components/layout/SiteChrome'
 import { SiteIntro } from '@/components/site/SiteIntro'
@@ -56,6 +58,8 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
           </>
         )}
         <SiteChrome>{children}</SiteChrome>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
