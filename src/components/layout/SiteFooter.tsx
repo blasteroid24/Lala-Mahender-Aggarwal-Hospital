@@ -3,7 +3,8 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/f
 import { Clock, Mail, MapPin, Phone, Siren } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { LogoMark } from '@/components/site/Logo'
-import { FOOTER_SPECIALITY_COUNT } from '@/constants/content'
+import { CopyrightYear } from './CopyrightYear'
+import { FOOTER_RIGHTS_RESERVED, FOOTER_SPECIALITY_COUNT } from '@/constants/content'
 import { btnCoral, container, homeSectionHref, specialityHref } from '@/constants/site'
 import { AppRoute, HomeSection } from '@/enums/routes'
 import type { SiteFooterProps } from '@/types/layout'
@@ -157,15 +158,9 @@ export function SiteFooter({ settings, links, specialities }: SiteFooterProps) {
       </div>
 
       <div className="border-t border-white/10">
-        <div
-          className={cn(
-            container,
-            'flex flex-col gap-2 py-6 text-[13.5px] text-white/60 sm:flex-row sm:justify-between',
-          )}
-        >
-          <p>© {branding.name}. All rights reserved.</p>
-          <p>Information on this site is for general guidance and is not medical advice.</p>
-        </div>
+        <p className={cn(container, 'py-6 text-[13.5px] text-white/60')}>
+          © <CopyrightYear /> {branding.name}. {FOOTER_RIGHTS_RESERVED}
+        </p>
       </div>
     </footer>
   )

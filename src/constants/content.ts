@@ -18,6 +18,9 @@ export const SPECIALITY_GROUP_LABELS: Record<SpecialityGroup, string> = {
 /** Footer lists this many specialities before "All specialities". */
 export const FOOTER_SPECIALITY_COUNT = 6
 
+/** Ends the footer's copyright line, after "© {year} {hospital name}." */
+export const FOOTER_RIGHTS_RESERVED = 'All rights reserved.'
+
 /** Homepage shows this many testimonials. */
 export const HOME_TESTIMONIAL_COUNT = 6
 
